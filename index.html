@@ -1999,10 +1999,10 @@
     let caliperActive = false;
     let showClues = false;
 
-    // Built-in feedback endpoint configuration (paste Web3Forms key or Formspree URL for silent in-page submission)
+    // Built-in feedback endpoint configuration (Web3Forms silent in-page submission)
     const FEEDBACK_CONFIG = {
-      web3formsKey: "",       // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" from https://web3forms.com
-      formspreeEndpoint: ""   // e.g. "https://formspree.io/f/xxxxxxxx" from https://formspree.io
+      web3formsKey: "51eac464-e8cd-43cc-8f06-4254aebfcb84",
+      formspreeEndpoint: ""
     };
     const ACTIVE_FEEDBACK_DELAY_SECONDS = 120; // Auto-prompt after 2 minutes of active use per session until submitted
 
@@ -2752,7 +2752,7 @@
           const ghHref = `https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?title=${encodeURIComponent(`[Feedback] ${category} (${role})`)}&labels=feedback&body=${encodeURIComponent(summaryBody)}`;
 
           statusTitle.textContent = "✔ Feedback Ready to Send!";
-          statusMsg.textContent = "Direct in-page endpoint is not configured yet—choose one click below to send your pre-filled feedback via Email or GitHub Issues (the 2-minute prompt is now paused for you):";
+          statusMsg.textContent = "Could not reach the direct submission endpoint from this network—choose one click below to send your pre-filled feedback via Email or GitHub Issues:";
           fallbackLinks.innerHTML = `
             <a class="btn-primary" style="text-decoration: none;" href="${mailtoHref}">📧 Send Pre-Filled Email</a>
             <a class="btn-icon" style="text-decoration: none;" href="${ghHref}" target="_blank" rel="noopener noreferrer">🐙 Open Pre-Filled GitHub Issue</a>
