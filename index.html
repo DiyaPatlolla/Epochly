@@ -1166,11 +1166,29 @@
     .tutorial-spotlight-active {
       position: relative;
       z-index: 40;
-      outline: 3px solid #3b82f6 !important;
+      outline: 2px solid #93c5fd !important;
       outline-offset: 4px;
-      box-shadow: 0 0 0 8px rgba(147, 197, 253, 0.35), 0 12px 32px rgba(37, 99, 235, 0.14) !important;
+      box-shadow: 0 0 0 6px rgba(147, 197, 253, 0.28), 0 10px 26px rgba(37, 99, 235, 0.1) !important;
       border-radius: 10px;
       transition: box-shadow 0.25s ease;
+    }
+
+    @keyframes tutorialActionPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.42), 0 8px 22px rgba(234, 179, 8, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 9px rgba(250, 204, 21, 0.22), 0 10px 28px rgba(234, 179, 8, 0.34);
+      }
+    }
+
+    .tutorial-action-highlight {
+      position: relative;
+      z-index: 45;
+      outline: 3px solid #eab308 !important;
+      outline-offset: 3px;
+      border-radius: 10px;
+      animation: tutorialActionPulse 1.8s ease-in-out infinite;
     }
 
     .tutorial-coach-panel {
@@ -2902,6 +2920,7 @@
         title: "Step 1: Telemetry & 7-Channel Scan Order",
         targetSelector: ".telemetry-bar",
         secondarySelector: ".oscilloscope-panel",
+        actionSelectors: ["#toggleCluesBtn"],
         tab: "tab-scoring",
         epochIdx: 0,
         caliper: false,
@@ -2915,6 +2934,7 @@
       {
         title: "Step 2: Wake vs. N1 Boundary (Epoch #2)",
         targetSelector: ".oscilloscope-panel",
+        actionSelectors: [".scoring-cockpit", ".stage-btn[data-stage='N1']"],
         tab: "tab-scoring",
         epochIdx: 1,
         caliper: false,
@@ -2928,6 +2948,7 @@
       {
         title: "Step 3: Digital Caliper ≥ 0.50 s Rule (Epoch #4)",
         targetSelector: ".oscilloscope-panel",
+        actionSelectors: [".canvas-viewport-wrapper", ".scoring-cockpit", ".stage-btn[data-stage='N2']"],
         tab: "tab-scoring",
         epochIdx: 3,
         caliper: true,
@@ -2941,6 +2962,7 @@
       {
         title: "Step 4: N3 Slow Wave 20% / > 75 μV Rule (Epoch #7)",
         targetSelector: ".oscilloscope-panel",
+        actionSelectors: [".canvas-viewport-wrapper", ".scoring-cockpit", ".stage-btn[data-stage='N3']"],
         tab: "tab-scoring",
         epochIdx: 6,
         caliper: true,
@@ -2954,7 +2976,8 @@
       {
         title: "Step 5: Stage REM Triad & Live Hypnogram (Epoch #6)",
         targetSelector: ".analytics-grid",
-        secondarySelector: ".scoring-cockpit",
+        secondarySelector: ".oscilloscope-panel",
+        actionSelectors: [".scoring-cockpit", ".stage-btn[data-stage='R']"],
         tab: "tab-scoring",
         epochIdx: 5,
         caliper: false,
@@ -2968,6 +2991,7 @@
       {
         title: "Step 6: Auditing ISR & Cohen's Kappa (Lab QA Tab)",
         targetSelector: ".isr-audit-grid",
+        actionSelectors: ["#runISRAuditBtn"],
         tab: "tab-qa",
         epochIdx: null,
         caliper: false,
@@ -2981,6 +3005,7 @@
       {
         title: "Step 7: 10-20 Electrode Anatomy & Phase Reversals",
         targetSelector: ".scalp-view-container",
+        actionSelectors: [".scalp-svg-wrapper"],
         tab: "tab-montage",
         epochIdx: null,
         caliper: false,
@@ -2996,6 +3021,9 @@
     function clearTutorialSpotlights() {
       document.querySelectorAll('.tutorial-spotlight-active').forEach(el => {
         el.classList.remove('tutorial-spotlight-active');
+      });
+      document.querySelectorAll('.tutorial-action-highlight').forEach(el => {
+        el.classList.remove('tutorial-action-highlight');
       });
     }
 
@@ -3074,12 +3102,23 @@
       if (targetEl) {
         targetEl.classList.add('tutorial-spotlight-active');
         if (!skipScroll) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
       }
       if (step.secondarySelector) {
         const secEl = document.querySelector(step.secondarySelector);
         if (secEl) secEl.classList.add('tutorial-spotlight-active');
+      }
+      if (Array.isArray(step.actionSelectors)) {
+        step.actionSelectors.forEach(sel => {
+          const actEl = document.querySelector(sel);
+          if (actEl) {
+            actEl.classList.add('tutorial-action-highlight');
+            if (!skipScroll) {
+              actEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }
+        });
       }
 
       document.getElementById('tutorialStepPill').textContent = `STEP ${tutorialStepIndex + 1} OF ${TUTORIAL_STEPS.length}`;
