@@ -62,11 +62,12 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 10px 24px;
+      padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-group {
@@ -110,9 +111,10 @@
     }
 
     .brand-title p {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       font-family: 'JetBrains Mono', monospace;
+      white-space: nowrap;
     }
 
     .header-nav-tabs {
@@ -121,22 +123,24 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 4px;
-      gap: 4px;
+      gap: 3px;
+      flex-wrap: wrap;
     }
 
     .nav-tab-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      padding: 7px 16px;
-      font-size: 0.82rem;
+      padding: 6px 11px;
+      font-size: 0.78rem;
       font-weight: 600;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.2s ease;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .nav-tab-btn:hover {
@@ -155,20 +159,22 @@
     .header-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-family: 'JetBrains Mono', monospace;
-      padding: 5px 10px;
+      padding: 4px 8px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .badge.pulse-green {
@@ -186,6 +192,47 @@
       animation: pulse 2s infinite;
     }
 
+    .badge.synthetic {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.08);
+      color: var(--amber);
+    }
+
+    /* Simulated / HIPAA Educational Notice Strip */
+    .sim-notice-bar {
+      background: rgba(56, 189, 248, 0.06);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sim-notice-bar strong {
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .notice-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--cyan);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .notice-link-btn:hover {
+      color: #7dd3fc;
+    }
+
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
@@ -195,19 +242,22 @@
     .telemetry-bar {
       background: #090e17;
       border-bottom: 1px solid var(--border);
-      padding: 6px 24px;
+      padding: 6px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
 
     .telemetry-item {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      white-space: nowrap;
     }
 
     .telemetry-item span.val {
@@ -255,23 +305,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .epoch-selector-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .epoch-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: rgba(56, 189, 248, 0.12);
       color: var(--cyan);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 6px;
       border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-icon {
@@ -287,6 +342,8 @@
       align-items: center;
       gap: 6px;
       transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn-icon:hover {
@@ -298,16 +355,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .toggle-btn {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 6px 14px;
+      padding: 6px 12px;
       border-radius: 6px;
       font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.2s ease;
       display: inline-flex;
@@ -848,17 +908,53 @@
     footer.app-footer {
       background: var(--bg-surface);
       border-top: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
       font-size: 0.75rem;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
-    footer.app-footer a {
+    footer.app-footer a,
+    footer.app-footer .footer-link-btn {
       color: var(--cyan);
       text-decoration: none;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    footer.app-footer a:hover,
+    footer.app-footer .footer-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      footer.app-footer {
+        white-space: normal;
+        flex-wrap: wrap;
+      }
+      .methodology-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -886,42 +982,57 @@
       </button>
       <button class="nav-tab-btn" data-tab="tab-qa">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        Lab QA & Inter-Scorer (ISR)
+        Lab QA (ISR)
       </button>
       <button class="nav-tab-btn" data-tab="tab-montage">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/></svg>
-        10-20 Scalp & Montages
+        10-20 Montages
       </button>
       <button class="nav-tab-btn" id="openGuidelinesBtn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         AASM Manual
       </button>
+      <button class="nav-tab-btn" id="openMethodologyBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        About / Methodology
+      </button>
     </nav>
 
     <!-- Academic & Telemetry Badges -->
     <div class="header-meta">
+      <div class="badge synthetic" title="All traces are algorithmically synthesized educational epochs modeled to AASM standards. Zero real patient data or PHI is used.">SYNTHETIC · NO PHI</div>
       <div class="badge pulse-green">IMPEDANCE &lt; 5kΩ</div>
-      <div class="badge">UNC NDSS SLO-ALIGNED</div>
     </div>
   </header>
 
   <!-- Technical Telemetry Strip -->
   <div class="telemetry-bar">
     <div class="telemetry-item">
-      <span>PAGE WINDOW:</span> <span class="val">30.0 SECONDS</span>
+      <span>WINDOW:</span> <span class="val">30.0s</span>
     </div>
     <div class="telemetry-item">
-      <span>TIMEBASE:</span> <span class="val">10 mm/sec (Standard PSG)</span>
+      <span>TIMEBASE:</span> <span class="val">10 mm/s</span>
     </div>
     <div class="telemetry-item">
-      <span>NOTCH:</span> <span class="val">60 Hz ACTIVE</span>
+      <span>NOTCH:</span> <span class="val">60 Hz</span>
     </div>
     <div class="telemetry-item">
       <span>FILTERS:</span> <span class="val">EEG 0.3–35 Hz | EMG 10–100 Hz</span>
     </div>
     <div class="telemetry-item">
-      <span>SAMPLING RATE:</span> <span class="val">200 Hz / CH</span>
+      <span>RATE:</span> <span class="val">200 Hz</span>
     </div>
+    <div class="telemetry-item">
+      <span>SOURCE:</span> <span class="val" style="color: var(--amber);">SYNTHETIC AASM MODEL (HIPAA-SAFE)</span>
+    </div>
+  </div>
+
+  <!-- Clinical Simulation & HIPAA Notice -->
+  <div class="sim-notice-bar">
+    <div>
+      <strong>SIMULATED EDUCATIONAL EPOCHS:</strong> Multi-channel PSG waveforms &amp; ISR audits are synthetically modeled to AASM scoring standards — zero real patient data or PHI (HIPAA-compliant).
+    </div>
+    <button class="notice-link-btn" id="noticeMethodologyLink">About / Clinical Methodology &rarr;</button>
   </div>
 
   <!-- Main Container -->
@@ -939,7 +1050,7 @@
             <button class="btn-icon" id="prevEpochBtn">◀ Prev Epoch</button>
             <div class="epoch-tag" id="epochDisplayTag">EPOCH #1 / 8</div>
             <button class="btn-icon" id="nextEpochBtn">Next Epoch ▶</button>
-            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;" id="epochCaseTitle">Patient A: Baseline Rest & Sleep Onset</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;" id="epochCaseTitle">Synthetic Epoch #1: Eyes-Closed Resting State (Sleep Onset Latency)</span>
           </div>
 
           <div class="tool-controls">
@@ -1302,21 +1413,71 @@
     </div>
   </div>
 
+  <!-- About / Clinical Methodology Modal -->
+  <div class="modal-backdrop" id="methodologyModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+          🔬 About NeuroEpoch &amp; Clinical Methodology
+        </h3>
+        <button class="btn-icon" id="closeMethodologyBtn">✕ Close</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="guideline-card" style="border-left: 4px solid var(--amber);">
+          <h4 style="color: var(--amber);">Synthetic Educational Data &amp; HIPAA Compliance</h4>
+          <p>All polysomnography (PSG) tracings (F4-M1, C4-M1, O2-M1, E1-M2, E2-M2, Chin1-Chin2, ECG Lead II) and laboratory QA confusion matrices in NeuroEpoch are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
+        </div>
+
+        <div class="methodology-grid">
+          <div class="guideline-card" style="border-left: 4px solid var(--emerald);">
+            <h4 style="color: var(--emerald);">The Inter-Scorer Reliability (ISR) Problem</h4>
+            <p>Manual 30-second sleep staging is subject to human inter-rater variability—most commonly along Wake/N1 alpha-dropout transitions, borderline spindle durations, and N2/N3 slow-wave amplitude thresholds. To protect diagnostic consistency and maintain AASM laboratory accreditation, sleep centers run routine ISR audits comparing technologist scores against Medical Director consensus using chance-adjusted <strong>Cohen&rsquo;s Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>) / (1 &minus; P<sub>e</sub>))</strong> and confusion-matrix drift detection.</p>
+          </div>
+
+          <div class="guideline-card" style="border-left: 4px solid var(--cyan);">
+            <h4 style="color: var(--cyan);">AASM Scoring Rules Implemented (v2.6 / v3.0)</h4>
+            <p>
+              &bull; <strong>Majority Rule (&gt; 50% of 30s):</strong> Occipital alpha (8&ndash;13 Hz) for Stage W vs. alpha dropout to LAMF theta (4&ndash;7 Hz) with SEMs &amp; vertex sharp waves for N1.<br>
+              &bull; <strong>Digital Caliper Rules:</strong> Stage N2 sleep spindles (11&ndash;16 Hz) and K-complexes verified at <strong>&ge; 0.50 s</strong>; Stage N3 delta waves (0.5&ndash;2.0 Hz) verified at <strong>&gt; 75 &mu;V</strong> across <strong>&ge; 20% (&ge; 6.0 s)</strong>.<br>
+              &bull; <strong>Stage R Triad:</strong> LAMF EEG + sawtooth waves (2&ndash;6 Hz), lowest submental EMG atonia, and conjugate REMs.
+            </p>
+          </div>
+        </div>
+
+        <div class="guideline-card" style="border-left: 4px solid var(--indigo);">
+          <h4 style="color: #a5b4fc;">Author &amp; Contact</h4>
+          <p>
+            <strong>Built by Diya Patlolla</strong> &mdash; Pre-Medical Student at the <strong>University of North Carolina at Chapel Hill</strong> (Intended Major: <strong>Neurodiagnostics and Sleep Science [NDSS]</strong>). Aligned with UNC NDSS Student Learning Outcomes and ABRET / BRPT / AASM clinical standards.<br>
+            <span style="display: inline-block; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);">
+              Email: <a href="mailto:diyapatlolla@gmail.com" style="color: var(--cyan);">diyapatlolla@gmail.com</a> &nbsp;|&nbsp;
+              GitHub: <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">github.com/DiyaPatlolla/NeuroEpoch</a>
+            </span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="app-footer">
     <div>
-      NeuroEpoch Platform &copy; 2026 Diya Patlolla | Designed for Pre-Med &amp; Neurodiagnostics at UNC Chapel Hill
+      Educational simulator using synthetic waveforms modeled on AASM scoring criteria. Built by Diya Patlolla.
     </div>
-    <div style="display: flex; gap: 16px;">
-      <span>Standard: AASM v3.0</span>
-      <span>Accreditation: ABRET &amp; BRPT Aligned</span>
+    <div class="footer-links">
+      <button class="footer-link-btn" id="footerMethodologyBtn">About / Clinical Methodology</button>
+      <span>&middot;</span>
+      <span>Standard: AASM v2.6 / v3.0 &middot; Zero PHI</span>
+      <span>&middot;</span>
+      <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>
 
   <!-- Core Electrophysiology & Simulation Engine -->
   <script>
     /* =====================================================================
-       1. CLINICAL PATIENT EPOCH REPOSITORY (Authentic PSG Characteristics)
+       1. SYNTHETIC EDUCATIONAL EPOCH REPOSITORY (Modeled to AASM Standards)
        ===================================================================== */
     const EPOCHS = [
       {
@@ -1890,7 +2051,7 @@
       if (newIdx < 0 || newIdx >= EPOCHS.length) return;
       currentEpochIndex = newIdx;
       epochDisplayTag.textContent = `EPOCH #${newIdx + 1} / ${EPOCHS.length}`;
-      epochCaseTitle.textContent = EPOCHS[newIdx].title;
+      epochCaseTitle.textContent = `Synthetic ${EPOCHS[newIdx].title}`;
 
       // Reset caliper
       caliperStart = null;
@@ -1960,8 +2121,14 @@
        8. EVENT LISTENERS & SHORTCUTS
        ===================================================================== */
     function attachEventListeners() {
-      // Keyboard shortcuts 1-5 for instant clinical staging
+      // Keyboard shortcuts 1-5 for instant clinical staging (ignore modifier combos & allow Esc to close modals)
       window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('guidelinesModal').classList.remove('open');
+          document.getElementById('methodologyModal').classList.remove('open');
+          return;
+        }
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.key === '1') scoreEpoch('W');
         else if (e.key === '2') scoreEpoch('N1');
         else if (e.key === '3') scoreEpoch('N2');
@@ -2075,7 +2242,7 @@
         });
       });
 
-      // Modal Drawer
+      // Modal Drawers
       const guidelinesModal = document.getElementById('guidelinesModal');
       document.getElementById('openGuidelinesBtn').addEventListener('click', () => {
         guidelinesModal.classList.add('open');
@@ -2085,6 +2252,18 @@
       });
       guidelinesModal.addEventListener('click', (e) => {
         if (e.target === guidelinesModal) guidelinesModal.classList.remove('open');
+      });
+
+      const methodologyModal = document.getElementById('methodologyModal');
+      const openMethodology = () => methodologyModal.classList.add('open');
+      document.getElementById('openMethodologyBtn').addEventListener('click', openMethodology);
+      document.getElementById('noticeMethodologyLink').addEventListener('click', openMethodology);
+      document.getElementById('footerMethodologyBtn').addEventListener('click', openMethodology);
+      document.getElementById('closeMethodologyBtn').addEventListener('click', () => {
+        methodologyModal.classList.remove('open');
+      });
+      methodologyModal.addEventListener('click', (e) => {
+        if (e.target === methodologyModal) methodologyModal.classList.remove('open');
       });
 
       // Simulated ISR Audit

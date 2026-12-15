@@ -5,7 +5,10 @@
 [![Clinical Standard](https://img.shields.io/badge/Standard-AASM%20v2.6%2Fv3.0-emerald.svg)](https://aasm.org)
 [![Electrophysiology](https://img.shields.io/badge/Electrophysiology-10--20%20System-indigo.svg)](https://acns.org)
 [![Target Major](https://img.shields.io/badge/UNC%20Chapel%20Hill-Neurodiagnostics%20%26%20Sleep%20Science-7BAFD4.svg)](https://www.med.unc.edu/ahs/)
-[![Status](https://img.shields.io/badge/Deployment-GitHub%20Pages%20Ready-success.svg)](#)
+[![Status](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg)](https://diyapatlolla.github.io/NeuroEpoch/)
+[![Data Privacy](https://img.shields.io/badge/Data-Synthetic%20Epochs%20(No%20PHI)-amber.svg)](#clinical-simulation--hipaa-compliance)
+
+**Live Simulator:** [https://diyapatlolla.github.io/NeuroEpoch/](https://diyapatlolla.github.io/NeuroEpoch/)
 
 ---
 
@@ -14,6 +17,9 @@
 **NeuroEpoch** is a browser-based, zero-dependency clinical electrophysiology simulator designed to train students and technologists in the art and science of **30-second epoch sleep staging**, **electrophysiological waveform measurement**, and **hospital laboratory quality assurance (QA)**.
 
 Built with direct alignment to the **American Academy of Sleep Medicine (AASM) Scoring Manual** and the **UNC Chapel Hill Neurodiagnostics and Sleep Science (NDSS) Student Learning Outcomes**, NeuroEpoch bridges the gap between undergraduate pre-medical study and real-world clinical neurodiagnostics.
+
+### Clinical Simulation & HIPAA Compliance
+> **Simulated Educational Data Notice:** All multi-channel PSG waveforms ($F_4\text{-}M_1$, $C_4\text{-}M_1$, $O_2\text{-}M_1$, $E_1\text{-}M_2$, $E_2\text{-}M_2$, $\text{Chin }1\text{-}\text{Chin }2$, $\text{ECG Lead II}$) and Inter-Scorer Reliability (ISR) confusion matrices are **algorithmically synthesized educational epochs** modeled on AASM v2.6/v3.0 scoring criteria. No real patient recordings or Protected Health Information (PHI) are stored or transmitted, maintaining full HIPAA compliance.
 
 ---
 
@@ -136,6 +142,10 @@ The script will:
 Created by **Diya Patlolla**, an aspiring pre-medical student at **UNC Chapel Hill** with an intended major in **Neurodiagnostics and Sleep Science (NDSS)**. 
 
 Conceived and engineered during a study abroad semester in Scotland to explore the intersection of clinical electrophysiology, software engineering, and healthcare quality assurance.
+
+- **Contact:** [diyapatlolla@gmail.com](mailto:diyapatlolla@gmail.com)
+- **Live Site:** [https://diyapatlolla.github.io/NeuroEpoch/](https://diyapatlolla.github.io/NeuroEpoch/)
+- **GitHub:** [https://github.com/DiyaPatlolla/NeuroEpoch](https://github.com/DiyaPatlolla/NeuroEpoch)
 
 ---
 
