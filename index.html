@@ -198,7 +198,8 @@
       color: var(--amber);
     }
 
-    a.badge.feedback-link {
+    a.badge.feedback-link,
+    button.badge.feedback-link {
       border-color: rgba(56, 189, 248, 0.4);
       background: rgba(56, 189, 248, 0.1);
       color: var(--cyan);
@@ -207,7 +208,8 @@
       transition: all 0.2s ease;
     }
 
-    a.badge.feedback-link:hover {
+    a.badge.feedback-link:hover,
+    button.badge.feedback-link:hover {
       background: rgba(56, 189, 248, 0.2);
       border-color: var(--cyan);
       color: #ffffff;
@@ -971,6 +973,144 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Built-in Feedback Modal */
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feedback-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .feedback-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .form-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .star-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .star-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      border-radius: 6px;
+      width: 34px;
+      height: 32px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .star-btn.active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+    }
+
+    .checkbox-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .checkbox-field input {
+      accent-color: var(--cyan);
+    }
+
+    .feedback-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #06090e;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .feedback-status-box {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .feedback-status-box.visible {
+      display: flex;
+    }
   </style>
 </head>
 <body>
@@ -1017,14 +1157,13 @@
     <div class="header-meta">
       <div class="badge synthetic" title="All traces are algorithmically synthesized educational epochs modeled to AASM standards. Zero real patient data or PHI is used.">SYNTHETIC · NO PHI</div>
       <div class="badge pulse-green">IMPEDANCE &lt; 5kΩ</div>
-      <a class="badge feedback-link"
-         href="https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=waveform-feedback.md&labels=feedback"
-         target="_blank"
-         rel="noopener noreferrer"
-         data-goatcounter-click="feedback-form-click"
-         title="Open 1-click GitHub Issue form to report a waveform issue or suggest a feature">
+      <button type="button"
+              class="badge feedback-link"
+              id="openFeedbackBtn"
+              data-goatcounter-click="feedback-form-open"
+              title="Open feedback form to report a waveform issue or suggest a feature">
         💬 Report a Waveform / Suggest a Feature
-      </a>
+      </button>
     </div>
   </header>
 
@@ -1483,6 +1622,98 @@
     </div>
   </div>
 
+  <!-- Built-in Tester Feedback Modal (Auto-prompts after 2 min of active use if not submitted) -->
+  <div class="modal-backdrop" id="feedbackModal">
+    <div class="modal-window" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+          💬 Share Quick Feedback / Report a Waveform
+        </h3>
+        <button class="btn-icon" id="closeFeedbackBtn">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.83rem; color: var(--text-muted);" id="feedbackIntroText">
+          Help shape NeuroEpoch for future sleep science learners and clinical educators. Takes 30 seconds — zero patient data or PHI.
+        </p>
+
+        <form class="feedback-form" id="feedbackForm">
+          <div class="feedback-row-2">
+            <div class="form-field">
+              <label for="fbRole">Your Role</label>
+              <select class="form-select" id="fbRole" name="role">
+                <option value="Pre-Med / NDSS Student">Pre-Med / NDSS Student</option>
+                <option value="Sleep Technologist (RPSGT)">Sleep Technologist (RPSGT)</option>
+                <option value="Clinician / Physician">Clinician / Physician</option>
+                <option value="Educator / Admissions Reviewer">Educator / Admissions Reviewer</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fbCategory">Feedback Focus</label>
+              <select class="form-select" id="fbCategory" name="category">
+                <option value="General Experience / Endorsement">General Experience / Endorsement</option>
+                <option value="Waveform Accuracy / Artifact">Waveform Accuracy / Artifact</option>
+                <option value="AASM Rules / Digital Caliper">AASM Rules / Digital Caliper</option>
+                <option value="Lab QA (ISR) / 10-20 Montages">Lab QA (ISR) / 10-20 Montages</option>
+                <option value="Feature / New Epoch Suggestion">Feature / New Epoch Suggestion</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="feedback-row-2">
+            <div class="form-field">
+              <label>Overall Usefulness</label>
+              <div class="star-rating-row" id="starRatingRow" role="radiogroup" aria-label="Rating out of 5">
+                <button type="button" class="star-btn active" data-rating="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars">★</button>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--amber); margin-left: 6px;" id="ratingLabel">5 / 5</span>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="fbContact">Name / Email (Optional)</label>
+              <input class="form-input" id="fbContact" name="contact" type="text" placeholder="Optional — for follow-up">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="fbMessage">What worked well, or what should we improve?</label>
+            <textarea class="form-textarea" id="fbMessage" name="message" required placeholder="Share notes on PSG waveforms, digital caliper usability, AASM rules, or features you would like added..."></textarea>
+          </div>
+
+          <label class="checkbox-field">
+            <input type="checkbox" id="fbQuoteConsent" name="quote_consent" checked>
+            <span>Optional: Allow Diya Patlolla to quote this feedback anonymously (by role) in academic/educational summaries.</span>
+          </label>
+
+          <div class="feedback-actions">
+            <a href="https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=waveform-feedback.md&labels=feedback"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="font-size: 0.76rem; color: var(--cyan); text-decoration: none;">
+              Prefer GitHub Issues? Open template &#8599;
+            </a>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <button type="button" class="btn-icon" id="dismissFeedbackBtn">Maybe Later</button>
+              <button type="submit" class="btn-primary" id="submitFeedbackBtn">Submit Feedback</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="feedback-status-box" id="feedbackStatusBox">
+          <div style="font-weight: 700; color: var(--emerald);" id="feedbackStatusTitle">✔ Thank you for your feedback!</div>
+          <p style="font-size: 0.83rem; color: var(--text-main);" id="feedbackStatusMessage"></p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="feedbackFallbackLinks"></div>
+          <div style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn-icon" id="doneFeedbackBtn">Return to Workstation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="app-footer">
     <div>
@@ -1768,6 +1999,13 @@
     let caliperActive = false;
     let showClues = false;
 
+    // Built-in feedback endpoint configuration (paste Web3Forms key or Formspree URL for silent in-page submission)
+    const FEEDBACK_CONFIG = {
+      web3formsKey: "",       // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" from https://web3forms.com
+      formspreeEndpoint: ""   // e.g. "https://formspree.io/f/xxxxxxxx" from https://formspree.io
+    };
+    const ACTIVE_FEEDBACK_DELAY_SECONDS = 120; // Auto-prompt after 2 minutes of active use per session until submitted
+
     // Privacy-safe cookie-free analytics state (GoatCounter custom events)
     let sessionStartedTracked = false;
     let studyCompletedTracked = false;
@@ -1814,6 +2052,7 @@
       renderHypnogram();
       attachEventListeners();
       populateConfusionMatrixSim();
+      initFeedbackPromptTimer();
     }
 
     function setupCanvasResolution() {
@@ -2176,13 +2415,16 @@
        8. EVENT LISTENERS & SHORTCUTS
        ===================================================================== */
     function attachEventListeners() {
-      // Keyboard shortcuts 1-5 for instant clinical staging (ignore modifier combos & allow Esc to close modals)
+      // Keyboard shortcuts 1-5 for instant clinical staging (ignore input typing & modifier combos; allow Esc to close modals)
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           document.getElementById('guidelinesModal').classList.remove('open');
           document.getElementById('methodologyModal').classList.remove('open');
+          document.getElementById('feedbackModal').classList.remove('open');
           return;
         }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.key === '1') scoreEpoch('W');
         else if (e.key === '2') scoreEpoch('N1');
@@ -2330,6 +2572,192 @@
         populateConfusionMatrixSim();
         trackAnalyticsEvent('isr-audit-run', 'Simulated Lab ISR Audit Executed');
         alert("Simulated AASM Inter-Scorer Reliability Audit Recomputed: Cohen's Kappa = 0.884 (Facility Pass).");
+      });
+
+      setupFeedbackModalHandlers();
+    }
+
+    /* =====================================================================
+       9. BUILT-IN FEEDBACK MODAL & 2-MINUTE ACTIVE SESSION TIMER
+       ===================================================================== */
+    let selectedFeedbackRating = 5;
+    let feedbackAutoShownThisSession = false;
+
+    function hasSubmittedFeedback() {
+      try {
+        return localStorage.getItem('neuroepoch_feedback_submitted') === 'true';
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function markFeedbackSubmitted() {
+      try {
+        localStorage.setItem('neuroepoch_feedback_submitted', 'true');
+      } catch (_) {
+        // Ignore storage errors in restricted private browsing
+      }
+    }
+
+    function openFeedbackModal(isAutoPrompt = false) {
+      const modal = document.getElementById('feedbackModal');
+      const intro = document.getElementById('feedbackIntroText');
+      if (isAutoPrompt) {
+        feedbackAutoShownThisSession = true;
+        intro.textContent = "You have been exploring NeuroEpoch for 2 minutes! Quick feedback on the synthetic waveforms, calipers, or AASM rules helps improve the tool for future learners.";
+        trackAnalyticsEvent('feedback-2min-autoprompt', '2-Minute Active Session Feedback Prompt Shown');
+      } else {
+        intro.textContent = "Help shape NeuroEpoch for future sleep science learners and clinical educators. Takes 30 seconds — zero patient data or PHI.";
+      }
+      modal.classList.add('open');
+    }
+
+    function initFeedbackPromptTimer() {
+      if (hasSubmittedFeedback()) return;
+      let activeSeconds = 0;
+
+      const timerId = window.setInterval(() => {
+        if (hasSubmittedFeedback() || feedbackAutoShownThisSession) {
+          window.clearInterval(timerId);
+          return;
+        }
+        if (!document.hidden) {
+          activeSeconds += 1;
+        }
+        if (activeSeconds >= ACTIVE_FEEDBACK_DELAY_SECONDS) {
+          const anyModalOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
+          if (!anyModalOpen && !isDraggingCaliper) {
+            window.clearInterval(timerId);
+            openFeedbackModal(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function setupFeedbackModalHandlers() {
+      const feedbackModal = document.getElementById('feedbackModal');
+      const feedbackForm = document.getElementById('feedbackForm');
+      const statusBox = document.getElementById('feedbackStatusBox');
+      const statusTitle = document.getElementById('feedbackStatusTitle');
+      const statusMsg = document.getElementById('feedbackStatusMessage');
+      const fallbackLinks = document.getElementById('feedbackFallbackLinks');
+      const submitBtn = document.getElementById('submitFeedbackBtn');
+
+      const closeFeedback = () => feedbackModal.classList.remove('open');
+
+      document.getElementById('openFeedbackBtn').addEventListener('click', () => {
+        feedbackForm.style.display = 'flex';
+        statusBox.classList.remove('visible');
+        openFeedbackModal(false);
+      });
+      document.getElementById('closeFeedbackBtn').addEventListener('click', closeFeedback);
+      document.getElementById('dismissFeedbackBtn').addEventListener('click', () => {
+        feedbackAutoShownThisSession = true;
+        closeFeedback();
+      });
+      document.getElementById('doneFeedbackBtn').addEventListener('click', closeFeedback);
+      feedbackModal.addEventListener('click', (e) => {
+        if (e.target === feedbackModal) closeFeedback();
+      });
+
+      // Interactive 1-5 Star Rating
+      document.querySelectorAll('#starRatingRow .star-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedFeedbackRating = Number(btn.getAttribute('data-rating')) || 5;
+          document.querySelectorAll('#starRatingRow .star-btn').forEach(b => {
+            b.classList.toggle('active', Number(b.getAttribute('data-rating')) <= selectedFeedbackRating);
+          });
+          document.getElementById('ratingLabel').textContent = `${selectedFeedbackRating} / 5`;
+        });
+      });
+
+      feedbackForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const role = document.getElementById('fbRole').value;
+        const category = document.getElementById('fbCategory').value;
+        const contact = document.getElementById('fbContact').value.trim();
+        const message = document.getElementById('fbMessage').value.trim();
+        const quoteConsent = document.getElementById('fbQuoteConsent').checked;
+        const scoredCount = scoredStages.filter(Boolean).length;
+
+        if (!message) return;
+
+        const payload = {
+          subject: `[NeuroEpoch Feedback] ${category} (${selectedFeedbackRating}/5) - ${role}`,
+          role,
+          category,
+          rating: `${selectedFeedbackRating}/5`,
+          contact: contact || "Anonymous",
+          quote_consent: quoteConsent ? "Yes" : "No",
+          active_epoch: `Epoch #${currentEpochIndex + 1} (${EPOCHS[currentEpochIndex].stage})`,
+          epochs_scored_count: scoredCount,
+          message
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+        fallbackLinks.innerHTML = "";
+
+        let deliveredSilently = false;
+        try {
+          if (FEEDBACK_CONFIG.formspreeEndpoint) {
+            const resp = await fetch(FEEDBACK_CONFIG.formspreeEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            deliveredSilently = resp.ok;
+          } else if (FEEDBACK_CONFIG.web3formsKey) {
+            const resp = await fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                access_key: FEEDBACK_CONFIG.web3formsKey,
+                from_name: contact || role,
+                ...payload
+              })
+            });
+            const data = await resp.json();
+            deliveredSilently = Boolean(data && data.success);
+          }
+        } catch (_) {
+          deliveredSilently = false;
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Feedback";
+        markFeedbackSubmitted();
+        trackAnalyticsEvent('feedback-submitted', `Feedback Submitted (${role})`);
+
+        feedbackForm.style.display = 'none';
+        statusBox.classList.add('visible');
+
+        if (deliveredSilently) {
+          statusTitle.textContent = "✔ Feedback Received — Thank You!";
+          statusMsg.textContent = "Your feedback was submitted silently and saved. You will not see the automatic feedback prompt again in this browser.";
+        } else {
+          const summaryBody = [
+            `Role: ${role}`,
+            `Category: ${category}`,
+            `Rating: ${selectedFeedbackRating}/5`,
+            `Active Context: Epoch #${currentEpochIndex + 1} (${EPOCHS[currentEpochIndex].stage}), ${scoredCount}/8 epochs scored`,
+            `Consent to quote anonymously: ${quoteConsent ? 'Yes' : 'No'}`,
+            contact ? `Contact: ${contact}` : null,
+            ``,
+            `Feedback:`,
+            message
+          ].filter(Boolean).join('\n');
+
+          const mailtoHref = `mailto:diyapatlolla@gmail.com?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(summaryBody)}`;
+          const ghHref = `https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?title=${encodeURIComponent(`[Feedback] ${category} (${role})`)}&labels=feedback&body=${encodeURIComponent(summaryBody)}`;
+
+          statusTitle.textContent = "✔ Feedback Ready to Send!";
+          statusMsg.textContent = "Direct in-page endpoint is not configured yet—choose one click below to send your pre-filled feedback via Email or GitHub Issues (the 2-minute prompt is now paused for you):";
+          fallbackLinks.innerHTML = `
+            <a class="btn-primary" style="text-decoration: none;" href="${mailtoHref}">📧 Send Pre-Filled Email</a>
+            <a class="btn-icon" style="text-decoration: none;" href="${ghHref}" target="_blank" rel="noopener noreferrer">🐙 Open Pre-Filled GitHub Issue</a>
+          `;
+        }
       });
     }
 
