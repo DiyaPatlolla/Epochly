@@ -1143,6 +1143,186 @@
     .feedback-status-box.visible {
       display: flex;
     }
+
+    /* Interactive Study Tutorial & ISR Walkthrough */
+    button.badge.tutorial-launch {
+      border-color: var(--pastel-blue-border);
+      background: var(--pastel-blue-bg);
+      color: #1d4ed8;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button.badge.tutorial-launch:hover {
+      background: #dbeafe;
+      border-color: #60a5fa;
+      color: #1e3a8a;
+    }
+
+    .tutorial-spotlight-active {
+      position: relative;
+      z-index: 40;
+      outline: 3px solid #3b82f6 !important;
+      outline-offset: 4px;
+      box-shadow: 0 0 0 8px rgba(147, 197, 253, 0.35), 0 12px 32px rgba(37, 99, 235, 0.14) !important;
+      border-radius: 10px;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .tutorial-coach-panel {
+      position: fixed;
+      bottom: 52px;
+      right: 20px;
+      width: 440px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 110px);
+      background: #ffffff;
+      border: 1px solid var(--pastel-blue-border);
+      border-radius: 14px;
+      box-shadow: 0 20px 54px rgba(15, 23, 42, 0.18);
+      z-index: 180;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tutorial-coach-panel.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tutorial-coach-panel.dock-left {
+      right: auto;
+      left: 20px;
+    }
+
+    .tutorial-coach-header {
+      background: linear-gradient(90deg, var(--pastel-yellow-bg), var(--pastel-pink-bg), var(--pastel-blue-bg));
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tutorial-step-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--pastel-blue-border);
+      color: #1d4ed8;
+      margin-bottom: 4px;
+    }
+
+    .tutorial-coach-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.82rem;
+      line-height: 1.52;
+      color: var(--text-main);
+    }
+
+    .tutorial-block {
+      border-radius: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tutorial-block h5 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tutorial-block.how {
+      background: var(--pastel-blue-bg);
+      border-color: var(--pastel-blue-border);
+    }
+    .tutorial-block.how h5 { color: #1d4ed8; }
+
+    .tutorial-block.defs {
+      background: var(--bg-surface);
+      border-color: var(--border);
+    }
+    .tutorial-block.defs h5 { color: var(--text-main); }
+
+    .tutorial-block.doctor {
+      background: var(--pastel-pink-bg);
+      border-color: var(--pastel-pink-border);
+    }
+    .tutorial-block.doctor h5 { color: var(--rose); }
+
+    .tutorial-block.isr {
+      background: var(--pastel-green-bg);
+      border-color: var(--pastel-green-border);
+    }
+    .tutorial-block.isr h5 { color: var(--emerald); }
+
+    .tutorial-task-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--pastel-yellow-bg);
+      border: 1px solid var(--pastel-yellow-border);
+      color: var(--amber);
+    }
+
+    .tutorial-task-status.done {
+      background: var(--pastel-green-bg);
+      border-color: var(--pastel-green-border);
+      color: var(--emerald);
+    }
+
+    .tutorial-coach-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tutorial-progress-dots {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .tutorial-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+    }
+
+    .tutorial-dot.active {
+      background: #2563eb;
+      transform: scale(1.2);
+    }
+
+    .tutorial-dot.completed {
+      background: #22c55e;
+    }
   </style>
 </head>
 <body>
@@ -1189,6 +1369,13 @@
     <div class="header-meta">
       <div class="badge synthetic" title="All traces are algorithmically synthesized educational epochs modeled to AASM standards. Zero real patient data or PHI is used.">SYNTHETIC · NO PHI</div>
       <div class="badge pulse-green">IMPEDANCE &lt; 5kΩ</div>
+      <button type="button"
+              class="badge tutorial-launch"
+              id="openTutorialBtn"
+              data-goatcounter-click="tutorial-launch"
+              title="Launch step-by-step interactive student study tutorial & ISR walkthrough">
+        🎓 Study Tutorial
+      </button>
       <button type="button"
               class="badge feedback-link"
               id="openFeedbackBtn"
@@ -1746,6 +1933,53 @@
     </div>
   </div>
 
+  <!-- Floating Step-by-Step Study Tutorial & ISR Walkthrough -->
+  <aside class="tutorial-coach-panel" id="tutorialCoachPanel" aria-label="Interactive Study Tutorial and ISR Walkthrough">
+    <div class="tutorial-coach-header">
+      <div>
+        <div class="tutorial-step-pill" id="tutorialStepPill">STEP 1 OF 7</div>
+        <h4 style="font-size: 0.96rem; font-weight: 700; color: var(--text-main);" id="tutorialStepTitle">Telemetry &amp; 7-Channel Strip</h4>
+      </div>
+      <div style="display: flex; gap: 6px; align-items: center;">
+        <button type="button" class="btn-icon" id="dockTutorialBtn" title="Move tutorial panel left or right" style="padding: 4px 8px; font-size: 0.72rem;">&#9643; Move</button>
+        <button type="button" class="btn-icon" id="closeTutorialBtn" style="padding: 4px 8px; font-size: 0.72rem;">&#10005;</button>
+      </div>
+    </div>
+
+    <div class="tutorial-coach-body">
+      <div class="tutorial-task-status" id="tutorialTaskStatus">
+        <span id="tutorialTaskText">Try it: Toggle Show Waveform Markers</span>
+        <span id="tutorialTaskBadge">Pending</span>
+      </div>
+
+      <div class="tutorial-block how">
+        <h5>📘 How to Use This Section</h5>
+        <div id="tutorialHowText"></div>
+      </div>
+
+      <div class="tutorial-block defs">
+        <h5>📖 Key Definitions &amp; Terms</h5>
+        <div id="tutorialDefsText"></div>
+      </div>
+
+      <div class="tutorial-block doctor">
+        <h5>🩺 What an Actual Doctor Does</h5>
+        <div id="tutorialDoctorText"></div>
+      </div>
+
+      <div class="tutorial-block isr">
+        <h5>🎯 ISR Expectation (How to Replicate)</h5>
+        <div id="tutorialIsrText"></div>
+      </div>
+    </div>
+
+    <div class="tutorial-coach-footer">
+      <button type="button" class="btn-icon" id="prevTutorialBtn">&larr; Back</button>
+      <div class="tutorial-progress-dots" id="tutorialDots"></div>
+      <button type="button" class="btn-primary" id="nextTutorialBtn" style="padding: 6px 14px; font-size: 0.78rem;">Next Step &rarr;</button>
+    </div>
+  </aside>
+
   <!-- Footer -->
   <footer class="app-footer">
     <div>
@@ -2103,6 +2337,7 @@
       setupCanvasResolution();
       renderCurrentEpoch();
       renderHypnogram();
+      refreshTutorialTaskState();
     });
 
     /* =====================================================================
@@ -2249,6 +2484,8 @@
         ruleFeedback.textContent = "Duration < 0.5s or Amplitude < 75 μV";
         ruleFeedback.className = "caliper-rule-tag";
       }
+
+      lastCaliperMeasurement = { dt, dV };
     }
 
     /* =====================================================================
@@ -2371,6 +2608,7 @@
       rationale.textContent = current.aasmRule;
 
       renderHypnogram();
+      refreshTutorialTaskState();
     }
 
     function switchEpoch(newIdx) {
@@ -2453,6 +2691,7 @@
           document.getElementById('guidelinesModal').classList.remove('open');
           document.getElementById('methodologyModal').classList.remove('open');
           document.getElementById('feedbackModal').classList.remove('open');
+          closeTutorial();
           return;
         }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
@@ -2500,6 +2739,7 @@
         toggleCluesBtn.classList.toggle('active', showClues);
         toggleCluesBtn.classList.toggle('green', showClues);
         renderCurrentEpoch();
+        refreshTutorialTaskState();
       });
 
       // Canvas Mouse Drag for Caliper
@@ -2526,6 +2766,7 @@
             caliperTracked = true;
             trackAnalyticsEvent('caliper-measured', 'Digital Caliper Measurement Performed');
           }
+          refreshTutorialTaskState();
         }
       });
 
@@ -2572,6 +2813,8 @@
           document.getElementById('electrodeTitle').textContent = `Electrode Site: ${elName}`;
           document.getElementById('electrodeLobeBadge').textContent = meta.lobe;
           document.getElementById('electrodeDesc').textContent = meta.desc;
+          scalpClickedInTutorial = true;
+          refreshTutorialTaskState();
         });
       });
 
@@ -2603,10 +2846,246 @@
       document.getElementById('runISRAuditBtn').addEventListener('click', () => {
         populateConfusionMatrixSim();
         trackAnalyticsEvent('isr-audit-run', 'Simulated Lab ISR Audit Executed');
+        isrAuditTriggeredInTutorial = true;
+        refreshTutorialTaskState();
         alert("Simulated AASM Inter-Scorer Reliability Audit Recomputed: Cohen's Kappa = 0.884 (Facility Pass).");
       });
 
       setupFeedbackModalHandlers();
+      setupTutorialHandlers();
+    }
+
+    /* =====================================================================
+       8B. INTERACTIVE STUDY TUTORIAL & ISR WALKTHROUGH ENGINE
+       ===================================================================== */
+    let tutorialStepIndex = 0;
+    let tutorialOpen = false;
+    let lastCaliperMeasurement = { dt: 0, dV: 0 };
+    let isrAuditTriggeredInTutorial = false;
+    let scalpClickedInTutorial = false;
+
+    const TUTORIAL_STEPS = [
+      {
+        title: "Step 1: Telemetry & 7-Channel Scan Order",
+        targetSelector: ".telemetry-bar",
+        secondarySelector: ".oscilloscope-panel",
+        tab: "tab-scoring",
+        epochIdx: 0,
+        caliper: false,
+        taskLabel: "Try it: Click 'Show Waveform Markers' above Epoch #1",
+        isComplete: () => showClues,
+        how: "Inspect the top telemetry strip (30.0s window, 10 mm/s paper speed, 60 Hz Notch, EEG 0.3–35 Hz / EMG 10–100 Hz filters), then scan the 7 traces top-to-bottom: Frontal (F4-M1), Central (C4-M1), Occipital (O2-M1), Eyes (E1-M2, E2-M2), Chin EMG, and ECG Lead II.",
+        defs: "<strong>Epoch:</strong> Standardized 30-second sleep scoring page.<br><strong>Notch 60 Hz:</strong> Strips wall-outlet power hum.<br><strong>EOG (E1/E2):</strong> Opposite-mastoid eye leads producing mirror deflections for true eye movements.<br><strong>Chin EMG:</strong> Submental muscle tone indicator.",
+        doctor: "In a hospital PSG, the sleep physician checks impedance (&lt; 5 kΩ) and filters first, then reviews backup contralateral leads (F3-M2, C3-M2, O1-M2) plus respiratory/SpO2 channels.",
+        isr: "Always scan in fixed clinical order: <strong>Chin EMG &rarr; EOG &rarr; O2/C4/F4 EEG</strong>. Misreading one channel without checking the others is a primary cause of ISR discordance."
+      },
+      {
+        title: "Step 2: Wake vs. N1 Boundary (Epoch #2)",
+        targetSelector: ".oscilloscope-panel",
+        tab: "tab-scoring",
+        epochIdx: 1,
+        caliper: false,
+        taskLabel: "Try it: Score Epoch #2 as [2] Stage N1 below",
+        isComplete: () => scoredStages[1] === "N1",
+        how: "Compare Epoch #1 (steady 10 Hz Alpha in O2-M1) with Epoch #2: occipital alpha drops out into 4–7 Hz theta, slow rolling eye movements appear on E1/E2, and a Vertex Sharp Wave spikes in C4-M1 at 14.2s. Click <strong>Stage N1</strong> (or press 2).",
+        defs: "<strong>Alpha Rhythm (8–13 Hz):</strong> Eyes-closed Wake rhythm in O2-M1.<br><strong>LAMF (4–7 Hz):</strong> Low-Amplitude Mixed-Frequency theta replacing alpha in N1.<br><strong>SEMs:</strong> Slow Rolling Eye Movements (&lt; 0.5 Hz).<br><strong>Vertex Wave:</strong> Sharp central spike (&lt; 200 ms).",
+        doctor: "Doctors carefully audit the first Wake-to-N1 epoch to establish exact Sleep Onset Latency and exclude medication or drowsiness artifacts.",
+        isr: "<strong>W &harr; N1 is the #1 ISR error in sleep labs.</strong> AASM rules require <strong>&gt; 50% (&gt; 15 s)</strong> alpha dropout for N1; guessing without timing the 15s midpoint drops lab concordance."
+      },
+      {
+        title: "Step 3: Digital Caliper &ge; 0.50 s Rule (Epoch #4)",
+        targetSelector: ".oscilloscope-panel",
+        tab: "tab-scoring",
+        epochIdx: 3,
+        caliper: true,
+        taskLabel: "Try it: Measure &ge; 0.50 s spindle on C4-M1 &amp; score [3] N2",
+        isComplete: () => lastCaliperMeasurement.dt >= 0.50 && scoredStages[3] === "N2",
+        how: "Digital Caliper is now ON! Drag a box across the 14 Hz burst on <strong>C4-M1 (11.2s–11.9s)</strong> until the top-right readout turns green (<strong>&ge; 0.50 s</strong>), then assign <strong>[3] Stage N2</strong>.",
+        defs: "<strong>Sleep Spindle (11–16 Hz):</strong> Waxing-and-waning central burst lasting <strong>&ge; 0.50 s</strong>.<br><strong>K-Complex:</strong> Frontal sharp negative + slow positive wave lasting <strong>&ge; 0.50 s</strong> (see Epoch #3 at 17.5s).",
+        doctor: "Interpreting physicians expect technologists to measure borderline bursts with digital calipers before diagnosing Stage N2 sleep onset.",
+        isr: "<strong>Never eyeball borderline spindles.</strong> ISR benchmarks strictly reject bursts &lt; 0.50 s; caliper verification eliminates N1 &harr; N2 boundary drift."
+      },
+      {
+        title: "Step 4: N3 Slow Wave 20% / &gt; 75 &mu;V Rule (Epoch #7)",
+        targetSelector: ".oscilloscope-panel",
+        tab: "tab-scoring",
+        epochIdx: 6,
+        caliper: true,
+        taskLabel: "Try it: Measure &gt; 75 &mu;V delta waves on F4-M1 &amp; score [4] N3",
+        isComplete: () => lastCaliperMeasurement.dV > 75 && scoredStages[6] === "N3",
+        how: "Drag the Digital Caliper vertically &amp; horizontally across the large slow waves on <strong>F4-M1 (5.0s–11.8s)</strong> to confirm peak-to-peak height <strong>&gt; 75 &mu;V</strong> and duration <strong>&ge; 6.0 s (22.6%)</strong>, then score <strong>[4] Stage N3</strong>.",
+        defs: "<strong>Slow Wave Activity (SWA):</strong> 0.5–2.0 Hz delta waves with peak-to-peak amplitude <strong>&gt; 75 &mu;V</strong> in frontal F4-M1.<br><strong>20% Rule:</strong> Must cover <strong>&ge; 6.0 s</strong> cumulative out of 30 s.",
+        doctor: "Physicians verify frontal voltage calibration because slow waves diminish naturally with age and can be mimicked by sweat or eye-blink artifacts.",
+        isr: "<strong>N2 &harr; N3 drift</strong> occurs when scorers guess wave height instead of confirming <strong>&gt; 75 &mu;V</strong> and summing <strong>&ge; 6.0 s</strong>."
+      },
+      {
+        title: "Step 5: Stage REM Triad &amp; Live Hypnogram (Epoch #6)",
+        targetSelector: ".analytics-grid",
+        secondarySelector: ".scoring-cockpit",
+        tab: "tab-scoring",
+        epochIdx: 5,
+        caliper: false,
+        taskLabel: "Try it: Score Epoch #6 as [5] Stage REM &amp; check Hypnogram",
+        isComplete: () => scoredStages[5] === "R",
+        how: "On Epoch #6, confirm flat <strong>Chin1-Chin2</strong> atonia + conjugate <strong>E1/E2 REM bursts</strong> (14–17.5s) + 3 Hz sawtooth waves. Score <strong>[5] Stage REM</strong>, then inspect your Live Hypnogram and TRT / TST / SE % below.",
+        defs: "<strong>Atonia:</strong> Lowest chin EMG tone of the recording.<br><strong>TRT:</strong> Total Recording Time (4.0 min).<br><strong>TST:</strong> Total Sleep Time (N1+N2+N3+REM).<br><strong>SE %:</strong> (TST / Scored Time) &times; 100.",
+        doctor: "Doctors read the whole-night hypnogram for 90–110 min sleep cycles, REM latency, and REM Sleep Behavior Disorder (loss of chin atonia).",
+        isr: "All 3 REM criteria must align; mis-scoring Wake or N1 systematically distorts <strong>TST</strong> and <strong>Sleep Efficiency %</strong> on clinical reports."
+      },
+      {
+        title: "Step 6: Auditing ISR &amp; Cohen's Kappa (Lab QA Tab)",
+        targetSelector: ".isr-audit-grid",
+        tab: "tab-qa",
+        epochIdx: null,
+        caliper: false,
+        taskLabel: "Try it: Click 'Run Simulated Laboratory Audit'",
+        isComplete: () => isrAuditTriggeredInTutorial,
+        how: "Examine the <strong>Cohen's Kappa (&kappa; = 0.884)</strong> card, scan the 5&times;5 <strong>Diagnostic Confusion Matrix</strong> (green diagonals = matches; pink off-diagonals = boundary errors), read the Remediation Finding, and click <strong>Run Simulated Laboratory Audit</strong>.",
+        defs: "<strong>Cohen's Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>)/(1 &minus; P<sub>e</sub>)):</strong> Agreement adjusted for chance (&gt; 0.80 = clinical compliance).<br><strong>Confusion Matrix:</strong> Maps True Gold Standard vs. Technician score.",
+        doctor: "The Sleep Center Medical Director conducts monthly/quarterly AASM ISR audits and prescribes targeted retraining wherever stage concordance drops.",
+        isr: "Accredited labs target <strong>&ge; 85% overall agreement</strong> (&kappa; &gt; 0.80) and must remediate specific drift (most often N1 vs. W and N2 vs. N3)."
+      },
+      {
+        title: "Step 7: 10-20 Electrode Anatomy &amp; Phase Reversals",
+        targetSelector: ".scalp-view-container",
+        tab: "tab-montage",
+        epochIdx: null,
+        caliper: false,
+        taskLabel: "Try it: Click any electrode (C4, F4, O2, M1) on the scalp map",
+        isComplete: () => scalpClickedInTutorial,
+        how: "Click any electrode dot on the 2D International 10-20 scalp map to review its cortical lobe and PSG role, then compare <strong>Referential (AASM)</strong> vs. <strong>Bipolar</strong> montages on the right.",
+        defs: "<strong>10-20 System:</strong> Electrode spacing at 10%/20% distances from Nasion to Inion (odd = left, even = right).<br><strong>Phase Reversal:</strong> Opposite channel deflections pointing toward a shared electrode (e.g. C3) localizing a spike.",
+        doctor: "Neurologists score sleep in Referential montage (high amplitude) and flip to Bipolar ('Double Banana') to distinguish nocturnal seizures from benign vertex waves.",
+        isr: "Accurate 10-20 lead placement prevents eye-blink bleed into frontal leads and avoids false arousal or N2 scoring from electrode pop artifacts."
+      }
+    ];
+
+    function clearTutorialSpotlights() {
+      document.querySelectorAll('.tutorial-spotlight-active').forEach(el => {
+        el.classList.remove('tutorial-spotlight-active');
+      });
+    }
+
+    function activateAppTab(tabId) {
+      document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+      });
+      document.querySelectorAll('.tab-content').forEach(c => {
+        c.classList.toggle('active', c.id === tabId);
+      });
+      if (tabId === 'tab-scoring') {
+        setupCanvasResolution();
+        renderCurrentEpoch();
+        renderHypnogram();
+      }
+    }
+
+    function setCaliperEnabled(enabled) {
+      caliperActive = enabled;
+      toggleCaliperBtn.classList.toggle('active', caliperActive);
+      toggleCaliperBtn.innerHTML = caliperActive ? `📐 Digital Caliper: ON` : `📐 Digital Caliper: OFF`;
+      psgCanvas.classList.toggle('caliper-mode', caliperActive);
+      caliperOverlay.classList.toggle('visible', caliperActive);
+      if (!caliperActive) {
+        caliperStart = null;
+        caliperEnd = null;
+      }
+      renderCurrentEpoch();
+    }
+
+    function refreshTutorialTaskState() {
+      if (!tutorialOpen) return;
+      const step = TUTORIAL_STEPS[tutorialStepIndex];
+      const done = Boolean(step.isComplete());
+      const box = document.getElementById('tutorialTaskStatus');
+      const badge = document.getElementById('tutorialTaskBadge');
+      box.classList.toggle('done', done);
+      badge.textContent = done ? "✔ Replicated!" : "Try Step";
+
+      const dotsContainer = document.getElementById('tutorialDots');
+      Array.from(dotsContainer.children).forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === tutorialStepIndex);
+        dot.classList.toggle('completed', Boolean(TUTORIAL_STEPS[idx].isComplete()));
+      });
+    }
+
+    function renderTutorialStep(idx) {
+      tutorialStepIndex = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, idx));
+      const step = TUTORIAL_STEPS[tutorialStepIndex];
+
+      activateAppTab(step.tab);
+      if (step.epochIdx !== null && step.epochIdx !== currentEpochIndex) {
+        switchEpoch(step.epochIdx);
+      }
+      setCaliperEnabled(Boolean(step.caliper));
+
+      clearTutorialSpotlights();
+      const targetEl = document.querySelector(step.targetSelector);
+      if (targetEl) {
+        targetEl.classList.add('tutorial-spotlight-active');
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (step.secondarySelector) {
+        const secEl = document.querySelector(step.secondarySelector);
+        if (secEl) secEl.classList.add('tutorial-spotlight-active');
+      }
+
+      document.getElementById('tutorialStepPill').textContent = `STEP ${tutorialStepIndex + 1} OF ${TUTORIAL_STEPS.length}`;
+      document.getElementById('tutorialStepTitle').textContent = step.title;
+      document.getElementById('tutorialTaskText').innerHTML = step.taskLabel;
+      document.getElementById('tutorialHowText').innerHTML = step.how;
+      document.getElementById('tutorialDefsText').innerHTML = step.defs;
+      document.getElementById('tutorialDoctorText').innerHTML = step.doctor;
+      document.getElementById('tutorialIsrText').innerHTML = step.isr;
+
+      document.getElementById('prevTutorialBtn').disabled = (tutorialStepIndex === 0);
+      const nextBtn = document.getElementById('nextTutorialBtn');
+      nextBtn.textContent = (tutorialStepIndex === TUTORIAL_STEPS.length - 1) ? "Finish Tour ✔" : "Next Step →";
+
+      refreshTutorialTaskState();
+    }
+
+    function openTutorial(startIdx = 0) {
+      tutorialOpen = true;
+      document.getElementById('tutorialCoachPanel').classList.add('open');
+      renderTutorialStep(startIdx);
+      trackAnalyticsEvent('tutorial-started', 'Interactive ISR Study Tutorial Opened');
+    }
+
+    function closeTutorial() {
+      tutorialOpen = false;
+      document.getElementById('tutorialCoachPanel').classList.remove('open');
+      clearTutorialSpotlights();
+    }
+
+    function setupTutorialHandlers() {
+      const dotsContainer = document.getElementById('tutorialDots');
+      dotsContainer.innerHTML = '';
+      TUTORIAL_STEPS.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'tutorial-dot';
+        dot.setAttribute('aria-label', `Go to tutorial step ${idx + 1}`);
+        dot.addEventListener('click', () => renderTutorialStep(idx));
+        dotsContainer.appendChild(dot);
+      });
+
+      document.getElementById('openTutorialBtn').addEventListener('click', () => openTutorial(0));
+      document.getElementById('closeTutorialBtn').addEventListener('click', closeTutorial);
+      document.getElementById('dockTutorialBtn').addEventListener('click', () => {
+        document.getElementById('tutorialCoachPanel').classList.toggle('dock-left');
+      });
+      document.getElementById('prevTutorialBtn').addEventListener('click', () => {
+        if (tutorialStepIndex > 0) renderTutorialStep(tutorialStepIndex - 1);
+      });
+      document.getElementById('nextTutorialBtn').addEventListener('click', () => {
+        if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
+          renderTutorialStep(tutorialStepIndex + 1);
+        } else {
+          trackAnalyticsEvent('tutorial-completed', 'Completed All 7 Study Tutorial Steps');
+          closeTutorial();
+        }
+      });
     }
 
     /* =====================================================================
@@ -2658,7 +3137,7 @@
         }
         if (activeSeconds >= ACTIVE_FEEDBACK_DELAY_SECONDS) {
           const anyModalOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
-          if (!anyModalOpen && !isDraggingCaliper) {
+          if (!anyModalOpen && !isDraggingCaliper && !tutorialOpen) {
             window.clearInterval(timerId);
             openFeedbackModal(true);
           }
