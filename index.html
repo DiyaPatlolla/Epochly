@@ -5,49 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NeuroEpoch | Clinical AASM 30-Second Polysomnography & Quality Assurance Lab</title>
   <meta name="description" content="Clinical electrophysiology 30-second epoch sleep staging simulator, digital caliper measurement tool, and laboratory quality assurance inter-scorer reliability platform aligned with UNC NDSS student learning outcomes.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #06090e;
-      --bg-surface: #0c121c;
-      --bg-card: #121a28;
-      --bg-card-hover: #182337;
-      --border: #1e2c42;
-      --border-highlight: #2f4567;
-      --text-main: #f0f4fc;
-      --text-muted: #8b9bb4;
-      --text-sub: #5c6c84;
-      
-      --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.2);
-      --emerald: #10b981;
-      --emerald-glow: rgba(16, 185, 129, 0.2);
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --indigo: #6366f1;
-      --purple: #a855f7;
+      --bg-base: #ffffff;
+      --bg-surface: #fbfcfe;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --border: #e2e8f0;
+      --border-highlight: #cbd5e1;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-sub: #64748b;
 
-      --stage-w: #ef4444;
-      --stage-n1: #f97316;
-      --stage-n2: #3b82f6;
-      --stage-n3: #8b5cf6;
-      --stage-rem: #10b981;
+      /* Light Pink, Blue, Green, and Yellow Accents (paired with readable ink) */
+      --pastel-blue-bg: #eff6ff;
+      --pastel-blue-border: #93c5fd;
+      --pastel-pink-bg: #fdf2f8;
+      --pastel-pink-border: #f9a8d4;
+      --pastel-green-bg: #f0fdf4;
+      --pastel-green-border: #86efac;
+      --pastel-yellow-bg: #fefce8;
+      --pastel-yellow-border: #fde047;
 
-      --psg-grid-major: rgba(56, 189, 248, 0.12);
-      --psg-grid-minor: rgba(56, 189, 248, 0.04);
-      --psg-trace: #38bdf8;
-      --psg-eog: #34d399;
-      --psg-emg: #f472b6;
-      --psg-ecg: #fb923c;
+      --cyan: #2563eb;          /* Crisp readable blue ink on white/light blue */
+      --cyan-glow: rgba(147, 197, 253, 0.45);
+      --emerald: #15803d;       /* Crisp readable green ink on white/light green */
+      --emerald-glow: rgba(134, 239, 172, 0.45);
+      --amber: #a16207;         /* Crisp readable warm-yellow ink on white/light yellow */
+      --rose: #be185d;          /* Crisp readable rose-pink ink on white/light pink */
+      --indigo: #3b82f6;
+      --purple: #7c3aed;
+
+      --stage-w: #be185d;       /* Light pink accent */
+      --stage-n1: #a16207;      /* Light yellow/amber accent */
+      --stage-n2: #1d4ed8;      /* Light blue accent */
+      --stage-n3: #6d28d9;      /* Soft lavender accent */
+      --stage-rem: #15803d;     /* Light green accent */
+
+      --psg-grid-major: rgba(147, 197, 253, 0.45);
+      --psg-grid-minor: rgba(191, 219, 254, 0.25);
+      --psg-trace: #2563eb;
+      --psg-eog: #16a34a;
+      --psg-emg: #db2777;
+      --psg-ecg: #d97706;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, 'Times New Roman', serif; }
     body {
       background-color: var(--bg-base);
       color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: Georgia, 'Times New Roman', serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -56,7 +63,7 @@
 
     /* Top Clinical Navigation Bar */
     header.clinical-header {
-      background: rgba(12, 18, 28, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       position: sticky;
@@ -80,40 +87,42 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0284c7, #6366f1);
+      background: linear-gradient(135deg, #93c5fd, #f9a8d4);
+      border: 1px solid #bfdbfe;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 20px var(--cyan-glow);
+      box-shadow: 0 4px 12px rgba(147, 197, 253, 0.35);
     }
 
     .brand-icon svg {
       width: 24px;
       height: 24px;
       fill: none;
-      stroke: #ffffff;
+      stroke: #1e293b;
       stroke-width: 2;
     }
 
     .brand-title h1 {
       font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--text-main);
     }
 
     .brand-title h1 span.highlight {
-      background: linear-gradient(90deg, var(--cyan), #818cf8);
+      background: linear-gradient(90deg, #2563eb, #db2777);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand-title p {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       white-space: nowrap;
     }
 
@@ -129,10 +138,10 @@
 
     .nav-tab-btn {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       color: var(--text-muted);
       padding: 6px 11px;
-      font-size: 0.78rem;
+      font-size: 0.79rem;
       font-weight: 600;
       border-radius: 7px;
       cursor: pointer;
@@ -145,15 +154,16 @@
 
     .nav-tab-btn:hover {
       color: var(--text-main);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--pastel-pink-bg);
+      border-color: var(--pastel-pink-border);
     }
 
     .nav-tab-btn.active {
-      color: #fff;
-      background: var(--cyan);
-      color: #06090e;
+      background: var(--pastel-blue-bg);
+      border-color: var(--pastel-blue-border);
+      color: #1d4ed8;
       font-weight: 700;
-      box-shadow: 0 0 14px var(--cyan-glow);
+      box-shadow: 0 2px 8px rgba(147, 197, 253, 0.35);
     }
 
     .header-meta {
@@ -167,9 +177,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.68rem;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 4px 8px;
+      font-size: 0.7rem;
+      font-family: Georgia, serif;
+      padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -178,7 +188,8 @@
     }
 
     .badge.pulse-green {
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: var(--pastel-green-border);
+      background: var(--pastel-green-bg);
       color: var(--emerald);
     }
 
@@ -186,23 +197,23 @@
       content: '';
       width: 7px;
       height: 7px;
-      background: var(--emerald);
+      background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 8px var(--emerald);
+      box-shadow: 0 0 6px rgba(34, 197, 94, 0.55);
       animation: pulse 2s infinite;
     }
 
     .badge.synthetic {
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.08);
+      border-color: var(--pastel-yellow-border);
+      background: var(--pastel-yellow-bg);
       color: var(--amber);
     }
 
     a.badge.feedback-link,
     button.badge.feedback-link {
-      border-color: rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--cyan);
+      border-color: var(--pastel-pink-border);
+      background: var(--pastel-pink-bg);
+      color: var(--rose);
       text-decoration: none;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -210,26 +221,26 @@
 
     a.badge.feedback-link:hover,
     button.badge.feedback-link:hover {
-      background: rgba(56, 189, 248, 0.2);
-      border-color: var(--cyan);
-      color: #ffffff;
+      background: #fbcfe8;
+      border-color: #f472b6;
+      color: #831843;
     }
 
     /* Simulated / HIPAA Educational Notice Strip */
     .sim-notice-bar {
-      background: rgba(56, 189, 248, 0.06);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      background: linear-gradient(90deg, var(--pastel-yellow-bg), var(--pastel-pink-bg), var(--pastel-blue-bg));
+      border-bottom: 1px solid var(--border);
       padding: 6px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      font-size: 0.75rem;
-      color: var(--text-muted);
+      font-size: 0.76rem;
+      color: var(--text-main);
     }
 
     .sim-notice-bar strong {
-      color: var(--cyan);
+      color: var(--amber);
       font-weight: 700;
     }
 
@@ -237,9 +248,9 @@
       background: transparent;
       border: none;
       color: var(--cyan);
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-family: Georgia, serif;
+      font-size: 0.76rem;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       text-decoration: underline;
@@ -247,26 +258,26 @@
     }
 
     .notice-link-btn:hover {
-      color: #7dd3fc;
+      color: var(--rose);
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.45; transform: scale(0.85); }
     }
 
     /* Sub-bar / Telemetry Banner */
     .telemetry-bar {
-      background: #090e17;
-      border-bottom: 1px solid var(--border);
+      background: var(--pastel-blue-bg);
+      border-bottom: 1px solid #dbeafe;
       padding: 6px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-family: Georgia, serif;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
@@ -278,8 +289,8 @@
     }
 
     .telemetry-item span.val {
-      color: var(--cyan);
-      font-weight: 600;
+      color: #1d4ed8;
+      font-weight: 700;
     }
 
     /* Main App Layout */
@@ -306,17 +317,17 @@
 
     /* Clinical Diagnostic Oscilloscope Section */
     .oscilloscope-panel {
-      background: var(--bg-surface);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
     }
 
     .oscilloscope-header {
-      background: var(--bg-card);
+      background: linear-gradient(90deg, var(--pastel-blue-bg), #ffffff, var(--pastel-pink-bg));
       border-bottom: 1px solid var(--border);
       padding: 10px 18px;
       display: flex;
@@ -334,21 +345,21 @@
     }
 
     .epoch-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       font-size: 0.82rem;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--cyan);
+      background: var(--pastel-blue-bg);
+      color: #1d4ed8;
       padding: 5px 10px;
       border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid var(--pastel-blue-border);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .btn-icon {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid var(--border-highlight);
       color: var(--text-main);
       padding: 6px 12px;
       border-radius: 6px;
@@ -364,8 +375,8 @@
     }
 
     .btn-icon:hover {
-      background: var(--border);
-      border-color: var(--border-highlight);
+      background: var(--pastel-blue-bg);
+      border-color: var(--pastel-blue-border);
     }
 
     .tool-controls {
@@ -376,8 +387,8 @@
     }
 
     .toggle-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid var(--border-highlight);
       color: var(--text-muted);
       padding: 6px 12px;
       border-radius: 6px;
@@ -392,24 +403,30 @@
       gap: 6px;
     }
 
+    .toggle-btn:hover {
+      background: var(--pastel-yellow-bg);
+      border-color: var(--pastel-yellow-border);
+      color: var(--text-main);
+    }
+
     .toggle-btn.active {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: var(--amber);
+      background: var(--pastel-yellow-bg);
+      border-color: #eab308;
       color: var(--amber);
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.25);
     }
 
     .toggle-btn.active.green {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: var(--emerald);
+      background: var(--pastel-green-bg);
+      border-color: #4ade80;
       color: var(--emerald);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+      box-shadow: 0 2px 8px rgba(74, 222, 128, 0.25);
     }
 
-    /* Screen Canvas Canvas Container */
+    /* Screen Canvas Container */
     .canvas-viewport-wrapper {
       position: relative;
-      background: #04070c;
+      background: #ffffff;
       width: 100%;
       height: 480px;
       user-select: none;
@@ -431,14 +448,14 @@
       position: absolute;
       top: 14px;
       right: 18px;
-      background: rgba(12, 18, 28, 0.92);
+      background: rgba(254, 252, 232, 0.96);
       backdrop-filter: blur(8px);
-      border: 1px solid var(--amber);
+      border: 1px solid #facc15;
       border-radius: 8px;
       padding: 10px 14px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       font-size: 0.78rem;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
       display: none;
       z-index: 20;
     }
@@ -467,17 +484,17 @@
       margin-top: 6px;
       padding: 4px 6px;
       border-radius: 4px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       text-align: center;
-      background: rgba(245, 158, 11, 0.15);
+      background: #fef9c3;
       color: var(--amber);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+      border: 1px solid #fde047;
     }
 
     .caliper-rule-tag.met {
-      background: rgba(16, 185, 129, 0.15);
+      background: var(--pastel-green-bg);
       color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.3);
+      border-color: var(--pastel-green-border);
     }
 
     /* Epoch Scoring Action Area */
@@ -489,6 +506,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
     }
 
     .scoring-cockpit-header {
@@ -531,17 +549,17 @@
       position: absolute;
       top: 6px;
       right: 8px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-family: Georgia, serif;
+      font-size: 0.68rem;
       color: var(--text-sub);
-      background: rgba(255, 255, 255, 0.05);
+      background: #f1f5f9;
       padding: 2px 5px;
       border-radius: 4px;
     }
 
     .stage-btn span.stage-code {
       font-size: 1.15rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.01em;
     }
 
@@ -557,46 +575,50 @@
     }
 
     .stage-btn[data-stage="W"]:hover, .stage-btn[data-stage="W"].selected {
-      border-color: var(--stage-w);
+      background: var(--pastel-pink-bg);
+      border-color: var(--pastel-pink-border);
       color: var(--stage-w);
-      box-shadow: 0 0 16px rgba(239, 68, 68, 0.25);
+      box-shadow: 0 4px 14px rgba(249, 168, 212, 0.35);
     }
 
     .stage-btn[data-stage="N1"]:hover, .stage-btn[data-stage="N1"].selected {
-      border-color: var(--stage-n1);
+      background: var(--pastel-yellow-bg);
+      border-color: var(--pastel-yellow-border);
       color: var(--stage-n1);
-      box-shadow: 0 0 16px rgba(249, 115, 22, 0.25);
+      box-shadow: 0 4px 14px rgba(253, 224, 71, 0.35);
     }
 
     .stage-btn[data-stage="N2"]:hover, .stage-btn[data-stage="N2"].selected {
-      border-color: var(--stage-n2);
+      background: var(--pastel-blue-bg);
+      border-color: var(--pastel-blue-border);
       color: var(--stage-n2);
-      box-shadow: 0 0 16px rgba(59, 130, 246, 0.25);
+      box-shadow: 0 4px 14px rgba(147, 197, 253, 0.35);
     }
 
     .stage-btn[data-stage="N3"]:hover, .stage-btn[data-stage="N3"].selected {
-      border-color: var(--stage-n3);
+      background: #f5f3ff;
+      border-color: #c4b5fd;
       color: var(--stage-n3);
-      box-shadow: 0 0 16px rgba(139, 92, 246, 0.25);
+      box-shadow: 0 4px 14px rgba(196, 181, 253, 0.35);
     }
 
     .stage-btn[data-stage="R"]:hover, .stage-btn[data-stage="R"].selected {
-      border-color: var(--stage-rem);
+      background: var(--pastel-green-bg);
+      border-color: var(--pastel-green-border);
       color: var(--stage-rem);
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 4px 14px rgba(134, 239, 172, 0.35);
     }
 
     .stage-btn.selected {
-      background: var(--bg-surface);
-      font-weight: 800;
+      font-weight: 700;
     }
 
     /* Clinical Decision Feedback Card */
     .clinical-feedback-card {
       border-radius: 10px;
       padding: 16px 20px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: var(--pastel-green-bg);
+      border: 1px solid var(--pastel-green-border);
       display: none;
       animation: fadeIn 0.3s ease;
     }
@@ -605,6 +627,11 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+    }
+
+    .clinical-feedback-card.incorrect {
+      background: var(--pastel-pink-bg);
+      border-color: var(--pastel-pink-border);
     }
 
     .feedback-banner {
@@ -630,13 +657,13 @@
     }
 
     .feedback-rationale-box {
-      background: rgba(0, 0, 0, 0.3);
-      border-left: 3px solid var(--cyan);
+      background: #ffffff;
+      border-left: 3px solid var(--pastel-blue-border);
       padding: 10px 14px;
       border-radius: 0 6px 6px 0;
       font-size: 0.82rem;
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
     }
 
     @keyframes fadeIn {
@@ -659,6 +686,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
     }
 
     .dashboard-card-header {
@@ -668,7 +696,7 @@
     }
 
     .dashboard-card-header h4 {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--text-main);
       display: flex;
@@ -680,7 +708,7 @@
       position: relative;
       width: 100%;
       height: 140px;
-      background: #04070c;
+      background: #ffffff;
       border-radius: 8px;
       border: 1px solid var(--border);
       overflow: hidden;
@@ -714,7 +742,7 @@
     }
 
     .metric-row span.value {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       font-weight: 700;
       color: var(--text-main);
     }
@@ -727,8 +755,8 @@
     }
 
     .stat-hero-card {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 9, 14, 0.95));
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: linear-gradient(135deg, var(--pastel-green-bg), #ffffff);
+      border: 1px solid var(--pastel-green-border);
       border-radius: 12px;
       padding: 22px;
       display: flex;
@@ -738,8 +766,8 @@
 
     .stat-hero-number {
       font-size: 2.8rem;
-      font-weight: 800;
-      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-family: Georgia, serif;
       color: var(--emerald);
       letter-spacing: -0.02em;
     }
@@ -753,7 +781,7 @@
     .confusion-matrix-table {
       width: 100%;
       border-collapse: collapse;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       font-size: 0.78rem;
       margin-top: 8px;
     }
@@ -765,19 +793,19 @@
     }
 
     .confusion-matrix-table th {
-      background: var(--bg-surface);
-      color: var(--text-muted);
-      font-weight: 600;
+      background: var(--pastel-blue-bg);
+      color: var(--text-main);
+      font-weight: 700;
     }
 
     .confusion-matrix-table td.diagonal {
-      background: rgba(16, 185, 129, 0.15);
+      background: var(--pastel-green-bg);
       color: var(--emerald);
       font-weight: 700;
     }
 
     .confusion-matrix-table td.error {
-      background: rgba(244, 63, 94, 0.12);
+      background: var(--pastel-pink-bg);
       color: var(--rose);
     }
 
@@ -812,15 +840,15 @@
     }
 
     .scalp-node circle {
-      fill: var(--bg-surface);
-      stroke: var(--cyan);
+      fill: #ffffff;
+      stroke: var(--pastel-blue-border);
       stroke-width: 2;
       transition: all 0.2s ease;
     }
 
     .scalp-node text {
       fill: var(--text-main);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       font-size: 11px;
       font-weight: 700;
       text-anchor: middle;
@@ -829,13 +857,13 @@
     }
 
     .scalp-node:hover circle, .scalp-node.active circle {
-      fill: var(--cyan);
-      stroke: #fff;
-      filter: drop-shadow(0 0 8px var(--cyan));
+      fill: #dbeafe;
+      stroke: #2563eb;
+      filter: drop-shadow(0 0 6px rgba(147, 197, 253, 0.7));
     }
 
     .scalp-node:hover text, .scalp-node.active text {
-      fill: #06090e;
+      fill: #1e3a8a;
     }
 
     .electrode-inspector-card {
@@ -849,11 +877,11 @@
     }
 
     .phase-reversal-box {
-      background: #04070c;
-      border: 1px solid var(--border);
+      background: var(--pastel-yellow-bg);
+      border: 1px solid var(--pastel-yellow-border);
       border-radius: 8px;
       padding: 16px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: Georgia, serif;
       font-size: 0.82rem;
       line-height: 1.6;
     }
@@ -862,8 +890,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(4, 7, 12, 0.8);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.35);
+      backdrop-filter: blur(6px);
       z-index: 200;
       display: none;
       align-items: center;
@@ -876,19 +904,20 @@
     }
 
     .modal-window {
-      background: var(--bg-card);
+      background: #ffffff;
       border: 1px solid var(--border-highlight);
       border-radius: 14px;
       width: 100%;
       max-width: 900px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16);
       display: flex;
       flex-direction: column;
     }
 
     .modal-header {
+      background: linear-gradient(90deg, var(--pastel-pink-bg), var(--pastel-blue-bg));
       padding: 18px 24px;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -923,14 +952,14 @@
 
     /* Footer */
     footer.app-footer {
-      background: var(--bg-surface);
+      background: linear-gradient(90deg, var(--pastel-pink-bg), #ffffff, var(--pastel-green-bg));
       border-top: 1px solid var(--border);
       padding: 10px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       white-space: nowrap;
     }
@@ -941,7 +970,7 @@
       text-decoration: none;
       background: transparent;
       border: none;
-      font-family: inherit;
+      font-family: Georgia, serif;
       font-size: inherit;
       cursor: pointer;
       padding: 0;
@@ -949,6 +978,7 @@
 
     footer.app-footer a:hover,
     footer.app-footer .footer-link-btn:hover {
+      color: var(--rose);
       text-decoration: underline;
     }
 
@@ -1001,7 +1031,7 @@
 
     .form-field label {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
     }
 
@@ -1010,11 +1040,11 @@
     .form-textarea {
       width: 100%;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-highlight);
       color: var(--text-main);
       border-radius: 8px;
       padding: 9px 12px;
-      font-family: inherit;
+      font-family: Georgia, serif;
       font-size: 0.85rem;
       outline: none;
       transition: border-color 0.2s ease;
@@ -1023,7 +1053,8 @@
     .form-input:focus,
     .form-select:focus,
     .form-textarea:focus {
-      border-color: var(--cyan);
+      border-color: var(--pastel-blue-border);
+      background: #ffffff;
     }
 
     .form-textarea {
@@ -1040,7 +1071,7 @@
     .star-btn {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      color: var(--text-sub);
+      color: #cbd5e1;
       border-radius: 6px;
       width: 34px;
       height: 32px;
@@ -1050,9 +1081,9 @@
     }
 
     .star-btn.active {
-      border-color: var(--amber);
-      background: rgba(245, 158, 11, 0.14);
-      color: var(--amber);
+      border-color: var(--pastel-yellow-border);
+      background: var(--pastel-yellow-bg);
+      color: #eab308;
     }
 
     .checkbox-field {
@@ -1065,7 +1096,7 @@
     }
 
     .checkbox-field input {
-      accent-color: var(--cyan);
+      accent-color: #ec4899;
     }
 
     .feedback-actions {
@@ -1078,9 +1109,9 @@
     }
 
     .btn-primary {
-      background: var(--cyan);
-      color: #06090e;
-      border: none;
+      background: var(--pastel-blue-bg);
+      color: #1d4ed8;
+      border: 1px solid var(--pastel-blue-border);
       padding: 9px 18px;
       border-radius: 8px;
       font-weight: 700;
@@ -1090,7 +1121,8 @@
     }
 
     .btn-primary:hover {
-      background: #7dd3fc;
+      background: #dbeafe;
+      border-color: #60a5fa;
     }
 
     .btn-primary:disabled {
@@ -1102,8 +1134,8 @@
       display: none;
       flex-direction: column;
       gap: 12px;
-      background: var(--bg-surface);
-      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: var(--pastel-green-bg);
+      border: 1px solid var(--pastel-green-border);
       border-radius: 10px;
       padding: 18px;
     }
@@ -1259,7 +1291,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/></svg>
             AASM Diagnostic Stage Assignment (Press 1–5 or click stage)
           </h3>
-          <span style="font-size: 0.78rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">
+          <span style="font-size: 0.78rem; color: var(--text-muted); font-family: Georgia, serif;">
             Rule: Assign stage occupying &gt; 50% of the 30-second epoch
           </span>
         </div>
@@ -1311,7 +1343,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
               Live Hypnogram (Sleep Architecture Progression)
             </h4>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;" id="hypnogramProgressLabel">
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: Georgia, serif;" id="hypnogramProgressLabel">
               Scored: 0 / 8 Epochs
             </span>
           </div>
@@ -1380,7 +1412,7 @@
             <p class="stat-hero-sub" id="kappaExplanationText">
               Adjusts raw agreement for chance probability. Values &gt; 0.80 indicate strong clinical compliance fulfilling AASM Sleep Facility Accreditation Standards.
             </p>
-            <div style="margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);">
+            <div style="margin-top: 8px; font-family: Georgia, serif; font-size: 0.78rem; color: var(--text-muted);">
               Overall Agreement: <strong style="color: var(--text-main);" id="overallAgreementVal">91.4%</strong> (Target &ge; 85%)
             </div>
           </div>
@@ -1410,7 +1442,7 @@
         </div>
 
         <!-- Automated Clinical Remediation Report -->
-        <div class="guideline-card" style="margin-top: 14px; border-color: rgba(56, 189, 248, 0.3);">
+        <div class="guideline-card" style="margin-top: 14px; background: var(--pastel-blue-bg); border-color: var(--pastel-blue-border);">
           <h4 style="color: var(--cyan);">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
             Automated Quality Manager Clinical Audit &amp; Remediation Finding
@@ -1440,20 +1472,20 @@
           <div class="scalp-svg-wrapper">
             <svg viewBox="0 0 400 400" width="100%" height="100%">
               <!-- Head Outline -->
-              <circle cx="200" cy="200" r="160" fill="#090e17" stroke="#1e2c42" stroke-width="3"/>
+              <circle cx="200" cy="200" r="160" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="3"/>
               <!-- Nose (Nasion) -->
-              <polygon points="185,40 215,40 200,12" fill="#121a28" stroke="#1e2c42" stroke-width="2"/>
-              <text x="200" y="32" fill="#5c6c84" font-size="10" font-family="'JetBrains Mono'" text-anchor="middle">NASION</text>
+              <polygon points="185,40 215,40 200,12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+              <text x="200" y="32" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">NASION</text>
               <!-- Ears (Preauricular) -->
-              <ellipse cx="38" cy="200" rx="10" ry="24" fill="#121a28" stroke="#1e2c42" stroke-width="2"/>
-              <text x="22" y="204" fill="#5c6c84" font-size="10" font-family="'JetBrains Mono'" text-anchor="middle">L</text>
-              <ellipse cx="362" cy="200" rx="10" ry="24" fill="#121a28" stroke="#1e2c42" stroke-width="2"/>
-              <text x="378" y="204" fill="#5c6c84" font-size="10" font-family="'JetBrains Mono'" text-anchor="middle">R</text>
-              <text x="200" y="380" fill="#5c6c84" font-size="10" font-family="'JetBrains Mono'" text-anchor="middle">INION</text>
+              <ellipse cx="38" cy="200" rx="10" ry="24" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
+              <text x="22" y="204" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">L</text>
+              <ellipse cx="362" cy="200" rx="10" ry="24" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
+              <text x="378" y="204" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">R</text>
+              <text x="200" y="380" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">INION</text>
 
               <!-- Reference Grid Lines -->
-              <line x1="200" y1="40" x2="200" y2="360" stroke="#1e2c42" stroke-dasharray="4,4"/>
-              <line x1="40" y1="200" x2="360" y2="200" stroke="#1e2c42" stroke-dasharray="4,4"/>
+              <line x1="200" y1="40" x2="200" y2="360" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+              <line x1="40" y1="200" x2="360" y2="200" stroke="#e2e8f0" stroke-dasharray="4,4"/>
 
               <!-- Electrode Nodes -->
               <!-- Frontal Polar -->
@@ -1483,7 +1515,7 @@
         <!-- Electrode Details & Phase Reversal Demo -->
         <div class="electrode-inspector-card">
           <div>
-            <span class="badge" style="color: var(--cyan); border-color: var(--cyan);" id="electrodeLobeBadge">CENTRAL REGION (LEFT HEMISPHERE)</span>
+            <span class="badge" style="color: var(--cyan); background: var(--pastel-blue-bg); border-color: var(--pastel-blue-border);" id="electrodeLobeBadge">CENTRAL REGION (LEFT HEMISPHERE)</span>
             <h3 style="font-size: 1.4rem; font-weight: 800; margin-top: 8px;" id="electrodeTitle">Electrode Site: C3</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 6px;" id="electrodeDesc">
               Located over the left sensorimotor cortex (Rolandic area). Essential in polysomnography and clinical EEG for registering vertex sharp waves, sleep spindles (11–16 Hz), and mu rhythm. Referenced to contralateral mastoid (M2) in standard AASM PSG montage.
@@ -1498,7 +1530,7 @@
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
               In a bipolar longitudinal ("Double Banana") montage, when an epileptic spike occurs under electrode <strong>C3</strong>:
             </p>
-            <div style="background: rgba(0,0,0,0.5); padding: 8px 12px; border-radius: 6px; font-size: 0.76rem; border-left: 3px solid var(--amber);">
+            <div style="background: #ffffff; padding: 8px 12px; border-radius: 6px; font-size: 0.78rem; border: 1px solid var(--pastel-yellow-border); border-left: 3px solid #eab308;">
               • Channel 1 (F3 - C3): Grid 2 is more negative &rarr; <strong>Deflects DOWNWARD</strong><br>
               • Channel 2 (C3 - P3): Grid 1 is more negative &rarr; <strong>Deflects UPWARD</strong><br>
               • <strong>Result</strong>: The two channels point toward each other, localizing the focus to <strong>C3</strong>!
@@ -1607,11 +1639,11 @@
           </div>
         </div>
 
-        <div class="guideline-card" style="border-left: 4px solid var(--indigo);">
-          <h4 style="color: #a5b4fc;">Author &amp; Contact</h4>
+        <div class="guideline-card" style="border-left: 4px solid #f9a8d4; background: var(--pastel-pink-bg);">
+          <h4 style="color: var(--rose);">Author &amp; Contact</h4>
           <p>
             <strong>Built by Diya Patlolla</strong> &mdash; Pre-Medical Student at the <strong>University of North Carolina at Chapel Hill</strong> (Intended Major: <strong>Neurodiagnostics and Sleep Science [NDSS]</strong>). Aligned with UNC NDSS Student Learning Outcomes and ABRET / BRPT / AASM clinical standards.<br>
-            <span style="display: inline-block; margin-top: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted);">
+            <span style="display: inline-block; margin-top: 6px; font-family: Georgia, serif; font-size: 0.8rem; color: var(--text-muted);">
               Email: <a href="mailto:diyapatlolla@gmail.com" style="color: var(--cyan);">diyapatlolla@gmail.com</a> &nbsp;|&nbsp;
               GitHub: <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">github.com/DiyaPatlolla/NeuroEpoch</a>
             </span>
@@ -1669,7 +1701,7 @@
                 <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">★</button>
                 <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">★</button>
                 <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars">★</button>
-                <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--amber); margin-left: 6px;" id="ratingLabel">5 / 5</span>
+                <span style="font-family: Georgia, serif; font-size: 0.8rem; color: var(--amber); margin-left: 6px;" id="ratingLabel">5 / 5</span>
               </div>
             </div>
             <div class="form-field">
@@ -1982,13 +2014,13 @@
     }
 
     const CHANNELS = [
-      { name: "F4-M1", type: "EEG", color: "#38bdf8", scale: 70 },
-      { name: "C4-M1", type: "EEG", color: "#38bdf8", scale: 70 },
-      { name: "O2-M1", type: "EEG", color: "#38bdf8", scale: 70 },
-      { name: "E1-M2", type: "EOG", color: "#34d399", scale: 50 },
-      { name: "E2-M2", type: "EOG", color: "#34d399", scale: 50 },
-      { name: "Chin1-Chin2", type: "EMG", color: "#f472b6", scale: 20 },
-      { name: "ECG Lead II", type: "ECG", color: "#fb923c", scale: 100 }
+      { name: "F4-M1", type: "EEG", color: "#2563eb", scale: 70 },
+      { name: "C4-M1", type: "EEG", color: "#2563eb", scale: 70 },
+      { name: "O2-M1", type: "EEG", color: "#2563eb", scale: 70 },
+      { name: "E1-M2", type: "EOG", color: "#16a34a", scale: 50 },
+      { name: "E2-M2", type: "EOG", color: "#16a34a", scale: 50 },
+      { name: "Chin1-Chin2", type: "EMG", color: "#db2777", scale: 20 },
+      { name: "ECG Lead II", type: "ECG", color: "#d97706", scale: 100 }
     ];
 
     /* =====================================================================
@@ -2081,24 +2113,24 @@
       const W = rect.width;
       const H = rect.height;
 
-      // 1. Clear background
-      ctx.fillStyle = '#04070c';
+      // 1. Clear background (crisp white chart paper)
+      ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Draw 30-Second Time Grid
+      // 2. Draw 30-Second Time Grid (soft pastel blue vertical divisions)
       const secWidth = W / 30.0;
       for (let s = 0; s <= 30; s++) {
         ctx.beginPath();
         ctx.lineWidth = (s % 5 === 0) ? 1.0 : 0.5;
-        ctx.strokeStyle = (s % 5 === 0) ? 'rgba(56, 189, 248, 0.16)' : 'rgba(56, 189, 248, 0.05)';
+        ctx.strokeStyle = (s % 5 === 0) ? 'rgba(147, 197, 253, 0.55)' : 'rgba(191, 219, 254, 0.35)';
         ctx.moveTo(s * secWidth, 0);
         ctx.lineTo(s * secWidth, H);
         ctx.stroke();
 
         // Second Labels at major 5-second intervals
         if (s % 5 === 0) {
-          ctx.fillStyle = '#5c6c84';
-          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.fillStyle = '#64748b';
+          ctx.font = '10px Georgia, serif';
           ctx.fillText(`${s}s`, s * secWidth + 4, H - 6);
         }
       }
@@ -2110,9 +2142,9 @@
       CHANNELS.forEach((ch, idx) => {
         const centerY = (idx + 0.5) * channelSpacing;
 
-        // Baseline reference guide
+        // Baseline reference guide (whisper light pink)
         ctx.beginPath();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+        ctx.strokeStyle = 'rgba(244, 114, 182, 0.16)';
         ctx.lineWidth = 1;
         ctx.moveTo(0, centerY);
         ctx.lineTo(W, centerY);
@@ -2120,11 +2152,11 @@
 
         // Channel Label and Sensitivity Calibration
         ctx.fillStyle = ch.color;
-        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.font = '700 11px Georgia, serif';
         ctx.fillText(ch.name, 12, centerY - 14);
 
-        ctx.fillStyle = '#5c6c84';
-        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '9px Georgia, serif';
         ctx.fillText(`${ch.scale} μV`, 12, centerY - 3);
 
         // Draw Waveform Signal (Sampled at ~600 points across 30 seconds)
@@ -2153,15 +2185,15 @@
               const x2 = (m.tEnd / 30.0) * W;
               const boxW = x2 - x1;
 
-              ctx.fillStyle = 'rgba(245, 158, 11, 0.12)';
+              ctx.fillStyle = 'rgba(250, 204, 21, 0.18)';
               ctx.fillRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
 
-              ctx.strokeStyle = '#f59e0b';
+              ctx.strokeStyle = '#eab308';
               ctx.lineWidth = 1.5;
               ctx.strokeRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
 
-              ctx.fillStyle = '#f59e0b';
-              ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+              ctx.fillStyle = '#a16207';
+              ctx.font = '700 10px Georgia, serif';
               ctx.fillText(`★ ${m.label}`, x1 + 6, centerY - channelSpacing * 0.45 + 14);
             }
           });
@@ -2183,11 +2215,11 @@
       const y1 = Math.min(caliperStart.y, caliperEnd.y);
       const y2 = Math.max(caliperStart.y, caliperEnd.y);
 
-      // Measurement Box
-      ctx.fillStyle = 'rgba(245, 158, 11, 0.15)';
+      // Measurement Box (pastel light yellow fill + golden border)
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
       ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
 
-      ctx.strokeStyle = '#f59e0b';
+      ctx.strokeStyle = '#ca8a04';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([4, 4]);
       ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
@@ -2227,7 +2259,7 @@
       const W = rect.width;
       const H = rect.height;
 
-      hypCtx.fillStyle = '#04070c';
+      hypCtx.fillStyle = '#ffffff';
       hypCtx.fillRect(0, 0, W, H);
 
       const stages = ['W', 'R', 'N1', 'N2', 'N3'];
@@ -2242,13 +2274,13 @@
       // Draw horizontal stage tracks
       stages.forEach(st => {
         hypCtx.beginPath();
-        hypCtx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        hypCtx.strokeStyle = '#e2e8f0';
         hypCtx.moveTo(40, stageY[st]);
         hypCtx.lineTo(W - 10, stageY[st]);
         hypCtx.stroke();
 
-        hypCtx.fillStyle = '#5c6c84';
-        hypCtx.font = '10px "JetBrains Mono", monospace';
+        hypCtx.fillStyle = '#475569';
+        hypCtx.font = '700 10px Georgia, serif';
         hypCtx.fillText(st, 12, stageY[st] + 3);
       });
 
@@ -2259,7 +2291,7 @@
 
       hypCtx.beginPath();
       hypCtx.lineWidth = 2.5;
-      hypCtx.strokeStyle = '#38bdf8';
+      hypCtx.strokeStyle = '#2563eb';
 
       let scoredCount = 0;
       let totalSleepEpochs = 0;
@@ -2318,7 +2350,7 @@
       });
 
       // Feedback card
-      feedbackCard.className = "clinical-feedback-card visible";
+      feedbackCard.className = isCorrect ? "clinical-feedback-card visible" : "clinical-feedback-card visible incorrect";
       const banner = document.getElementById('feedbackBanner');
       const icon = document.getElementById('feedbackIcon');
       const title = document.getElementById('feedbackTitle');
