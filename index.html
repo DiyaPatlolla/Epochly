@@ -1330,6 +1330,11 @@
       padding: 0;
     }
 
+    .tutorial-dot.locked {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .tutorial-dot.active {
       background: #2563eb;
       transform: scale(1.2);
@@ -2334,6 +2339,7 @@
       attachEventListeners();
       populateConfusionMatrixSim();
       initFeedbackPromptTimer();
+      openTutorial(0, true);
     }
 
     function setupCanvasResolution() {
@@ -2635,6 +2641,7 @@
       // Reset caliper
       caliperStart = null;
       caliperEnd = null;
+      lastCaliperMeasurement = { dt: 0, dV: 0 };
 
       // Update button selection state
       const existingScore = scoredStages[newIdx];
@@ -2781,6 +2788,12 @@
             caliperTracked = true;
             trackAnalyticsEvent('caliper-measured', 'Digital Caliper Measurement Performed');
           }
+          if (currentEpochIndex === 3 && lastCaliperMeasurement.dt >= 0.50) {
+            caliperVerifiedSteps.step3 = true;
+          }
+          if (currentEpochIndex === 6 && lastCaliperMeasurement.dV > 75) {
+            caliperVerifiedSteps.step4 = true;
+          }
           refreshTutorialTaskState();
         }
       });
@@ -2874,8 +2887,10 @@
        8B. INTERACTIVE STUDY TUTORIAL & ISR WALKTHROUGH ENGINE
        ===================================================================== */
     let tutorialStepIndex = 0;
+    let highestUnlockedStepIndex = 0;
     let tutorialOpen = false;
     let lastCaliperMeasurement = { dt: 0, dV: 0 };
+    const caliperVerifiedSteps = { step3: false, step4: false };
     let isrAuditTriggeredInTutorial = false;
     let scalpClickedInTutorial = false;
 
@@ -2914,7 +2929,7 @@
         epochIdx: 3,
         caliper: true,
         taskLabel: "Try it: Measure &ge; 0.50 s spindle on C4-M1 &amp; score [3] N2",
-        isComplete: () => lastCaliperMeasurement.dt >= 0.50 && scoredStages[3] === "N2",
+        isComplete: () => (caliperVerifiedSteps.step3 || lastCaliperMeasurement.dt >= 0.50) && scoredStages[3] === "N2",
         how: "Digital Caliper is now ON! Drag a box across the 14 Hz burst on <strong>C4-M1 (11.2s–11.9s)</strong> until the top-right readout turns green (<strong>&ge; 0.50 s</strong>), then assign <strong>[3] Stage N2</strong>.",
         defs: "<strong>Sleep Spindle (11–16 Hz):</strong> Waxing-and-waning central burst lasting <strong>&ge; 0.50 s</strong>.<br><strong>K-Complex:</strong> Frontal sharp negative + slow positive wave lasting <strong>&ge; 0.50 s</strong> (see Epoch #3 at 17.5s).",
         doctor: "Interpreting physicians expect technologists to measure borderline bursts with digital calipers before diagnosing Stage N2 sleep onset.",
@@ -2927,7 +2942,7 @@
         epochIdx: 6,
         caliper: true,
         taskLabel: "Try it: Measure &gt; 75 &mu;V delta waves on F4-M1 &amp; score [4] N3",
-        isComplete: () => lastCaliperMeasurement.dV > 75 && scoredStages[6] === "N3",
+        isComplete: () => (caliperVerifiedSteps.step4 || lastCaliperMeasurement.dV > 75) && scoredStages[6] === "N3",
         how: "Drag the Digital Caliper vertically &amp; horizontally across the large slow waves on <strong>F4-M1 (5.0s–11.8s)</strong> to confirm peak-to-peak height <strong>&gt; 75 &mu;V</strong> and duration <strong>&ge; 6.0 s (22.6%)</strong>, then score <strong>[4] Stage N3</strong>.",
         defs: "<strong>Slow Wave Activity (SWA):</strong> 0.5–2.0 Hz delta waves with peak-to-peak amplitude <strong>&gt; 75 &mu;V</strong> in frontal F4-M1.<br><strong>20% Rule:</strong> Must cover <strong>&ge; 6.0 s</strong> cumulative out of 30 s.",
         doctor: "Physicians verify frontal voltage calibration because slow waves diminish naturally with age and can be mimicked by sweat or eye-blink artifacts.",
@@ -3012,19 +3027,36 @@
       if (!tutorialOpen) return;
       const step = TUTORIAL_STEPS[tutorialStepIndex];
       const done = Boolean(step.isComplete());
+      if (done && tutorialStepIndex + 1 > highestUnlockedStepIndex) {
+        highestUnlockedStepIndex = Math.min(TUTORIAL_STEPS.length - 1, tutorialStepIndex + 1);
+      }
+
       const box = document.getElementById('tutorialTaskStatus');
       const badge = document.getElementById('tutorialTaskBadge');
       box.classList.toggle('done', done);
       badge.textContent = done ? "✔ Replicated!" : "Try Step";
 
+      const nextBtn = document.getElementById('nextTutorialBtn');
+      nextBtn.disabled = !done;
+      if (done) {
+        nextBtn.textContent = (tutorialStepIndex === TUTORIAL_STEPS.length - 1) ? "Finish Tour ✔" : "Next Step →";
+        nextBtn.title = "";
+      } else {
+        nextBtn.textContent = (tutorialStepIndex === TUTORIAL_STEPS.length - 1) ? "Complete Step to Finish" : "Try Step to Continue";
+        nextBtn.title = "Complete the interactive step above before moving on";
+      }
+
       const dotsContainer = document.getElementById('tutorialDots');
       Array.from(dotsContainer.children).forEach((dot, idx) => {
+        const isLocked = idx > highestUnlockedStepIndex;
         dot.classList.toggle('active', idx === tutorialStepIndex);
         dot.classList.toggle('completed', Boolean(TUTORIAL_STEPS[idx].isComplete()));
+        dot.classList.toggle('locked', isLocked);
+        dot.disabled = isLocked;
       });
     }
 
-    function renderTutorialStep(idx) {
+    function renderTutorialStep(idx, skipScroll = false) {
       tutorialStepIndex = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, idx));
       const step = TUTORIAL_STEPS[tutorialStepIndex];
 
@@ -3038,7 +3070,9 @@
       const targetEl = document.querySelector(step.targetSelector);
       if (targetEl) {
         targetEl.classList.add('tutorial-spotlight-active');
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!skipScroll) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }
       if (step.secondarySelector) {
         const secEl = document.querySelector(step.secondarySelector);
@@ -3054,17 +3088,15 @@
       document.getElementById('tutorialIsrText').innerHTML = step.isr;
 
       document.getElementById('prevTutorialBtn').disabled = (tutorialStepIndex === 0);
-      const nextBtn = document.getElementById('nextTutorialBtn');
-      nextBtn.textContent = (tutorialStepIndex === TUTORIAL_STEPS.length - 1) ? "Finish Tour ✔" : "Next Step →";
 
       refreshTutorialTaskState();
     }
 
-    function openTutorial(startIdx = 0) {
+    function openTutorial(startIdx = 0, skipScroll = false) {
       tutorialOpen = true;
       document.body.classList.add('tutorial-open');
       document.getElementById('tutorialCoachPanel').classList.add('open');
-      renderTutorialStep(startIdx);
+      renderTutorialStep(startIdx, skipScroll);
       setupCanvasResolution();
       renderCurrentEpoch();
       renderHypnogram();
@@ -3089,11 +3121,16 @@
         dot.type = 'button';
         dot.className = 'tutorial-dot';
         dot.setAttribute('aria-label', `Go to tutorial step ${idx + 1}`);
-        dot.addEventListener('click', () => renderTutorialStep(idx));
+        dot.addEventListener('click', () => {
+          if (idx <= highestUnlockedStepIndex) renderTutorialStep(idx);
+        });
         dotsContainer.appendChild(dot);
       });
 
-      document.getElementById('openTutorialBtn').addEventListener('click', () => openTutorial(0));
+      document.getElementById('openTutorialBtn').addEventListener('click', () => {
+        const resumeIdx = Math.min(tutorialStepIndex, highestUnlockedStepIndex);
+        openTutorial(resumeIdx, resumeIdx === 0);
+      });
       document.getElementById('closeTutorialBtn').addEventListener('click', closeTutorial);
       document.getElementById('dockTutorialBtn').addEventListener('click', () => {
         const isLeft = document.getElementById('tutorialCoachPanel').classList.toggle('dock-left');
@@ -3106,6 +3143,7 @@
         if (tutorialStepIndex > 0) renderTutorialStep(tutorialStepIndex - 1);
       });
       document.getElementById('nextTutorialBtn').addEventListener('click', () => {
+        if (!TUTORIAL_STEPS[tutorialStepIndex].isComplete()) return;
         if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
           renderTutorialStep(tutorialStepIndex + 1);
         } else {
