@@ -1174,7 +1174,7 @@
       position: fixed;
       bottom: 52px;
       right: 20px;
-      width: 440px;
+      width: 396px;
       max-width: calc(100vw - 32px);
       max-height: calc(100vh - 110px);
       background: #ffffff;
@@ -1185,6 +1185,16 @@
       display: none;
       flex-direction: column;
       overflow: hidden;
+    }
+
+    @media (min-width: 1180px) {
+      body.tutorial-open main.app-container {
+        padding-right: 432px;
+      }
+      body.tutorial-open.tutorial-dock-left main.app-container {
+        padding-right: 24px;
+        padding-left: 432px;
+      }
     }
 
     .tutorial-coach-panel.open {
@@ -1287,6 +1297,11 @@
       background: var(--pastel-green-bg);
       border-color: var(--pastel-green-border);
       color: var(--emerald);
+    }
+
+    #tutorialTaskBadge {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tutorial-coach-footer {
@@ -2893,7 +2908,7 @@
         isr: "<strong>W &harr; N1 is the #1 ISR error in sleep labs.</strong> AASM rules require <strong>&gt; 50% (&gt; 15 s)</strong> alpha dropout for N1; guessing without timing the 15s midpoint drops lab concordance."
       },
       {
-        title: "Step 3: Digital Caliper &ge; 0.50 s Rule (Epoch #4)",
+        title: "Step 3: Digital Caliper ≥ 0.50 s Rule (Epoch #4)",
         targetSelector: ".oscilloscope-panel",
         tab: "tab-scoring",
         epochIdx: 3,
@@ -2906,7 +2921,7 @@
         isr: "<strong>Never eyeball borderline spindles.</strong> ISR benchmarks strictly reject bursts &lt; 0.50 s; caliper verification eliminates N1 &harr; N2 boundary drift."
       },
       {
-        title: "Step 4: N3 Slow Wave 20% / &gt; 75 &mu;V Rule (Epoch #7)",
+        title: "Step 4: N3 Slow Wave 20% / > 75 μV Rule (Epoch #7)",
         targetSelector: ".oscilloscope-panel",
         tab: "tab-scoring",
         epochIdx: 6,
@@ -2919,7 +2934,7 @@
         isr: "<strong>N2 &harr; N3 drift</strong> occurs when scorers guess wave height instead of confirming <strong>&gt; 75 &mu;V</strong> and summing <strong>&ge; 6.0 s</strong>."
       },
       {
-        title: "Step 5: Stage REM Triad &amp; Live Hypnogram (Epoch #6)",
+        title: "Step 5: Stage REM Triad & Live Hypnogram (Epoch #6)",
         targetSelector: ".analytics-grid",
         secondarySelector: ".scoring-cockpit",
         tab: "tab-scoring",
@@ -2933,7 +2948,7 @@
         isr: "All 3 REM criteria must align; mis-scoring Wake or N1 systematically distorts <strong>TST</strong> and <strong>Sleep Efficiency %</strong> on clinical reports."
       },
       {
-        title: "Step 6: Auditing ISR &amp; Cohen's Kappa (Lab QA Tab)",
+        title: "Step 6: Auditing ISR & Cohen's Kappa (Lab QA Tab)",
         targetSelector: ".isr-audit-grid",
         tab: "tab-qa",
         epochIdx: null,
@@ -2946,7 +2961,7 @@
         isr: "Accredited labs target <strong>&ge; 85% overall agreement</strong> (&kappa; &gt; 0.80) and must remediate specific drift (most often N1 vs. W and N2 vs. N3)."
       },
       {
-        title: "Step 7: 10-20 Electrode Anatomy &amp; Phase Reversals",
+        title: "Step 7: 10-20 Electrode Anatomy & Phase Reversals",
         targetSelector: ".scalp-view-container",
         tab: "tab-montage",
         epochIdx: null,
@@ -3047,15 +3062,23 @@
 
     function openTutorial(startIdx = 0) {
       tutorialOpen = true;
+      document.body.classList.add('tutorial-open');
       document.getElementById('tutorialCoachPanel').classList.add('open');
       renderTutorialStep(startIdx);
+      setupCanvasResolution();
+      renderCurrentEpoch();
+      renderHypnogram();
       trackAnalyticsEvent('tutorial-started', 'Interactive ISR Study Tutorial Opened');
     }
 
     function closeTutorial() {
       tutorialOpen = false;
-      document.getElementById('tutorialCoachPanel').classList.remove('open');
+      document.body.classList.remove('tutorial-open', 'tutorial-dock-left');
+      document.getElementById('tutorialCoachPanel').classList.remove('open', 'dock-left');
       clearTutorialSpotlights();
+      setupCanvasResolution();
+      renderCurrentEpoch();
+      renderHypnogram();
     }
 
     function setupTutorialHandlers() {
@@ -3073,7 +3096,11 @@
       document.getElementById('openTutorialBtn').addEventListener('click', () => openTutorial(0));
       document.getElementById('closeTutorialBtn').addEventListener('click', closeTutorial);
       document.getElementById('dockTutorialBtn').addEventListener('click', () => {
-        document.getElementById('tutorialCoachPanel').classList.toggle('dock-left');
+        const isLeft = document.getElementById('tutorialCoachPanel').classList.toggle('dock-left');
+        document.body.classList.toggle('tutorial-dock-left', isLeft);
+        setupCanvasResolution();
+        renderCurrentEpoch();
+        renderHypnogram();
       });
       document.getElementById('prevTutorialBtn').addEventListener('click', () => {
         if (tutorialStepIndex > 0) renderTutorialStep(tutorialStepIndex - 1);
