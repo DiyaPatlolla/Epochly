@@ -89,12 +89,51 @@ Accredited hospital sleep centers are legally mandated by the AASM to run period
 
 ---
 
-## 🛠️ Technology Stack & Architecture
+## 📸 Interactive Workstation Screenshots
+
+### Digital Caliper Metrology (Stage N2 Sleep Spindle Measurement)
+Click and drag directly on the 7-channel oscilloscope (`F4-M1`, `C4-M1`, `O2-M1`, `E1-M2`, `E2-M2`, `Chin1-Chin2`, `ECG Lead II`) to verify the AASM **$\ge 0.50\text{ s}$ duration rule** for Sleep Spindles / K-Complexes and **$> 75\ \mu\text{V}$ slow-wave amplitude rule** for Stage N3:
+
+![Digital Caliper measuring a 13.5 Hz Sleep Spindle on C4-M1 in Stage N2](docs/assets/digital-caliper.png)
+
+### Sleep Lab Quality Assurance & Cohen's Kappa ($\kappa$) Confusion Matrix
+Evaluates technician concordance against the Board-Certified Medical Director Consensus across a $5 \times 5$ staging matrix (`W`, `N1`, `N2`, `N3`, `REM`) and flags boundary drift for targeted remediation:
+
+![Cohen's Kappa ISR Audit and 5x5 Diagnostic Confusion Matrix](docs/assets/isr-confusion-matrix.png)
+
+---
+
+## 🏗️ Architectural Overview
+
+NeuroEpoch is intentionally architected as a **single-bundle, zero-backend static web application** so hospitals, students, and clinical reviewers can inspect, run, and audit it without Patient Health Information (PHI) leaving the browser:
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                   Browser Runtime (index.html — Zero PHI)               │
+├───────────────────────────┬──────────────────────────┬──────────────────┤
+│ 1. Synthetic Epoch Engine │ 2. Digital Caliper Tool  │ 3. Hypnogram &   │
+│    7-channel mathematical │    Pixel ↔ (Δt ms, ΔV μV)│    Metrics Calc  │
+│    waveform generators    │    AASM rule evaluator   │    TRT, TST, SE% │
+├───────────────────────────┼──────────────────────────┼──────────────────┤
+│ 4. Lab QA / ISR Module    │ 5. 10-20 Scalp Explorer  │ 6. AASM Manual & │
+│    5×5 Confusion Matrix & │    Interactive SVG leads │    Methodology   │
+│    Cohen's κ Audit Report │    & phase-reversal demo │    Modal Guides  │
+└───────────────────────────┴──────────────────────────┴──────────────────┘
+```
 
 * **Frontend**: Pure HTML5, Modern ECMAScript (ES2022+), CSS3 with CSS Grid & Custom Properties.
-* **Graphics**: HTML5 `<canvas>` with sub-pixel anti-aliasing and vector grid overlays.
-* **Design System**: High-contrast, clinical dark-mode dashboard inspired by diagnostic hospital monitors (Cadwell, Natus, Philips Alice).
-* **Dependencies**: **Zero external runtime dependencies**. Fully client-side, runs offline, ultra-fast loading, easily deployable to GitHub Pages.
+* **Graphics**: High-DPI HTML5 `<canvas>` (`window.devicePixelRatio`-scaled) rendering 800 sample points per channel across 30.0-second windows with interactive overlays.
+* **Privacy & Hosting**: Zero external runtime dependencies and zero patient-data storage; served cleanly over HTTPS via GitHub Pages.
+* **Cookie-Free Usage Analytics**: Integrates [GoatCounter](https://www.goatcounter.com) (`diyapatlolla-neuroepoch.goatcounter.com`) without cookies or cross-site tracking to measure unique learner visits and simulated PSG scoring sessions (`psg-session-started`, `psg-epoch-scored`, `psg-study-completed`, `caliper-measured`, `isr-audit-run`).
+
+---
+
+## 🤝 Contributing / Suggest an Epoch
+
+Contributions from sleep technologists (RPSGT), neurodiagnostics students, educators, and clinicians are warmly welcome!
+
+* **Propose a New 30s Educational Epoch:** Use the **[Suggest an Epoch](https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=suggest-an-epoch.md)** issue template to submit new synthetic teaching scenarios (e.g., REM without atonia, alpha intrusion, K-complex/spindle borderline cases). *(All submissions must describe synthetic teaching criteria with zero real patient data or PHI.)*
+* **Report a Waveform Issue or Suggest a Feature:** Use the **[Report a Waveform / Suggest a Feature](https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=waveform-feedback.md)** template directly from GitHub or via the in-app top-bar link.
 
 ---
 

@@ -198,6 +198,21 @@
       color: var(--amber);
     }
 
+    a.badge.feedback-link {
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    a.badge.feedback-link:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
     /* Simulated / HIPAA Educational Notice Strip */
     .sim-notice-bar {
       background: rgba(56, 189, 248, 0.06);
@@ -998,10 +1013,18 @@
       </button>
     </nav>
 
-    <!-- Academic & Telemetry Badges -->
+    <!-- Academic, Feedback & Telemetry Badges -->
     <div class="header-meta">
       <div class="badge synthetic" title="All traces are algorithmically synthesized educational epochs modeled to AASM standards. Zero real patient data or PHI is used.">SYNTHETIC · NO PHI</div>
       <div class="badge pulse-green">IMPEDANCE &lt; 5kΩ</div>
+      <a class="badge feedback-link"
+         href="https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=waveform-feedback.md&labels=feedback"
+         target="_blank"
+         rel="noopener noreferrer"
+         data-goatcounter-click="feedback-form-click"
+         title="Open 1-click GitHub Issue form to report a waveform issue or suggest a feature">
+        💬 Report a Waveform / Suggest a Feature
+      </a>
     </div>
   </header>
 
@@ -1745,6 +1768,25 @@
     let caliperActive = false;
     let showClues = false;
 
+    // Privacy-safe cookie-free analytics state (GoatCounter custom events)
+    let sessionStartedTracked = false;
+    let studyCompletedTracked = false;
+    let caliperTracked = false;
+
+    function trackAnalyticsEvent(eventPath, eventTitle) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({
+            path: eventPath,
+            title: eventTitle,
+            event: true
+          });
+        }
+      } catch (_) {
+        // Silently ignore if blocked by privacy extensions
+      }
+    }
+
     // Caliper drag interaction coordinates
     let isDraggingCaliper = false;
     let caliperStart = null;
@@ -2016,7 +2058,20 @@
     function scoreEpoch(selectedStage) {
       const current = EPOCHS[currentEpochIndex];
       const isCorrect = (selectedStage === current.stage);
+      const isFirstScoreForEpoch = (scoredStages[currentEpochIndex] === null);
       scoredStages[currentEpochIndex] = selectedStage;
+
+      if (isFirstScoreForEpoch) {
+        if (!sessionStartedTracked) {
+          sessionStartedTracked = true;
+          trackAnalyticsEvent('psg-session-started', 'Simulated PSG Scoring Session Started');
+        }
+        trackAnalyticsEvent(`psg-epoch-scored-${current.id}`, `Epoch ${current.id} (${current.stage}) Scored`);
+        if (!studyCompletedTracked && scoredStages.every(s => s !== null)) {
+          studyCompletedTracked = true;
+          trackAnalyticsEvent('psg-study-completed', 'All 8 Synthetic PSG Epochs Completed');
+        }
+      }
 
       // Update stage button styles
       document.querySelectorAll('.stage-btn').forEach(btn => {
@@ -2193,6 +2248,10 @@
       window.addEventListener('mouseup', () => {
         if (isDraggingCaliper) {
           isDraggingCaliper = false;
+          if (!caliperTracked && caliperStart && caliperEnd && Math.abs(caliperEnd.x - caliperStart.x) > 8) {
+            caliperTracked = true;
+            trackAnalyticsEvent('caliper-measured', 'Digital Caliper Measurement Performed');
+          }
         }
       });
 
@@ -2269,6 +2328,7 @@
       // Simulated ISR Audit
       document.getElementById('runISRAuditBtn').addEventListener('click', () => {
         populateConfusionMatrixSim();
+        trackAnalyticsEvent('isr-audit-run', 'Simulated Lab ISR Audit Executed');
         alert("Simulated AASM Inter-Scorer Reliability Audit Recomputed: Cohen's Kappa = 0.884 (Facility Pass).");
       });
     }
@@ -2276,5 +2336,9 @@
     // Launch application
     window.addEventListener('DOMContentLoaded', init);
   </script>
+
+  <!-- Cookie-Free, Privacy-Safe Analytics (GoatCounter: no cookies, no persistent IDs, HIPAA/GDPR safe) -->
+  <script data-goatcounter="https://diyapatlolla-neuroepoch.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
