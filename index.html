@@ -1014,9 +1014,9 @@
     }
 
     .welcome-disclaimer-banner {
-      background: var(--pastel-green-bg);
-      border: 1px solid var(--pastel-green-border);
-      border-left: 4px solid #22c55e;
+      background: var(--pastel-yellow-bg);
+      border: 1px solid var(--pastel-yellow-border);
+      border-left: 4px solid #eab308;
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 0.84rem;
@@ -1024,43 +1024,33 @@
       line-height: 1.5;
     }
 
-    .welcome-features-grid {
+    .welcome-summary-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
 
-    .welcome-feature-card {
+    .welcome-pill-card {
       border-radius: 10px;
-      padding: 16px;
+      padding: 14px 16px;
       border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
-      line-height: 1.55;
+      font-size: 0.81rem;
+      line-height: 1.5;
       color: var(--text-main);
     }
 
-    .welcome-feature-card.blue   { background: var(--pastel-blue-bg); border-color: var(--pastel-blue-border); }
-    .welcome-feature-card.green  { background: var(--pastel-green-bg); border-color: var(--pastel-green-border); }
-    .welcome-feature-card.yellow { background: var(--pastel-yellow-bg); border-color: var(--pastel-yellow-border); }
-    .welcome-feature-card.pink   { background: var(--pastel-pink-bg); border-color: var(--pastel-pink-border); }
+    .welcome-pill-card.green { background: var(--pastel-green-bg); border-color: var(--pastel-green-border); }
+    .welcome-pill-card.blue  { background: var(--pastel-blue-bg);  border-color: var(--pastel-blue-border); }
+    .welcome-pill-card.pink  { background: var(--pastel-pink-bg);  border-color: var(--pastel-pink-border); }
 
-    .welcome-feature-card h4 {
-      font-size: 0.88rem;
+    .welcome-pill-card h4 {
+      font-size: 0.86rem;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
-    @media (max-width: 1100px) {
-      .welcome-features-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    @media (max-width: 680px) {
-      .welcome-features-grid {
+    @media (max-width: 960px) {
+      .welcome-summary-grid {
         grid-template-columns: 1fr;
       }
       .welcome-hero {
@@ -1557,99 +1547,44 @@
   <main class="app-container">
 
     <!-- ================================================================= -->
-    <!-- TAB 0: WELCOME PAGE, DISCLAIMERS & CLINICAL METHODOLOGY           -->
+    <!-- TAB 0: WELCOME PAGE (CLEAN INTRO, METHODOLOGY, CONTACT & CTA)     -->
     <!-- ================================================================= -->
     <section id="tab-welcome" class="tab-content active">
       <div class="welcome-hero">
         <div class="welcome-kicker">
-          AASM INTER-SCORER RELIABILITY (ISR) STUDY WORKSTATION &middot; SYNTHETIC / ZERO PHI
+          AASM INTER-SCORER RELIABILITY (ISR) STUDY TOOL &middot; SYNTHETIC / ZERO PHI
         </div>
         <h2>Welcome to NeuroEpoch PSG Lab</h2>
         <p class="welcome-hero-lead">
-          <strong>NeuroEpoch</strong> is an open-source, browser-based clinical polysomnography (PSG) simulator built to train pre-medical students, Neurodiagnostics and Sleep Science (NDSS) learners, and sleep technologists for the <strong>American Academy of Sleep Medicine (AASM) Inter-Scorer Reliability (ISR)</strong> epoch exam. Practice scoring 30-second sleep stages (<code>W, N1, N2, N3, R</code>), arousals, periodic limb movements (PLMs), and respiratory events across interactive multi-channel waveforms—guided step by step with clinical rationales and digital calipers.
+          An interactive clinical sleep-study simulator for students and sleep technologists preparing for the <strong>AASM Inter-Scorer Reliability (ISR)</strong> test—covering sleep stages (<code>W, N1, N2, N3, R</code>), arousals, PLMs, and respiratory events with digital calipers and step-by-step guidance.
         </p>
 
+        <div class="welcome-summary-grid">
+          <div class="welcome-pill-card green">
+            <h4 style="color: var(--emerald);">Synthetic Data &amp; HIPAA Safe</h4>
+            <p>All 11-channel PSG traces and QA confusion matrices are algorithmically synthesized—<strong>zero real patient data or PHI</strong>.</p>
+          </div>
+          <div class="welcome-pill-card blue">
+            <h4 style="color: #1d4ed8;">ISR Clinical Methodology</h4>
+            <p>Models <code>Pass 1 / Pass 2</code> montages, <code>120s</code> look-back, <code>Zero-Line (F)</code> slow waves, and Cohen&rsquo;s Kappa (&kappa;) audits.</p>
+          </div>
+          <div class="welcome-pill-card pink">
+            <h4 style="color: var(--rose);">Author &amp; Contact</h4>
+            <p>
+              <strong>Diya Patlolla</strong> &middot; UNC Chapel Hill Pre-Med (NDSS)<br>
+              <a href="mailto:diyapatlolla@gmail.com" style="color: var(--cyan);">diyapatlolla@gmail.com</a> &middot;
+              <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">GitHub</a>
+            </p>
+          </div>
+        </div>
+
         <div class="welcome-disclaimer-banner">
-          <strong>Disclaimer:</strong> Educational simulator using synthetic waveforms modeled on AASM scoring criteria. Built by Diya Patlolla. All traces and QA statistics are algorithmically generated—zero real patient recordings or Protected Health Information (PHI) are used (HIPAA-compliant).
+          <strong>Educational Disclaimer:</strong> Educational simulator using synthetic waveforms modeled on AASM scoring criteria. Built by Diya Patlolla.
         </div>
 
         <div class="welcome-cta-row">
           <button type="button" class="btn-welcome-launch" id="enterScorerBtn">
             🚀 Go to Epoch Scorer &rarr;
-          </button>
-          <button type="button" class="btn-icon" id="welcomeTutorialBtn" style="padding: 11px 16px; font-size: 0.86rem; background: var(--pastel-yellow-bg); border-color: var(--pastel-yellow-border); color: var(--amber);">
-            🎓 Open Scorer With 8-Step Tutorial
-          </button>
-          <button type="button" class="btn-icon" id="welcomeManualBtn" style="padding: 11px 16px; font-size: 0.86rem;">
-            📖 View AASM Pocket Manual
-          </button>
-        </div>
-      </div>
-
-      <!-- What You Will Practice -->
-      <div class="welcome-features-grid">
-        <div class="welcome-feature-card blue">
-          <h4 style="color: #1d4ed8;">1. Two-Pass Montage (7 &harr; 11 Ch)</h4>
-          <p>Switch cleanly between <strong>Pass 1 Staging</strong> (<code>F4-M1</code>, <code>C4-M1</code>, <code>O2-M1</code>, <code>L/R-EOG</code>, <code>Chin EMG</code>, <code>ECG</code>) and <strong>Pass 2 Full ISR</strong> (adding <code>LAT/RAT EMG</code>, airflow, thoracic effort, &amp; <code>SpO2</code>).</p>
-        </div>
-        <div class="welcome-feature-card yellow">
-          <h4 style="color: var(--amber);">2. Calipers &amp; Zero-Line (F)</h4>
-          <p>Measure &ge; 0.50 s spindles/K-complexes, &lt; 0.5 s REMs vs. &gt; 0.5 s SEMs, &gt; 75 &mu;V slow waves using the AASM <strong>isoelectric Zero-Line (F)</strong> rule, and <strong>120s Context (Space)</strong> look-back windows.</p>
-        </div>
-        <div class="welcome-feature-card green">
-          <h4 style="color: var(--emerald);">3. Full 4-Part ISR &amp; &#8635; Regenerate</h4>
-          <p>Practice scoring all 4 ISR categories per epoch (<strong>Stage, Arousals, PLMs, Respiratory</strong>) across unlimited procedural epochs synthesized on demand with <strong>&#8635; Regenerate</strong>.</p>
-        </div>
-        <div class="welcome-feature-card pink">
-          <h4 style="color: var(--rose);">4. Guided Tutorial &amp; Lab QA</h4>
-          <p>Complete the interactive <strong>8-step Study Tutorial</strong> inside the scorer—explaining doctor workflow vs. ISR expectation—and audit Cohen's Kappa (&kappa;) in <strong>Lab QA (ISR)</strong>.</p>
-        </div>
-      </div>
-
-      <!-- Full About NeuroEpoch & Clinical Methodology Section -->
-      <div class="dashboard-card">
-        <div class="dashboard-card-header" style="flex-wrap: wrap; gap: 10px;">
-          <h4>🔬 About NeuroEpoch &amp; Clinical Methodology</h4>
-          <span class="badge synthetic">SYNTHETIC EDUCATIONAL DATA &middot; HIPAA COMPLIANT</span>
-        </div>
-
-        <div class="guideline-card" style="border-left: 4px solid var(--amber); background: var(--pastel-yellow-bg);">
-          <h4 style="color: var(--amber);">Synthetic Educational Data &amp; HIPAA Compliance</h4>
-          <p>All polysomnography (PSG) tracings (<code>F4-M1</code>, <code>C4-M1</code>, <code>O2-M1</code>, <code>L-EOG [E1-M2]</code>, <code>R-EOG [E2-M2]</code>, <code>Chin1-Chin2</code>, <code>ECG Lead II</code>, <code>LAT/RAT EMG</code>, <code>Thermal / Nasal</code>, <code>Thoracic Effort</code>, <code>SpO2</code>) and laboratory QA confusion matrices in NeuroEpoch are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
-        </div>
-
-        <div class="methodology-grid">
-          <div class="guideline-card" style="border-left: 4px solid var(--emerald); background: var(--pastel-green-bg);">
-            <h4 style="color: var(--emerald);">The Inter-Scorer Reliability (ISR) Problem</h4>
-            <p>Manual 30-second sleep staging is subject to human inter-rater variability—most commonly along Wake/N1 alpha-dropout transitions, borderline spindle durations, N2/N3 slow-wave amplitude thresholds, PLM 4-event trains, and respiratory boundary events. To protect diagnostic consistency and maintain AASM laboratory accreditation, sleep centers run routine ISR audits comparing technologist scores against Medical Director consensus using chance-adjusted <strong>Cohen&rsquo;s Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>) / (1 &minus; P<sub>e</sub>))</strong> and confusion-matrix drift detection.</p>
-          </div>
-
-          <div class="guideline-card" style="border-left: 4px solid var(--cyan); background: var(--pastel-blue-bg);">
-            <h4 style="color: var(--cyan);">AASM ISR Rules Implemented (Full 4-Part Scope)</h4>
-            <p>
-              &bull; <strong>Stages &amp; Transitions:</strong> Alpha &gt; 50% (W), LAMF + SEMs &gt; 0.5 s + Vertex &lt; 0.5 s (N1), Spindles/K-Complexes &ge; 0.50 s incl. N-1 carry-over (N2), Zero-Line crossed SWA &gt; 75 &mu;V &ge; 6.0 s (N3), &amp; REM Look-Back Continuity.<br>
-              &bull; <strong>Events (Pass 2 / 120s Context):</strong> Arousals (&ge; 3 s EEG, &ge; 10 s prior sleep, +1 s EMG in REM), PLM Series (&ge; 4 events spaced 5–90 s, &ge; 8 &mu;V, 0.5 s resp exclusion), &amp; Apneas/Hypopneas (&ge; 10 s nadir-to-baseline).
-            </p>
-          </div>
-        </div>
-
-        <div class="guideline-card" style="border-left: 4px solid #f9a8d4; background: var(--pastel-pink-bg);">
-          <h4 style="color: var(--rose);">Author &amp; Contact</h4>
-          <p>
-            <strong>Built by Diya Patlolla</strong> &mdash; Pre-Medical Student at the <strong>University of North Carolina at Chapel Hill</strong> (Intended Major: <strong>Neurodiagnostics and Sleep Science [NDSS]</strong>). Aligned with UNC NDSS Student Learning Outcomes and ABRET / BRPT / AASM clinical standards.<br>
-            <span style="display: inline-block; margin-top: 6px; font-family: Georgia, serif; font-size: 0.82rem; color: var(--text-muted);">
-              Email: <a href="mailto:diyapatlolla@gmail.com" style="color: var(--cyan);">diyapatlolla@gmail.com</a> &nbsp;|&nbsp;
-              GitHub: <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">github.com/DiyaPatlolla/NeuroEpoch</a>
-            </span>
-          </p>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 4px;">
-          <span style="font-size: 0.8rem; color: var(--text-muted);">
-            Educational simulator using synthetic waveforms modeled on AASM scoring criteria. Built by Diya Patlolla.
-          </span>
-          <button type="button" class="btn-welcome-launch" id="enterScorerBottomBtn" style="padding: 10px 20px; font-size: 0.88rem;">
-            Go to Epoch Scorer &rarr;
           </button>
         </div>
       </div>
@@ -3277,12 +3212,9 @@
       };
 
       document.getElementById('enterScorerBtn').addEventListener('click', () => enterEpochScorer(true));
-      document.getElementById('enterScorerBottomBtn').addEventListener('click', () => enterEpochScorer(true));
-      document.getElementById('welcomeTutorialBtn').addEventListener('click', () => enterEpochScorer(true));
 
       const guidelinesModal = document.getElementById('guidelinesModal');
       document.getElementById('openGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.add('open'));
-      document.getElementById('welcomeManualBtn').addEventListener('click', () => guidelinesModal.classList.add('open'));
       document.getElementById('closeGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.remove('open'));
       guidelinesModal.addEventListener('click', (e) => { if (e.target === guidelinesModal) guidelinesModal.classList.remove('open'); });
 
