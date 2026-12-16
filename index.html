@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Epochly | Clinical AASM 30-Second Polysomnography & Quality Assurance Lab</title>
+  <link rel="icon" type="image/jpeg" href="docs/assets/epochly-logo.jpg">
   <meta name="description" content="Clinical electrophysiology 30-second epoch sleep staging simulator, digital caliper measurement tool, and laboratory quality assurance inter-scorer reliability platform aligned with UNC NDSS student learning outcomes.">
   <style>
     :root {
@@ -80,50 +81,50 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
     }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #93c5fd, #f9a8d4);
-      border: 1px solid #bfdbfe;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(147, 197, 253, 0.35);
-    }
-
-    .brand-icon svg {
-      width: 24px;
-      height: 24px;
-      fill: none;
-      stroke: #1e293b;
-      stroke-width: 2;
-    }
-
-    .brand-title h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-main);
-    }
-
-    .brand-title h1 span.highlight {
-      background: linear-gradient(90deg, #2563eb, #db2777);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      mix-blend-mode: multiply;
     }
 
     .brand-title p {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       font-family: Georgia, serif;
       white-space: nowrap;
+    }
+
+    .welcome-brand-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-logo-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      flex-shrink: 0;
+    }
+
+    .welcome-logo-img {
+      height: 76px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
 
     .header-nav-tabs {
@@ -1479,17 +1480,13 @@
 
   <!-- Top Navigation Bar -->
   <header class="clinical-header">
-    <div class="brand-group">
-      <div class="brand-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M2 12h3l2-6 3 12 3-8 2 5 2-3h5"/>
-        </svg>
-      </div>
+    <button type="button" class="brand-group" id="brandHomeBtn" title="Return to Epochly Welcome Page">
+      <img src="docs/assets/epochly-logo.jpg" alt="Epochly logo" class="brand-logo-img">
       <div class="brand-title">
-        <h1>Epochly <span class="highlight">PSG Lab</span></h1>
-        <p>AASM 30s Polysomnography & Quality Assurance Workstation</p>
+        <p style="font-weight: 700; color: var(--text-main); font-size: 0.78rem;">PSG Lab</p>
+        <p>AASM 30s Polysomnography &amp; QA</p>
       </div>
-    </div>
+    </button>
 
     <!-- Mode Tabs -->
     <nav class="header-nav-tabs">
@@ -1552,10 +1549,17 @@
     <!-- ================================================================= -->
     <section id="tab-welcome" class="tab-content active">
       <div class="welcome-hero">
-        <div class="welcome-kicker">
-          AASM INTER-SCORER RELIABILITY (ISR) STUDY TOOL &middot; SYNTHETIC / ZERO PHI
+        <div class="welcome-brand-header">
+          <div class="welcome-logo-frame">
+            <img src="docs/assets/epochly-logo.jpg" alt="Epochly logo" class="welcome-logo-img">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div class="welcome-kicker">
+              AASM INTER-SCORER RELIABILITY (ISR) STUDY TOOL &middot; SYNTHETIC / ZERO PHI
+            </div>
+            <h2>Welcome to Epochly PSG Lab</h2>
+          </div>
         </div>
-        <h2>Welcome to Epochly PSG Lab</h2>
         <p class="welcome-hero-lead">
           An interactive clinical sleep-study simulator for students and sleep technologists preparing for the <strong>AASM Inter-Scorer Reliability (ISR)</strong> test—covering sleep stages (<code>W, N1, N2, N3, R</code>), arousals, PLMs, and respiratory events with digital calipers and step-by-step guidance.
         </p>
@@ -3207,6 +3211,7 @@
       };
 
       document.getElementById('enterScorerBtn').addEventListener('click', () => enterEpochScorer(true));
+      document.getElementById('brandHomeBtn').addEventListener('click', () => activateAppTab('tab-welcome'));
 
       const guidelinesModal = document.getElementById('guidelinesModal');
       document.getElementById('openGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.add('open'));
