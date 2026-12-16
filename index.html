@@ -1948,8 +1948,8 @@
         <form class="feedback-form" id="feedbackForm">
           <div class="feedback-row-2">
             <div class="form-field">
-              <label for="fbRole">Your Role</label>
-              <select class="form-select" id="fbRole" name="role">
+              <label for="fbRole">Your Role *</label>
+              <select class="form-select" id="fbRole" name="role" required>
                 <option value="Pre-Med / NDSS Student">Pre-Med / NDSS Student</option>
                 <option value="Sleep Technologist (RPSGT)">Sleep Technologist (RPSGT)</option>
                 <option value="Clinician / Physician">Clinician / Physician</option>
@@ -1958,8 +1958,8 @@
               </select>
             </div>
             <div class="form-field">
-              <label for="fbCategory">Feedback Focus</label>
-              <select class="form-select" id="fbCategory" name="category">
+              <label for="fbCategory">Feedback Focus *</label>
+              <select class="form-select" id="fbCategory" name="category" required>
                 <option value="General Experience / Endorsement">General Experience / Endorsement</option>
                 <option value="Waveform Accuracy / Artifact">Waveform Accuracy / Artifact</option>
                 <option value="AASM Rules / Digital Caliper">AASM Rules / Digital Caliper</option>
@@ -1971,7 +1971,7 @@
 
           <div class="feedback-row-2">
             <div class="form-field">
-              <label>Overall Usefulness</label>
+              <label>Overall Usefulness *</label>
               <div class="star-rating-row" id="starRatingRow" role="radiogroup" aria-label="Rating out of 5">
                 <button type="button" class="star-btn active" data-rating="1" aria-label="1 star">★</button>
                 <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars">★</button>
@@ -1988,8 +1988,8 @@
           </div>
 
           <div class="form-field">
-            <label for="fbMessage">What worked well, or what should we improve?</label>
-            <textarea class="form-textarea" id="fbMessage" name="message" required placeholder="Share notes on PSG waveforms, digital caliper usability, AASM rules, or features you would like added..."></textarea>
+            <label for="fbMessage">What worked well, or what should we improve? (Optional)</label>
+            <textarea class="form-textarea" id="fbMessage" name="message" placeholder="Optional — share notes on PSG waveforms, digital caliper usability, AASM rules, or features you would like added..."></textarea>
           </div>
 
           <label class="checkbox-field">
@@ -1997,13 +1997,7 @@
             <span>Optional: Allow Diya Patlolla to quote this feedback anonymously (by role) in academic/educational summaries.</span>
           </label>
 
-          <div class="feedback-actions">
-            <a href="https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=waveform-feedback.md&labels=feedback"
-               target="_blank"
-               rel="noopener noreferrer"
-               style="font-size: 0.76rem; color: var(--cyan); text-decoration: none;">
-              Prefer GitHub Issues? Open template &#8599;
-            </a>
+          <div class="feedback-actions" style="justify-content: flex-end;">
             <div style="display: flex; gap: 8px; align-items: center;">
               <button type="button" class="btn-icon" id="dismissFeedbackBtn">Maybe Later</button>
               <button type="submit" class="btn-primary" id="submitFeedbackBtn">Submit Feedback</button>
@@ -3674,7 +3668,7 @@
         const message = document.getElementById('fbMessage').value.trim();
         const quoteConsent = document.getElementById('fbQuoteConsent').checked;
 
-        if (!message) return;
+        if (!role || !category || !selectedFeedbackRating) return;
 
         const payload = {
           subject: `[NeuroEpoch Feedback] ${category} (${selectedFeedbackRating}/5) - ${role}`,
@@ -3685,7 +3679,7 @@
           quote_consent: quoteConsent ? "Yes" : "No",
           active_epoch: `Epoch #${epochCounter} (${currentEpoch.stage})`,
           epochs_scored_count: totalScoredEpochs,
-          message
+          message: message || "No additional written comments provided."
         };
 
         submitBtn.disabled = true;
@@ -3737,19 +3731,17 @@
             `Active Context: Epoch #${epochCounter} (${currentEpoch.stage}), ${totalScoredEpochs} epochs scored`,
             `Consent to quote anonymously: ${quoteConsent ? 'Yes' : 'No'}`,
             contact ? `Contact: ${contact}` : null,
-            ``,
-            `Feedback:`,
-            message
+            message ? `` : null,
+            message ? `Feedback:` : null,
+            message || null
           ].filter(Boolean).join('\n');
 
           const mailtoHref = `mailto:diyapatlolla@gmail.com?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(summaryBody)}`;
-          const ghHref = `https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?title=${encodeURIComponent(`[Feedback] ${category} (${role})`)}&labels=feedback&body=${encodeURIComponent(summaryBody)}`;
 
           statusTitle.textContent = "✔ Feedback Ready to Send!";
-          statusMsg.textContent = "Could not reach the direct submission endpoint from this network—choose one click below to send your pre-filled feedback via Email or GitHub Issues:";
+          statusMsg.textContent = "Could not reach the direct submission endpoint from this network—click below to send your pre-filled feedback via Email:";
           fallbackLinks.innerHTML = `
             <a class="btn-primary" style="text-decoration: none;" href="${mailtoHref}">📧 Send Pre-Filled Email</a>
-            <a class="btn-icon" style="text-decoration: none;" href="${ghHref}" target="_blank" rel="noopener noreferrer">🐙 Open Pre-Filled GitHub Issue</a>
           `;
         }
       });
