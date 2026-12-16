@@ -2122,7 +2122,8 @@
 
               ctx.fillStyle = '#a16207';
               ctx.font = '700 10px Georgia, serif';
-              ctx.fillText(`★ ${m.label}`, x1 + 6, centerY - channelSpacing * 0.45 + 14);
+              const markerLabelX = (x1 < 98 && boxW > 140) ? 104 : x1 + 6;
+              ctx.fillText(`★ ${m.label}`, markerLabelX, centerY - channelSpacing * 0.45 + 14);
             }
           });
         }
