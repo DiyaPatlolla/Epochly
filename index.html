@@ -363,9 +363,9 @@
       background: #ffffff;
       border: 1px solid var(--border-highlight);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 5px 9px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
@@ -373,7 +373,7 @@
       transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .toggle-btn:hover {
@@ -402,7 +402,6 @@
       width: 100%;
       height: 490px;
       user-select: none;
-      transition: height 0.2s ease;
     }
 
     .canvas-viewport-wrapper.pass2 {
@@ -412,8 +411,9 @@
     .tool-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
 
     canvas#psgCanvas {
@@ -1445,21 +1445,21 @@
 
           <div class="tool-controls">
             <button class="toggle-btn" id="togglePassBtn" title="Switch between Pass 1 (7 Staging channels) and Pass 2 (11 Full ISR channels with Leg EMG &amp; Respiratory leads)">
-              Pass 1: Staging (7 Ch)
+              Pass 1 (7 Ch)
             </button>
             <button class="toggle-btn" id="toggleContextBtn" title="Toggle between 30s Active Epoch and 120s Context (Spacebar) for REM Look-Back, PLM 4-series, &amp; cross-epoch scoring">
-              ⏱ View: 30s Epoch (Space)
+              ⏱ 30s View (Space)
             </button>
             <button class="toggle-btn" id="toggleZeroLineBtn" title="Toggle AASM ISR isoelectric Zero-Crossing lines &amp; ±8 μV EMG bands (Press F)">
               ➖ Zero-Line (F)
             </button>
             <button class="toggle-btn" id="toggleCaliperBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 8.7 8.7 21.3a2 2 0 0 1-2.8 0L2.7 18.1a2 2 0 0 1 0-2.8L15.3 2.7a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8z"/><path d="m14 7 3 3"/><path d="m9 12 3 3"/></svg>
-              📐 Digital Caliper: OFF
+              📐 Caliper: OFF
             </button>
             <button class="toggle-btn" id="toggleCluesBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-              Show Waveform Markers
+              ★ Markers
             </button>
           </div>
         </div>
@@ -2453,6 +2453,12 @@
       attachEventListeners();
       populateConfusionMatrixSim();
       initFeedbackPromptTimer();
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => {
+          setupCanvasResolution();
+          renderCurrentEpoch();
+        }).observe(canvasWrapper);
+      }
       openTutorial(0, true);
     }
 
@@ -2486,30 +2492,35 @@
       const idxStart = is120 ? 0 : ACTIVE_START_IDX;
       const idxEnd = is120 ? TOTAL_POINTS_120 : ACTIVE_END_IDX;
 
+      const topPad = is120 ? 20 : 6;
+      const bottomPad = 18;
+      const traceAreaH = H - topPad - bottomPad;
+
+      ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
 
-      // Highlight Active Epoch N inside 120s Context view (exact Dr. Williams ISR highlight!)
+      // Highlight Active Epoch N inside 120s Context view (dedicated top strip avoids EEG overlap)
       if (is120) {
         const ax1 = ((0 - tMin) / tSpan) * W;
         const ax2 = ((30 - tMin) / tSpan) * W;
-        ctx.fillStyle = 'rgba(219, 234, 254, 0.28)';
-        ctx.fillRect(ax1, 0, ax2 - ax1, H);
+        ctx.fillStyle = 'rgba(219, 234, 254, 0.24)';
+        ctx.fillRect(ax1, 0, ax2 - ax1, H - bottomPad);
         ctx.strokeStyle = '#2563eb';
         ctx.lineWidth = 2;
-        ctx.strokeRect(ax1, 1, ax2 - ax1, H - 2);
+        ctx.strokeRect(ax1, 1, ax2 - ax1, H - bottomPad);
 
         const epochLabels = [
-          { t: -29.2, text: "Epoch N-1 (-30s)" },
-          { t: 0.8,   text: "ACTIVE EPOCH N (0–30s)", bold: true },
-          { t: 30.8,  text: "Epoch N+1 (+30s)" },
-          { t: 60.8,  text: "Epoch N+2 (+60s)" }
+          { t: -28.5, text: "Epoch N-1 (-30s)" },
+          { t: 1.2,   text: "ACTIVE EPOCH N (0–30s)", bold: true },
+          { t: 31.2,  text: "Epoch N+1 (+30s)" },
+          { t: 61.2,  text: "Epoch N+2 (+60s)" }
         ];
         epochLabels.forEach(lbl => {
           const lx = ((lbl.t - tMin) / tSpan) * W;
           ctx.fillStyle = lbl.bold ? '#1d4ed8' : '#64748b';
           ctx.font = lbl.bold ? '700 10px Georgia, serif' : '600 9px Georgia, serif';
-          ctx.fillText(lbl.text, lx, 12);
+          ctx.fillText(lbl.text, lx, 13);
         });
       }
 
@@ -2522,22 +2533,22 @@
         ctx.beginPath();
         ctx.lineWidth = isMajor ? 1.1 : 0.5;
         ctx.strokeStyle = isMajor ? 'rgba(96, 165, 250, 0.6)' : 'rgba(191, 219, 254, 0.35)';
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, H);
+        ctx.moveTo(x, topPad);
+        ctx.lineTo(x, H - bottomPad);
         ctx.stroke();
 
-        if (isMajor) {
+        if (isMajor && s < tMax) {
           ctx.fillStyle = '#64748b';
           ctx.font = '10px Georgia, serif';
-          ctx.fillText(`${s}s`, x + 4, H - 6);
+          ctx.fillText(`${s}s`, x + 4, H - 5);
         }
       }
 
       const activeChannels = getActiveChannels();
-      const channelSpacing = H / activeChannels.length;
+      const channelSpacing = traceAreaH / activeChannels.length;
 
       activeChannels.forEach((ch, idx) => {
-        const centerY = (idx + 0.5) * channelSpacing;
+        const centerY = topPad + (idx + 0.5) * channelSpacing;
 
         // Baseline reference guide
         ctx.beginPath();
@@ -2557,8 +2568,7 @@
 
         // Zero-Line (F) AASM precision reference bands
         if (showZeroLine && idx === 0) {
-          // +/- 37.5 uV = 75 uV p-p SWA threshold on F4-M1
-          const swaOffset = 37.5 * (channelSpacing * 0.38) / ch.scale;
+          const swaOffset = 37.5 * (channelSpacing * 0.36) / ch.scale;
           ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
           ctx.setLineDash([3, 3]);
           [centerY - swaOffset, centerY + swaOffset].forEach(yBand => {
@@ -2568,12 +2578,16 @@
             ctx.stroke();
           });
           ctx.setLineDash([]);
-          ctx.fillStyle = '#b45309';
+          const zLabel = 'Zero-Line (±37.5 μV = 75 μV p-p)';
           ctx.font = '700 9px Georgia, serif';
-          ctx.fillText('Zero-Line (±37.5 μV = 75 μV p-p)', W - 185, centerY - swaOffset - 3);
+          const zw = ctx.measureText(zLabel).width;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.fillRect(W - zw - 14, centerY + swaOffset - 11, zw + 8, 12);
+          ctx.fillStyle = '#b45309';
+          ctx.fillText(zLabel, W - zw - 10, centerY + swaOffset - 2);
         }
         if (showZeroLine && ch.type === 'LegEMG') {
-          const emgOffset = 8.0 * (channelSpacing * 0.38) / ch.scale;
+          const emgOffset = 8.0 * (channelSpacing * 0.36) / ch.scale;
           ctx.strokeStyle = 'rgba(147, 51, 234, 0.6)';
           ctx.setLineDash([3, 3]);
           [centerY - emgOffset, centerY + emgOffset].forEach(yBand => {
@@ -2583,9 +2597,13 @@
             ctx.stroke();
           });
           ctx.setLineDash([]);
-          ctx.fillStyle = '#7e22ce';
+          const eLabel = '±8 μV PLM Trigger';
           ctx.font = '700 9px Georgia, serif';
-          ctx.fillText('±8 μV PLM Trigger', W - 110, centerY - emgOffset - 3);
+          const ew = ctx.measureText(eLabel).width;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.fillRect(W - ew - 14, centerY + emgOffset - 11, ew + 8, 12);
+          ctx.fillStyle = '#7e22ce';
+          ctx.fillText(eLabel, W - ew - 10, centerY + emgOffset - 2);
         }
 
         // Waveform signal
@@ -2597,27 +2615,29 @@
         const ptsCount = idxEnd - idxStart;
         for (let p = idxStart; p <= idxEnd; p++) {
           const x = ((p - idxStart) / ptsCount) * W;
-          const y = centerY - (chSamples[p] * (channelSpacing * 0.38) / ch.scale);
+          const y = centerY - (chSamples[p] * (channelSpacing * 0.36) / ch.scale);
           if (p === idxStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
-        // Channel label
+        // Channel label (padded comfortably from left border)
         ctx.font = '700 11px Georgia, serif';
         const nameWidth = ctx.measureText(ch.name).width;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
-        ctx.fillRect(8, centerY - 23, Math.max(nameWidth, 42) + 8, 22);
+        const labelBoxW = Math.max(nameWidth, 44) + 10;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+        ctx.fillRect(10, centerY - 22, labelBoxW, 21);
 
         ctx.fillStyle = ch.color;
-        ctx.fillText(ch.name, 12, centerY - 12);
+        ctx.fillText(ch.name, 14, centerY - 11);
 
         ctx.fillStyle = '#64748b';
         ctx.font = '9px Georgia, serif';
-        ctx.fillText(ch.type === 'SpO2' ? '92–98%' : `${ch.scale} ${ch.unit}`, 12, centerY - 3);
+        ctx.fillText(ch.type === 'SpO2' ? '92–98%' : `${ch.scale} ${ch.unit}`, 14, centerY - 2);
 
-        // Highlight Markers (if toggled)
+        // Highlight Markers (with anti-overlap stagger and right-edge clamping)
         if (showClues && currentEpoch.markers) {
+          let chMarkerCount = 0;
           currentEpoch.markers.forEach(m => {
             if (m.ch === idx && m.tEnd >= tMin && m.tStart <= tMax) {
               const x1 = ((Math.max(tMin, m.tStart) - tMin) / tSpan) * W;
@@ -2625,29 +2645,37 @@
               const boxW = Math.max(24, x2 - x1);
 
               ctx.fillStyle = 'rgba(250, 204, 21, 0.18)';
-              ctx.fillRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
+              ctx.fillRect(x1, centerY - channelSpacing * 0.44, boxW, channelSpacing * 0.88);
               ctx.strokeStyle = '#eab308';
               ctx.lineWidth = 1.5;
-              ctx.strokeRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
+              ctx.strokeRect(x1, centerY - channelSpacing * 0.44, boxW, channelSpacing * 0.88);
 
-              ctx.fillStyle = '#a16207';
               ctx.font = '700 10px Georgia, serif';
-              const markerLabelX = (x1 < 98 && boxW > 140) ? 104 : Math.min(x1 + 6, W - 180);
-              ctx.fillText(`★ ${m.label}`, markerLabelX, centerY - channelSpacing * 0.45 + 14);
+              const markerStr = `★ ${m.label}`;
+              const textW = ctx.measureText(markerStr).width;
+              let markerLabelX = (x1 < labelBoxW + 14 && boxW > 130) ? labelBoxW + 18 : x1 + 6;
+              markerLabelX = Math.max(labelBoxW + 16, Math.min(markerLabelX, W - textW - 12));
+              const markerLabelY = centerY - channelSpacing * 0.44 + 13 + (chMarkerCount % 2) * 14;
+              chMarkerCount += 1;
+
+              ctx.fillStyle = 'rgba(254, 252, 232, 0.94)';
+              ctx.fillRect(markerLabelX - 3, markerLabelY - 10, textW + 6, 13);
+              ctx.fillStyle = '#92400e';
+              ctx.fillText(markerStr, markerLabelX, markerLabelY);
             }
           });
         }
       });
 
       if (caliperStart && caliperEnd) {
-        drawCaliperTool(W, H, tSpan, activeChannels);
+        drawCaliperTool(W, traceAreaH, topPad, tSpan, activeChannels);
       }
     }
 
     /* =====================================================================
        4. CHANNEL-AWARE DIGITAL CALIPER TOOL
        ===================================================================== */
-    function drawCaliperTool(W, H, tSpan, activeChannels) {
+    function drawCaliperTool(W, traceAreaH, topPad, tSpan, activeChannels) {
       const x1 = Math.min(caliperStart.x, caliperEnd.x);
       const x2 = Math.max(caliperStart.x, caliperEnd.x);
       const y1 = Math.min(caliperStart.y, caliperEnd.y);
@@ -2662,12 +2690,12 @@
       ctx.setLineDash([]);
 
       const dt = ((x2 - x1) / W) * tSpan;
-      const channelSpacing = H / activeChannels.length;
-      const midY = (y1 + y2) * 0.5;
+      const channelSpacing = traceAreaH / activeChannels.length;
+      const midY = (y1 + y2) * 0.5 - topPad;
       const chIdx = Math.max(0, Math.min(activeChannels.length - 1, Math.floor(midY / channelSpacing)));
       const targetCh = activeChannels[chIdx];
       const dyPixels = y2 - y1;
-      const dV = (dyPixels / (channelSpacing * 0.38)) * targetCh.scale;
+      const dV = (dyPixels / (channelSpacing * 0.36)) * targetCh.scale;
       const freq = dt > 0 ? (1.0 / dt).toFixed(1) : '0.0';
 
       document.getElementById('caliperDurationVal').textContent = `${dt.toFixed(2)} s`;
@@ -2801,7 +2829,7 @@
       canvasWrapper.classList.toggle('pass2', passMode === 'pass2');
       togglePassBtn.classList.toggle('active', passMode === 'pass2');
       togglePassBtn.classList.toggle('green', passMode === 'pass2');
-      togglePassBtn.textContent = passMode === 'pass2' ? 'Pass 2: Full ISR (11 Ch)' : 'Pass 1: Staging (7 Ch)';
+      togglePassBtn.textContent = passMode === 'pass2' ? 'Pass 2: Full ISR (11 Ch)' : 'Pass 1 (7 Ch)';
       setupCanvasResolution();
       renderCurrentEpoch();
       refreshTutorialTaskState();
@@ -2810,7 +2838,7 @@
     function setContextView(mode) {
       contextView = mode;
       toggleContextBtn.classList.toggle('active', contextView === '120s');
-      toggleContextBtn.textContent = contextView === '120s' ? '⏱ View: 120s Context (Space)' : '⏱ View: 30s Epoch (Space)';
+      toggleContextBtn.textContent = contextView === '120s' ? '⏱ 120s Context (Space)' : '⏱ 30s View (Space)';
       caliperStart = null;
       caliperEnd = null;
       renderCurrentEpoch();
@@ -3063,9 +3091,9 @@
         contextView: "30s",
         zeroLine: false,
         caliper: false,
-        taskLabel: "Try it: Click 'Show Waveform Markers' above",
+        taskLabel: "Try it: Click '★ Markers' above",
         isComplete: () => showClues,
-        how: "In <strong>Pass 1 (7 Staging Channels)</strong>, scan fixed clinical leads top-to-bottom: F4-M1, C4-M1, O2-M1, <strong>L-EOG &amp; R-EOG</strong>, Chin1-Chin2 EMG, and ECG. Click <strong>Show Waveform Markers</strong> to verify Wake alpha and eye blinks.",
+        how: "In <strong>Pass 1 (7 Staging Channels)</strong>, scan fixed clinical leads top-to-bottom: F4-M1, C4-M1, O2-M1, <strong>L-EOG &amp; R-EOG</strong>, Chin1-Chin2 EMG, and ECG. Click <strong>★ Markers</strong> to verify Wake alpha and eye blinks.",
         defs: "<strong>EEG Bands:</strong> SWA (0.5–2.0 Hz), Delta (0–3.99 Hz), Theta (4–7.99 Hz), Alpha (8–13 Hz), Beta (&gt; 13 Hz).<br><strong>Eye Speed Rule:</strong> REMs have sharp initial deflections <strong>&lt; 0.5 s</strong>; SEMs are slow rolling deflections <strong>&gt; 0.5 s</strong>.",
         doctor: "In a diagnostic sleep lab, clinicians follow the two-pass ISR strategy: score Sleep Stages &amp; Arousals cleanly on Pass 1 before adding leg EMG and respiratory channels in Pass 2.",
         isr: "Always scan <strong>Chin EMG &rarr; L/R-EOG (&lt;0.5s vs &gt;0.5s) &rarr; O2/C4/F4 EEG</strong> so an eye artifact or EMG surge never fools you into mis-staging an epoch."
@@ -3116,7 +3144,7 @@
         caliper: false,
         taskLabel: "Try it: Click '120s Context (Space)' to inspect Epoch N-1, then score [5] Stage R",
         isComplete: () => (context120VerifiedInTutorial || contextView === "120s") && currentEpochScoredStage === "R",
-        how: "Active Epoch N shows LAMF EEG, Chin Atonia, and a 3.6 s arousal—yet <strong>NO REMs in 30s view!</strong> Click <strong>View: 120s Context (Space)</strong> to check <strong>Epoch N-1</strong> on the left, confirm prior phasic REMs, and score <strong>[5] Stage R</strong>.",
+        how: "Active Epoch N shows LAMF EEG, Chin Atonia, and a 3.6 s arousal—yet <strong>NO REMs in 30s view!</strong> Click <strong>⏱ 120s Context (Space)</strong> to check <strong>Epoch N-1</strong> on the left, confirm prior phasic REMs, and score <strong>[5] Stage R</strong>.",
         defs: "<strong>REM Continuity Rule:</strong> Continue scoring R without new REMs while LAMF + low EMG hold.<br><strong>REM Arousal Exception:</strong> An arousal (+ EMG &ge; 1 s) does <em>NOT</em> end Stage R unless followed by SEMs (&rarr; N1) or K-complex/spindle (&rarr; N2).<br><strong>N2 Look-Back:</strong> Spindles in the last half of N-1 also make Epoch N Stage N2.",
         doctor: "In a clinical PSG, REM epochs frequently lose eye movements temporarily between bursts or keep a single isolated K-complex without exiting REM.",
         isr: "Always press <strong>Spacebar (120s view)</strong> on ambiguous LAMF epochs! Looking at Epoch N-1 prevents wrongly downgrading quiet REM to N1."
@@ -3208,7 +3236,7 @@
     function setCaliperEnabled(enabled) {
       caliperActive = enabled;
       toggleCaliperBtn.classList.toggle('active', caliperActive);
-      toggleCaliperBtn.innerHTML = caliperActive ? `📐 Digital Caliper: ON` : `📐 Digital Caliper: OFF`;
+      toggleCaliperBtn.innerHTML = caliperActive ? `📐 Caliper: ON` : `📐 Caliper: OFF`;
       psgCanvas.classList.toggle('caliper-mode', caliperActive);
       caliperOverlay.classList.toggle('visible', caliperActive);
       if (!caliperActive) {
