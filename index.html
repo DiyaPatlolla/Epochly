@@ -943,6 +943,131 @@
       gap: 8px;
     }
 
+    /* Welcome Landing Page */
+    .welcome-hero {
+      background: linear-gradient(135deg, var(--pastel-blue-bg) 0%, #ffffff 48%, var(--pastel-pink-bg) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .welcome-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: var(--pastel-yellow-bg);
+      border: 1px solid var(--pastel-yellow-border);
+      color: var(--amber);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .welcome-hero h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .welcome-hero-lead {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 920px;
+    }
+
+    .welcome-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-welcome-launch {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-welcome-launch:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.34);
+    }
+
+    .welcome-disclaimer-banner {
+      background: var(--pastel-green-bg);
+      border: 1px solid var(--pastel-green-border);
+      border-left: 4px solid #22c55e;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .welcome-features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .welcome-feature-card {
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .welcome-feature-card.blue   { background: var(--pastel-blue-bg); border-color: var(--pastel-blue-border); }
+    .welcome-feature-card.green  { background: var(--pastel-green-bg); border-color: var(--pastel-green-border); }
+    .welcome-feature-card.yellow { background: var(--pastel-yellow-bg); border-color: var(--pastel-yellow-border); }
+    .welcome-feature-card.pink   { background: var(--pastel-pink-bg); border-color: var(--pastel-pink-border); }
+
+    .welcome-feature-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 1100px) {
+      .welcome-features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .welcome-features-grid {
+        grid-template-columns: 1fr;
+      }
+      .welcome-hero {
+        padding: 20px;
+      }
+    }
+
     /* Footer */
     footer.app-footer {
       background: linear-gradient(90deg, var(--pastel-pink-bg), #ffffff, var(--pastel-green-bg));
@@ -1377,7 +1502,11 @@
 
     <!-- Mode Tabs -->
     <nav class="header-nav-tabs">
-      <button class="nav-tab-btn active" data-tab="tab-scoring">
+      <button class="nav-tab-btn active" data-tab="tab-welcome">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Welcome
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-scoring">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
         30s Epoch Scorer
       </button>
@@ -1428,9 +1557,108 @@
   <main class="app-container">
 
     <!-- ================================================================= -->
+    <!-- TAB 0: WELCOME PAGE, DISCLAIMERS & CLINICAL METHODOLOGY           -->
+    <!-- ================================================================= -->
+    <section id="tab-welcome" class="tab-content active">
+      <div class="welcome-hero">
+        <div class="welcome-kicker">
+          AASM INTER-SCORER RELIABILITY (ISR) STUDY WORKSTATION &middot; SYNTHETIC / ZERO PHI
+        </div>
+        <h2>Welcome to NeuroEpoch PSG Lab</h2>
+        <p class="welcome-hero-lead">
+          <strong>NeuroEpoch</strong> is an open-source, browser-based clinical polysomnography (PSG) simulator built to train pre-medical students, Neurodiagnostics and Sleep Science (NDSS) learners, and sleep technologists for the <strong>American Academy of Sleep Medicine (AASM) Inter-Scorer Reliability (ISR)</strong> epoch exam. Practice scoring 30-second sleep stages (<code>W, N1, N2, N3, R</code>), arousals, periodic limb movements (PLMs), and respiratory events across interactive multi-channel waveforms—guided step by step with clinical rationales and digital calipers.
+        </p>
+
+        <div class="welcome-disclaimer-banner">
+          <strong>Disclaimer:</strong> Educational simulator using synthetic waveforms modeled on AASM scoring criteria. Built by Diya Patlolla. All traces and QA statistics are algorithmically generated—zero real patient recordings or Protected Health Information (PHI) are used (HIPAA-compliant).
+        </div>
+
+        <div class="welcome-cta-row">
+          <button type="button" class="btn-welcome-launch" id="enterScorerBtn">
+            🚀 Go to Epoch Scorer &rarr;
+          </button>
+          <button type="button" class="btn-icon" id="welcomeTutorialBtn" style="padding: 11px 16px; font-size: 0.86rem; background: var(--pastel-yellow-bg); border-color: var(--pastel-yellow-border); color: var(--amber);">
+            🎓 Open Scorer With 8-Step Tutorial
+          </button>
+          <button type="button" class="btn-icon" id="welcomeManualBtn" style="padding: 11px 16px; font-size: 0.86rem;">
+            📖 View AASM Pocket Manual
+          </button>
+        </div>
+      </div>
+
+      <!-- What You Will Practice -->
+      <div class="welcome-features-grid">
+        <div class="welcome-feature-card blue">
+          <h4 style="color: #1d4ed8;">1. Two-Pass Montage (7 &harr; 11 Ch)</h4>
+          <p>Switch cleanly between <strong>Pass 1 Staging</strong> (<code>F4-M1</code>, <code>C4-M1</code>, <code>O2-M1</code>, <code>L/R-EOG</code>, <code>Chin EMG</code>, <code>ECG</code>) and <strong>Pass 2 Full ISR</strong> (adding <code>LAT/RAT EMG</code>, airflow, thoracic effort, &amp; <code>SpO2</code>).</p>
+        </div>
+        <div class="welcome-feature-card yellow">
+          <h4 style="color: var(--amber);">2. Calipers &amp; Zero-Line (F)</h4>
+          <p>Measure &ge; 0.50 s spindles/K-complexes, &lt; 0.5 s REMs vs. &gt; 0.5 s SEMs, &gt; 75 &mu;V slow waves using the AASM <strong>isoelectric Zero-Line (F)</strong> rule, and <strong>120s Context (Space)</strong> look-back windows.</p>
+        </div>
+        <div class="welcome-feature-card green">
+          <h4 style="color: var(--emerald);">3. Full 4-Part ISR &amp; &#8635; Regenerate</h4>
+          <p>Practice scoring all 4 ISR categories per epoch (<strong>Stage, Arousals, PLMs, Respiratory</strong>) across unlimited procedural epochs synthesized on demand with <strong>&#8635; Regenerate</strong>.</p>
+        </div>
+        <div class="welcome-feature-card pink">
+          <h4 style="color: var(--rose);">4. Guided Tutorial &amp; Lab QA</h4>
+          <p>Complete the interactive <strong>8-step Study Tutorial</strong> inside the scorer—explaining doctor workflow vs. ISR expectation—and audit Cohen's Kappa (&kappa;) in <strong>Lab QA (ISR)</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Full About NeuroEpoch & Clinical Methodology Section -->
+      <div class="dashboard-card">
+        <div class="dashboard-card-header" style="flex-wrap: wrap; gap: 10px;">
+          <h4>🔬 About NeuroEpoch &amp; Clinical Methodology</h4>
+          <span class="badge synthetic">SYNTHETIC EDUCATIONAL DATA &middot; HIPAA COMPLIANT</span>
+        </div>
+
+        <div class="guideline-card" style="border-left: 4px solid var(--amber); background: var(--pastel-yellow-bg);">
+          <h4 style="color: var(--amber);">Synthetic Educational Data &amp; HIPAA Compliance</h4>
+          <p>All polysomnography (PSG) tracings (<code>F4-M1</code>, <code>C4-M1</code>, <code>O2-M1</code>, <code>L-EOG [E1-M2]</code>, <code>R-EOG [E2-M2]</code>, <code>Chin1-Chin2</code>, <code>ECG Lead II</code>, <code>LAT/RAT EMG</code>, <code>Thermal / Nasal</code>, <code>Thoracic Effort</code>, <code>SpO2</code>) and laboratory QA confusion matrices in NeuroEpoch are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
+        </div>
+
+        <div class="methodology-grid">
+          <div class="guideline-card" style="border-left: 4px solid var(--emerald); background: var(--pastel-green-bg);">
+            <h4 style="color: var(--emerald);">The Inter-Scorer Reliability (ISR) Problem</h4>
+            <p>Manual 30-second sleep staging is subject to human inter-rater variability—most commonly along Wake/N1 alpha-dropout transitions, borderline spindle durations, N2/N3 slow-wave amplitude thresholds, PLM 4-event trains, and respiratory boundary events. To protect diagnostic consistency and maintain AASM laboratory accreditation, sleep centers run routine ISR audits comparing technologist scores against Medical Director consensus using chance-adjusted <strong>Cohen&rsquo;s Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>) / (1 &minus; P<sub>e</sub>))</strong> and confusion-matrix drift detection.</p>
+          </div>
+
+          <div class="guideline-card" style="border-left: 4px solid var(--cyan); background: var(--pastel-blue-bg);">
+            <h4 style="color: var(--cyan);">AASM ISR Rules Implemented (Full 4-Part Scope)</h4>
+            <p>
+              &bull; <strong>Stages &amp; Transitions:</strong> Alpha &gt; 50% (W), LAMF + SEMs &gt; 0.5 s + Vertex &lt; 0.5 s (N1), Spindles/K-Complexes &ge; 0.50 s incl. N-1 carry-over (N2), Zero-Line crossed SWA &gt; 75 &mu;V &ge; 6.0 s (N3), &amp; REM Look-Back Continuity.<br>
+              &bull; <strong>Events (Pass 2 / 120s Context):</strong> Arousals (&ge; 3 s EEG, &ge; 10 s prior sleep, +1 s EMG in REM), PLM Series (&ge; 4 events spaced 5–90 s, &ge; 8 &mu;V, 0.5 s resp exclusion), &amp; Apneas/Hypopneas (&ge; 10 s nadir-to-baseline).
+            </p>
+          </div>
+        </div>
+
+        <div class="guideline-card" style="border-left: 4px solid #f9a8d4; background: var(--pastel-pink-bg);">
+          <h4 style="color: var(--rose);">Author &amp; Contact</h4>
+          <p>
+            <strong>Built by Diya Patlolla</strong> &mdash; Pre-Medical Student at the <strong>University of North Carolina at Chapel Hill</strong> (Intended Major: <strong>Neurodiagnostics and Sleep Science [NDSS]</strong>). Aligned with UNC NDSS Student Learning Outcomes and ABRET / BRPT / AASM clinical standards.<br>
+            <span style="display: inline-block; margin-top: 6px; font-family: Georgia, serif; font-size: 0.82rem; color: var(--text-muted);">
+              Email: <a href="mailto:diyapatlolla@gmail.com" style="color: var(--cyan);">diyapatlolla@gmail.com</a> &nbsp;|&nbsp;
+              GitHub: <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">github.com/DiyaPatlolla/NeuroEpoch</a>
+            </span>
+          </p>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 4px;">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">
+            Educational simulator using synthetic waveforms modeled on AASM scoring criteria. Built by Diya Patlolla.
+          </span>
+          <button type="button" class="btn-welcome-launch" id="enterScorerBottomBtn" style="padding: 10px 20px; font-size: 0.88rem;">
+            Go to Epoch Scorer &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
     <!-- TAB 1: 30-SECOND EPOCH SCORING WORKSTATION                        -->
     <!-- ================================================================= -->
-    <section id="tab-scoring" class="tab-content active">
+    <section id="tab-scoring" class="tab-content">
       
       <!-- Oscilloscope Section -->
       <div class="oscilloscope-panel">
@@ -2449,7 +2677,6 @@
 
     function init() {
       setupCanvasResolution();
-      renderCurrentEpoch();
       attachEventListeners();
       populateConfusionMatrixSim();
       initFeedbackPromptTimer();
@@ -2459,7 +2686,7 @@
           renderCurrentEpoch();
         }).observe(canvasWrapper);
       }
-      openTutorial(0, true);
+      activateAppTab('tab-welcome');
     }
 
     function setupCanvasResolution() {
@@ -2946,6 +3173,7 @@
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (!document.getElementById('tab-scoring').classList.contains('active')) return;
 
         if (e.key === '1') scoreEpoch('W');
         else if (e.key === '2') scoreEpoch('N1');
@@ -3040,8 +3268,21 @@
         });
       });
 
+      const enterEpochScorer = (withTutorial = false) => {
+        activateAppTab('tab-scoring');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (withTutorial && !tutorialOpen) {
+          openTutorial(Math.min(tutorialStepIndex, highestUnlockedStepIndex), true);
+        }
+      };
+
+      document.getElementById('enterScorerBtn').addEventListener('click', () => enterEpochScorer(true));
+      document.getElementById('enterScorerBottomBtn').addEventListener('click', () => enterEpochScorer(true));
+      document.getElementById('welcomeTutorialBtn').addEventListener('click', () => enterEpochScorer(true));
+
       const guidelinesModal = document.getElementById('guidelinesModal');
       document.getElementById('openGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.add('open'));
+      document.getElementById('welcomeManualBtn').addEventListener('click', () => guidelinesModal.classList.add('open'));
       document.getElementById('closeGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.remove('open'));
       guidelinesModal.addEventListener('click', (e) => { if (e.target === guidelinesModal) guidelinesModal.classList.remove('open'); });
 
@@ -3071,6 +3312,7 @@
     let tutorialStepIndex = 0;
     let highestUnlockedStepIndex = 0;
     let tutorialOpen = false;
+    let hasEnteredScorer = false;
     let lastCaliperMeasurement = { dt: 0, dV: 0 };
     let caliperVerifiedInTutorial = false;
     let zeroLineVerifiedInTutorial = false;
@@ -3225,11 +3467,20 @@
     }
 
     function activateAppTab(tabId) {
+      if (tabId === 'tab-welcome' && tutorialOpen) {
+        closeTutorial();
+      }
       document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
       if (tabId === 'tab-scoring') {
         setupCanvasResolution();
         renderCurrentEpoch();
+        if (!hasEnteredScorer) {
+          hasEnteredScorer = true;
+          if (!tutorialOpen) {
+            openTutorial(0, true);
+          }
+        }
       }
     }
 
