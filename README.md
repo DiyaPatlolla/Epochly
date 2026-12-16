@@ -40,21 +40,18 @@ Built with direct alignment to the **American Academy of Sleep Medicine (AASM) S
 
 ## ⚡ Core Features
 
-### 1. Multi-Channel 30-Second PSG Oscilloscope
-* High-performance HTML5 Canvas rendering engine delivering smooth 60fps waveform traces.
-* **6 Standard Clinical Recording Channels**:
-  * **$F_4\text{-}M_1$ (Frontal EEG)**: Sensitive to high-amplitude frontal slow waves.
-  * **$C_4\text{-}M_1$ (Central EEG)**: Primary channel for detecting **Sleep Spindles** ($11–16\text{ Hz}$) and **K-Complexes**.
-  * **$O_2\text{-}M_1$ (Occipital EEG)**: Gold standard for identifying **Posterior Dominant Alpha Rhythm** ($8–13\text{ Hz}$) during relaxed wakefulness.
-  * **$E_1\text{-}M_2$ & $E_2\text{-}M_2$ (Dual EOG)**: Monitored for Slow Rolling Eye Movements (SEMs in N1) and conjugate out-of-phase saccades (Rapid Eye Movements in REM).
-  * **$\text{Chin } 1 - \text{Chin } 2$ (Submental EMG)**: Muscle tone indicator distinguishing Stage Wake (high), NREM (moderate), and REM (muscle atonia/flatline).
-  * **$\text{ECG / Lead II}$**: Cardiac rhythm tracing for detecting autonomic arousals and pulse artifacts.
+### 1. Two-Pass Multi-Channel PSG Oscilloscope (`30s` & `120s` Context)
+* High-performance HTML5 Canvas rendering engine delivering crisp clinical traces across two review passes matching AASM ISR workflow:
+  * **Pass 1 (7 Staging Channels)**: Frontal `F4-M1`, Central `C4-M1`, Occipital `O2-M1`, `L-EOG (E1-M2)`, `R-EOG (E2-M2)`, `Chin1-Chin2` EMG, and `ECG Lead II`.
+  * **Pass 2 (11 Full ISR Channels)**: Adds `LAT/RAT EMG` (`±8 μV`), `Thermal / Nasal` airflow, `Thoracic Effort`, and `SpO2 (%)`.
+* **`30s / 120s Context (Space)`**: Inspect preceding `Epoch N-1` and upcoming epochs for N2/REM Look-Back & Continuity rules, 4-movement PLM trains (`5–90 s`), and cross-epoch respiratory events.
+* **`Zero-Line (F)` Isoelectric Guide**: Toggles AASM horizontal baseline + `±37.5 μV` (`75 μV` p-p) SWA threshold and `±8 μV` Leg EMG bands.
+* **`↻ Regenerate`**: Procedurally synthesizes unlimited randomized ISR scenarios.
 
-### 2. Interactive Digital Caliper Tool 📐
+### 2. Channel-Aware Digital Caliper & 4-Part ISR Scoring (`S · A · L · R`)
 In clinical electrophysiology, visual inspection must be corroborated by physical measurement:
-* Click and drag directly on any waveform to deploy the **Digital Caliper**.
-* **$\Delta t$ (Duration)**: Real-time calculation down to milliseconds. Flags when a burst satisfies the **$\ge 0.5\text{ s}$ duration rule** required for Sleep Spindles and K-complexes.
-* **$\Delta V$ (Peak-to-Peak Amplitude)**: Real-time calculation in microvolts ($\mu\text{V}$). Flags when delta waves exceed the **$>75\ \mu\text{V}$ amplitude rule** required for Stage N3 Slow Wave Sleep.
+* Click and drag directly on any waveform to deploy the **Digital Caliper** ($\Delta t$, $\Delta V$, frequency, and automatic EOG `< 0.5 s` REM vs `> 0.5 s` SEM, Spindle/K-Complex `≥ 0.50 s`, Arousal `≥ 3.0 s`, LM `0.5–10 s / ≥ 8 μV`, and Apnea `≥ 10.0 s` validation).
+* Assign **Sleep Stage (`1`–`5`)**, **Arousals (`A`)**, **PLMs (`L`)**, and **Respiratory Events (`R`)** and click **`✔ Check Full ISR Score`** for instant gold-standard reconciliation.
 
 ### 3. Sleep Lab Quality Assurance (QA) & Inter-Scorer Reliability (ISR)
 Accredited hospital sleep centers are legally mandated by the AASM to run periodic ISR audits:
@@ -63,17 +60,8 @@ Accredited hospital sleep centers are legally mandated by the AASM to run period
   $$\kappa = \frac{P_o - P_e}{1 - P_e}$$
 * **Diagnostic Confusion Matrix**: Pinpoints technician blind spots (e.g., misclassifying Stage N1 as Wake due to missing low-amplitude mixed-frequency transitions).
 
-### 4. Interactive 10-20 Scalp Map & Montage Explorer
-* Visual 2D scalp model based on the International 10-20 System.
-* Toggle between **Longitudinal Bipolar ("Double Banana")** and **Referential ($M_1/M_2$)** montages.
-* Interactive demonstration of **Phase Reversals** (localized negative electrical field pointing toward a shared electrode site).
-
-### 5. Dynamic Hypnogram & Sleep Architecture Analytics
-* Real-time staircase hypnogram plotting epoch-by-epoch stage progression across the study.
-* Real-time calculation of clinical sleep architecture metrics:
-  * **Total Recording Time (TRT)** & **Total Sleep Time (TST)**
-  * **Sleep Efficiency %** ($\frac{\text{TST}}{\text{TRT}} \times 100$)
-  * **Stage Distribution %** (% Wake, % N1, % N2, % N3, % REM)
+### 4. Auto-Opening 8-Step Gated Study Tutorial
+* Built-in guided walkthrough highlighting interactive controls (`Show Waveform Markers`, `Zero-Line (F)`, `Digital Caliper`, `120s Context`, `Pass 2: Full ISR`, `↻ Regenerate`, and `Lab QA`) and requiring learners to replicate each ISR step before advancing.
 
 ---
 

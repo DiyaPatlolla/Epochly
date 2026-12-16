@@ -396,13 +396,24 @@
       box-shadow: 0 2px 8px rgba(74, 222, 128, 0.25);
     }
 
-    /* Screen Canvas Container */
     .canvas-viewport-wrapper {
       position: relative;
       background: #ffffff;
       width: 100%;
-      height: 480px;
+      height: 490px;
       user-select: none;
+      transition: height 0.2s ease;
+    }
+
+    .canvas-viewport-wrapper.pass2 {
+      height: 610px;
+    }
+
+    .tool-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     canvas#psgCanvas {
@@ -584,6 +595,142 @@
 
     .stage-btn.selected {
       font-weight: 700;
+    }
+
+    /* Full 4-Part ISR Event Selectors (Arousal, PLM, Respiratory) */
+    .isr-events-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.55fr auto;
+      gap: 12px;
+      align-items: end;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--pastel-blue-bg), #ffffff, var(--pastel-yellow-bg));
+      border: 1px solid var(--border);
+    }
+
+    .isr-event-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .isr-event-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .isr-event-sub {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+    }
+
+    .isr-pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .isr-pill-btn {
+      background: #ffffff;
+      border: 1px solid var(--border-highlight);
+      color: var(--text-main);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .isr-pill-btn:hover {
+      background: var(--pastel-blue-bg);
+      border-color: var(--pastel-blue-border);
+    }
+
+    .isr-pill-btn.active {
+      background: var(--pastel-green-bg);
+      border-color: #22c55e;
+      color: var(--emerald);
+      box-shadow: 0 2px 6px rgba(34, 197, 94, 0.2);
+    }
+
+    .isr-resp-select {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-highlight);
+      color: var(--text-main);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: Georgia, serif;
+      cursor: pointer;
+    }
+
+    .isr-check-btn {
+      padding: 9px 16px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .feedback-isr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .feedback-isr-chip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .feedback-isr-chip.pass {
+      border-color: var(--pastel-green-border);
+      background: rgba(240, 253, 244, 0.9);
+    }
+
+    .feedback-isr-chip.fail {
+      border-color: var(--pastel-pink-border);
+      background: rgba(253, 242, 248, 0.9);
+    }
+
+    .guideline-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.78rem;
+    }
+
+    .guideline-table th, .guideline-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .guideline-table th {
+      background: var(--pastel-blue-bg);
+      color: #1d4ed8;
+    }
+
+    @media (max-width: 1024px) {
+      .isr-events-bar {
+        grid-template-columns: 1fr 1fr;
+      }
+      .feedback-isr-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     /* Clinical Decision Feedback Card */
@@ -1297,6 +1444,15 @@
           </div>
 
           <div class="tool-controls">
+            <button class="toggle-btn" id="togglePassBtn" title="Switch between Pass 1 (7 Staging channels) and Pass 2 (11 Full ISR channels with Leg EMG &amp; Respiratory leads)">
+              Pass 1: Staging (7 Ch)
+            </button>
+            <button class="toggle-btn" id="toggleContextBtn" title="Toggle between 30s Active Epoch and 120s Context (Spacebar) for REM Look-Back, PLM 4-series, &amp; cross-epoch scoring">
+              ⏱ View: 30s Epoch (Space)
+            </button>
+            <button class="toggle-btn" id="toggleZeroLineBtn" title="Toggle AASM ISR isoelectric Zero-Crossing lines &amp; ±8 μV EMG bands (Press F)">
+              ➖ Zero-Line (F)
+            </button>
             <button class="toggle-btn" id="toggleCaliperBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.3 8.7 8.7 21.3a2 2 0 0 1-2.8 0L2.7 18.1a2 2 0 0 1 0-2.8L15.3 2.7a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8z"/><path d="m14 7 3 3"/><path d="m9 12 3 3"/></svg>
               📐 Digital Caliper: OFF
@@ -1309,7 +1465,7 @@
         </div>
 
         <!-- Canvas Oscilloscope Viewport -->
-        <div class="canvas-viewport-wrapper">
+        <div class="canvas-viewport-wrapper" id="canvasViewportWrapper">
           <canvas id="psgCanvas"></canvas>
           
           <!-- Interactive Caliper Readout Overlay -->
@@ -1373,12 +1529,58 @@
           </button>
         </div>
 
+        <!-- ISR Secondary Events (Arousals, PLMs, Respiratory) -->
+        <div class="isr-events-bar" id="isrEventsBar">
+          <div class="isr-event-group">
+            <div class="isr-event-label">
+              <span>Arousals (A)</span>
+              <span class="isr-event-sub">&ge;3s shift (+1s EMG in REM)</span>
+            </div>
+            <div class="isr-pill-row" id="arousalSelector">
+              <button type="button" class="isr-pill-btn active" data-arousal="0">0</button>
+              <button type="button" class="isr-pill-btn" data-arousal="1">1</button>
+              <button type="button" class="isr-pill-btn" data-arousal="2">2</button>
+            </div>
+          </div>
+
+          <div class="isr-event-group">
+            <div class="isr-event-label">
+              <span>PLMs (L)</span>
+              <span class="isr-event-sub">4+ series, 5–90s, &ge;8&mu;V</span>
+            </div>
+            <div class="isr-pill-row" id="plmSelector">
+              <button type="button" class="isr-pill-btn active" data-plm="0">0</button>
+              <button type="button" class="isr-pill-btn" data-plm="1">1</button>
+              <button type="button" class="isr-pill-btn" data-plm="2">2</button>
+            </div>
+          </div>
+
+          <div class="isr-event-group">
+            <div class="isr-event-label">
+              <label for="respEventSelect">Respiratory Event (R)</label>
+              <span class="isr-event-sub">&ge;10s nadir-to-baseline</span>
+            </div>
+            <select class="isr-resp-select" id="respEventSelect">
+              <option value="None">None (Normal Airflow)</option>
+              <option value="Obstructive Apnea">Obstructive Apnea (&ge;90% drop + effort)</option>
+              <option value="Central Apnea">Central Apnea (&ge;90% drop, no effort)</option>
+              <option value="Mixed Apnea">Mixed Apnea (absent &rarr; resumed effort)</option>
+              <option value="Hypopnea">Hypopnea (&ge;30% drop + &ge;3% SpO2/Arousal)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn-primary isr-check-btn" id="checkFullIsrBtn">
+            ✔ Check Full ISR Score
+          </button>
+        </div>
+
         <!-- Clinical Feedback Box -->
         <div class="clinical-feedback-card" id="feedbackCard">
           <div class="feedback-banner" id="feedbackBanner">
             <span id="feedbackIcon">✔</span>
             <span id="feedbackTitle">Diagnosis Verified</span>
           </div>
+          <div class="feedback-isr-grid" id="feedbackIsrBreakdown"></div>
           <div class="feedback-details" id="feedbackDetails"></div>
           <div class="feedback-rationale-box" id="feedbackRationale"></div>
         </div>
@@ -1465,40 +1667,54 @@
     <div class="modal-window">
       <div class="modal-header">
         <h3 style="font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-          📖 AASM Scoring Manual Reference (v2.6 / v3.0 Criteria)
+          📖 AASM Scoring Manual Reference (ISR Complete Criteria)
         </h3>
         <button class="btn-icon" id="closeGuidelinesBtn">✕ Close</button>
       </div>
       <div class="modal-body">
-        
+
+        <div class="guideline-card" style="border-left: 4px solid #2563eb; background: var(--pastel-blue-bg);">
+          <h4 style="color: #1d4ed8;">ISR Exam Framework &amp; EEG Frequency Table</h4>
+          <p>The official AASM Inter-Scorer Reliability (ISR) exam tests <strong>4 parameters</strong> per 30-second epoch: <strong>Sleep Stage (S)</strong>, <strong>Arousals (A)</strong>, <strong>PLMs (L)</strong>, and <strong>Respiratory Events (R)</strong>, using both <strong>30s staging view</strong> and <strong>120s context view (Spacebar)</strong>.</p>
+          <table class="guideline-table">
+            <thead>
+              <tr><th>Band / Pattern</th><th>Frequency / Timing</th><th>ISR Measurement Rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Slow Wave Activity (N3)</strong></td><td>0.5–2.0 Hz, &gt; 75 &mu;V p-p</td><td>Frontal F4-M1; terminate wave measurement at <strong>isoelectric Zero-Line (F)</strong> crossing.</td></tr>
+              <tr><td><strong>Delta / Theta / Alpha / Beta</strong></td><td>0–3.99 / 4–7.99 / 8–13 / &gt;13 Hz</td><td>Exact AASM frequency brackets tested on ISR board prep.</td></tr>
+              <tr><td><strong>REMs vs. SEMs (EOG)</strong></td><td>REMs &lt; 0.5 s &nbsp;|&nbsp; SEMs &gt; 0.5 s</td><td>Initial deflection speed separates sharp conjugate REMs from slow rolling SEMs.</td></tr>
+              <tr><td><strong>Vertex Sharp Wave</strong></td><td>&lt; 0.5 s (sharply contoured)</td><td>Maximal central (C4-M1); marks N1 without altering existing N2 if alone.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="guideline-card" style="border-left: 4px solid var(--stage-w);">
-          <h4 style="color: var(--stage-w);">Stage W (Wakefulness)</h4>
-          <p>Scored when &gt; 50% of the epoch has <strong>Posterior Dominant Rhythm (Alpha, 8–13 Hz)</strong> in occipital derivations (O1-M2, O2-M1) with eyes closed. Also characterized by eye blinks (0.5–2 Hz), rapid voluntary eye movements, and high tonic submental EMG.</p>
+          <h4 style="color: var(--stage-w);">1. Sleep Stages (W, N1, N2, N3, R) &amp; Transition Rules</h4>
+          <p>
+            &bull; <strong>Stage W:</strong> &gt; 50% (&gt; 15 s) occipital Alpha (8–13 Hz) with eyes closed, eye blinks (0.5–2 Hz), high chin EMG.<br>
+            &bull; <strong>Stage N1:</strong> Alpha drops out (&lt; 50%) &rarr; LAMF (4–7 Hz; or &ge; 1 Hz slower than Wake), SEMs (&gt; 0.5 s), Vertex Sharp Waves (&lt; 0.5 s).<br>
+            &bull; <strong>Stage N2:</strong> Sleep Spindle (11–16 Hz) or K-Complex lasting <strong>&ge; 0.50 s</strong> in the first half of current epoch OR last half of preceding epoch (use <code>120s Context</code>). Ends with W/N3/R transition, arousal + LAMF, or major body movement + SEMs + LAMF.<br>
+            &bull; <strong>Stage N3:</strong> &ge; 20% (&ge; 6.0 s) of 0.5–2.0 Hz delta waves &gt; 75 &mu;V in F4-M1. <em>Note:</em> Spindles &amp; K-complexes may persist in N3—N3 supersedes N2.<br>
+            &bull; <strong>Stage R &amp; Look-Back Continuity:</strong> LAMF/Sawtooth (2–6 Hz) + Chin EMG atonia + REMs (&lt; 0.5 s). <strong>Continue scoring R</strong> into subsequent epochs <em>without</em> REMs as long as EEG is LAMF + EMG stays low; an arousal (+ brief EMG) without SEMs or N2 features stays R. A single isolated K-complex/spindle in the second half does not end R unless followed by a second N2 feature.
+          </p>
         </div>
 
-        <div class="guideline-card" style="border-left: 4px solid var(--stage-n1);">
-          <h4 style="color: var(--stage-n1);">Stage N1 (NREM 1 - Drowsiness / Sleep Onset)</h4>
-          <p>Scored when alpha rhythm attenuates and is replaced by <strong>Low-Amplitude Mixed-Frequency (LAMF, 4–7 Hz Theta)</strong> activity for &gt; 50% of the epoch. Accompanied by <strong>Slow Rolling Eye Movements (SEMs)</strong> on EOG and prominent <strong>Vertex Sharp Waves</strong> (&lt; 200 ms duration) in central channels.</p>
+        <div class="guideline-card" style="border-left: 4px solid #db2777;">
+          <h4 style="color: #be185d;">2. Arousals (A) &mdash; Up to 3 / Epoch</h4>
+          <p>Abrupt shift in EEG frequency (alpha, theta, &gt; 16 Hz; <strong>NOT spindles</strong>) lasting <strong>&ge; 3.0 s</strong>, preceded by <strong>&ge; 10.0 s</strong> of stable sleep (can span the previous epoch/Wake). Must have &ge; 10 s stable sleep between separate arousals. <strong>Stage R Rule:</strong> MUST include a concurrent submental Chin EMG elevation lasting <strong>&ge; 1.0 s</strong>.</p>
         </div>
 
-        <div class="guideline-card" style="border-left: 4px solid var(--stage-n2);">
-          <h4 style="color: var(--stage-n2);">Stage N2 (NREM 2 - Core Light Sleep)</h4>
-          <p>Scored when either of the following occurs during the epoch or preceding epoch (without arousal):<br>
-          1. One or more <strong>Sleep Spindles</strong>: Distinct burst of 11–16 Hz (usually 12–14 Hz) sinusoidal waves lasting <strong>&ge; 0.5 seconds</strong> (maximal central).<br>
-          2. One or more <strong>K-Complexes</strong>: Well-delineated sharp negative wave followed by positive wave lasting <strong>&ge; 0.5 seconds</strong> (maximal frontal).</p>
+        <div class="guideline-card" style="border-left: 4px solid #16a34a;">
+          <h4 style="color: #15803d;">3. Limb Movements / PLMs (L) &mdash; ISR Strict Series Rule</h4>
+          <p>Individual LM on <code>LAT/RAT EMG</code>: duration <strong>0.5–10.0 s</strong>, amplitude <strong>&ge; 8 &mu;V above resting EMG</strong> (&plusmn;8 &mu;V Zero-Line guide). <strong>Critical ISR Rule:</strong> Score LMs <em>only</em> when part of a <strong>PLM series (&ge; 4 consecutive LMs)</strong> separated by <strong>5–90 s</strong> onset-to-onset (check <code>120s Context</code>!). <strong>Exclusions:</strong> Do NOT score in Stage W, and do NOT score within <strong>0.5 s before, during, or after</strong> any respiratory event.</p>
         </div>
 
-        <div class="guideline-card" style="border-left: 4px solid var(--stage-n3);">
-          <h4 style="color: var(--stage-n3);">Stage N3 (NREM 3 - Slow Wave Deep Sleep)</h4>
-          <p>Scored when <strong>&ge; 20% of the 30-second epoch (&ge; 6 seconds)</strong> consists of slow wave activity: delta waves with frequency <strong>0.5–2.0 Hz</strong> and peak-to-peak amplitude <strong>&gt; 75 μV</strong> (measured in frontal derivations F4-M1 or F3-M2).</p>
-        </div>
-
-        <div class="guideline-card" style="border-left: 4px solid var(--stage-rem);">
-          <h4 style="color: var(--stage-rem);">Stage R (REM - Rapid Eye Movement Sleep)</h4>
-          <p>Scored when all three criteria are met simultaneously:<br>
-          1. Low-amplitude mixed-frequency EEG (desynchronized, may exhibit 2–6 Hz <strong>Sawtooth Waves</strong>).<br>
-          2. Submental EMG tone reaches baseline <strong>Atonia</strong> (lowest tone of the entire recording).<br>
-          3. Bursts of <strong>Rapid Eye Movements (REMs)</strong> on EOG channels.</p>
+        <div class="guideline-card" style="border-left: 4px solid #d97706;">
+          <h4 style="color: #b45309;">4. Respiratory Events (R) &mdash; Cross-Epoch Rule</h4>
+          <p>Duration <strong>&ge; 10.0 s</strong> measured from the <strong>nadir preceding the first clearly reduced breath</strong> to the start of the first breath returning to baseline. Scored in <strong>every epoch the event touches</strong>.<br>
+          &bull; <strong>Apnea (&ge; 90% thermal drop):</strong> <em>Obstructive</em> = continued/increased respiratory effort; <em>Central</em> = absent effort throughout; <em>Mixed</em> = absent effort initially followed by resumed effort.<br>
+          &bull; <strong>Hypopnea (&ge; 30% nasal pressure drop):</strong> Associated with <strong>&ge; 3% SpO2 desaturation</strong> or an arousal.</p>
         </div>
 
       </div>
@@ -1528,11 +1744,10 @@
           </div>
 
           <div class="guideline-card" style="border-left: 4px solid var(--cyan);">
-            <h4 style="color: var(--cyan);">AASM Scoring Rules Implemented (v2.6 / v3.0)</h4>
+            <h4 style="color: var(--cyan);">AASM ISR Rules Implemented (Full 4-Part Scope)</h4>
             <p>
-              &bull; <strong>Majority Rule (&gt; 50% of 30s):</strong> Occipital alpha (8&ndash;13 Hz) for Stage W vs. alpha dropout to LAMF theta (4&ndash;7 Hz) with SEMs &amp; vertex sharp waves for N1.<br>
-              &bull; <strong>Digital Caliper Rules:</strong> Stage N2 sleep spindles (11&ndash;16 Hz) and K-complexes verified at <strong>&ge; 0.50 s</strong>; Stage N3 delta waves (0.5&ndash;2.0 Hz) verified at <strong>&gt; 75 &mu;V</strong> across <strong>&ge; 20% (&ge; 6.0 s)</strong>.<br>
-              &bull; <strong>Stage R Triad:</strong> LAMF EEG + sawtooth waves (2&ndash;6 Hz), lowest submental EMG atonia, and conjugate REMs.
+              &bull; <strong>Stages &amp; Transitions:</strong> Alpha &gt; 50% (W), LAMF + SEMs &gt; 0.5 s + Vertex &lt; 0.5 s (N1), Spindles/K-Complexes &ge; 0.50 s incl. N-1 carry-over (N2), Zero-Line crossed SWA &gt; 75 &mu;V &ge; 6.0 s (N3), &amp; REM Look-Back Continuity.<br>
+              &bull; <strong>Events (Pass 2 / 120s Context):</strong> Arousals (&ge; 3 s EEG, &ge; 10 s prior sleep, +1 s EMG in REM), PLM Series (&ge; 4 events spaced 5–90 s, &ge; 8 &mu;V, 0.5 s resp exclusion), &amp; Apneas/Hypopneas (&ge; 10 s nadir-to-baseline).
             </p>
           </div>
         </div>
@@ -1648,8 +1863,8 @@
   <aside class="tutorial-coach-panel" id="tutorialCoachPanel" aria-label="Interactive Study Tutorial and ISR Walkthrough">
     <div class="tutorial-coach-header">
       <div>
-        <div class="tutorial-step-pill" id="tutorialStepPill">STEP 1 OF 5</div>
-        <h4 style="font-size: 0.96rem; font-weight: 700; color: var(--text-main);" id="tutorialStepTitle">Step 1: 7-Channel Scan Order</h4>
+        <div class="tutorial-step-pill" id="tutorialStepPill">STEP 1 OF 8</div>
+        <h4 style="font-size: 0.96rem; font-weight: 700; color: var(--text-main);" id="tutorialStepTitle">Step 1: Pass 1 Scan Order &amp; Eye Speed</h4>
       </div>
       <div style="display: flex; gap: 6px; align-items: center;">
         <button type="button" class="btn-icon" id="dockTutorialBtn" title="Move tutorial panel left or right" style="padding: 4px 8px; font-size: 0.72rem;">&#9643; Move</button>
@@ -1708,18 +1923,29 @@
   <!-- Core Electrophysiology & Procedural Simulation Engine -->
   <script>
     /* =====================================================================
-       1. PROCEDURAL SYNTHETIC EPOCH GENERATOR (AASM v2.6 / v3.0 Standards)
+       1. PROCEDURAL SYNTHETIC 120s EPOCH ENGINE (AASM ISR Complete Scope)
        ===================================================================== */
-    const SAMPLE_POINTS = 800;
-    const CHANNELS = [
-      { name: "F4-M1", type: "EEG", color: "#2563eb", scale: 70 },
-      { name: "C4-M1", type: "EEG", color: "#2563eb", scale: 70 },
-      { name: "O2-M1", type: "EEG", color: "#2563eb", scale: 70 },
-      { name: "L-EOG (E1-M2)", type: "EOG", color: "#16a34a", scale: 50 },
-      { name: "R-EOG (E2-M2)", type: "EOG", color: "#16a34a", scale: 50 },
-      { name: "Chin1-Chin2", type: "EMG", color: "#db2777", scale: 20 },
-      { name: "ECG Lead II", type: "ECG", color: "#d97706", scale: 100 }
+    const TOTAL_POINTS_120 = 3200; // 4 x 30s epochs: t in [-30, +90] -> 800 pts per 30s epoch
+    const ACTIVE_START_IDX = 800;  // t = 0.0s (start of Active Epoch N)
+    const ACTIVE_END_IDX = 1600;   // t = 30.0s (end of Active Epoch N)
+
+    const ALL_CHANNELS = [
+      { name: "F4-M1",           type: "EEG",        color: "#2563eb", scale: 70,  unit: "μV" },
+      { name: "C4-M1",           type: "EEG",        color: "#2563eb", scale: 70,  unit: "μV" },
+      { name: "O2-M1",           type: "EEG",        color: "#2563eb", scale: 70,  unit: "μV" },
+      { name: "L-EOG (E1-M2)",   type: "EOG",        color: "#16a34a", scale: 50,  unit: "μV" },
+      { name: "R-EOG (E2-M2)",   type: "EOG",        color: "#16a34a", scale: 50,  unit: "μV" },
+      { name: "Chin1-Chin2",     type: "EMG",        color: "#db2777", scale: 20,  unit: "μV" },
+      { name: "ECG Lead II",     type: "ECG",        color: "#d97706", scale: 100, unit: "μV" },
+      { name: "LAT/RAT EMG",     type: "LegEMG",     color: "#9333ea", scale: 25,  unit: "μV" },
+      { name: "Thermal / Nasal", type: "RespFlow",   color: "#0284c7", scale: 100, unit: "%"  },
+      { name: "Thoracic Effort", type: "RespEffort", color: "#0f766e", scale: 100, unit: "%"  },
+      { name: "SpO2 (%)",        type: "SpO2",       color: "#e11d48", scale: 100, unit: "%"  }
     ];
+
+    function getActiveChannels() {
+      return passMode === 'pass2' ? ALL_CHANNELS : ALL_CHANNELS.slice(0, 7);
+    }
 
     function randBetween(min, max) {
       return min + Math.random() * (max - min);
@@ -1727,7 +1953,7 @@
 
     function generateECG(t, hrBpm = 66) {
       const freq = hrBpm / 60.0;
-      const cycle = (t * freq) % 1.0;
+      const cycle = ((t * freq) % 1.0 + 1.0) % 1.0;
       if (cycle > 0.18 && cycle < 0.22) {
         const rel = (cycle - 0.2) / 0.02;
         return -Math.cos(rel * Math.PI) * 55;
@@ -1735,74 +1961,154 @@
       return (Math.random() - 0.5) * 3;
     }
 
-    function buildSyntheticEpoch(forcedStage = null, previousStage = null) {
+    function buildSyntheticEpoch(forcedMode = null, previousStage = null) {
       const stages = ['W', 'N1', 'N2', 'N3', 'R'];
-      let stage = forcedStage;
-      if (!stage) {
-        const candidates = previousStage ? stages.filter(s => s !== previousStage) : stages;
-        stage = candidates[Math.floor(Math.random() * candidates.length)];
+      let scenario = forcedMode;
+      let stage = null;
+
+      if (!scenario) {
+        const pool = [
+          'W', 'N1', 'N2', 'N2_PRIOR', 'N2_PLM_AROUSAL', 'N2_OBSTRUCTIVE_APNEA',
+          'N1_CENTRAL_APNEA', 'N2_HYPOPNEA', 'N2_MIXED_APNEA',
+          'N3', 'N3_KCOMPLEX', 'R', 'R_LOOKBACK'
+        ];
+        const filtered = previousStage
+          ? pool.filter(item => !item.startsWith(previousStage + '_') && item !== previousStage)
+          : pool;
+        scenario = filtered[Math.floor(Math.random() * filtered.length)];
       }
 
-      const hrBpm = randBetween(58, 76);
+      if (scenario.startsWith('W')) stage = 'W';
+      else if (scenario.startsWith('N1')) stage = 'N1';
+      else if (scenario.startsWith('N2')) stage = 'N2';
+      else if (scenario.startsWith('N3')) stage = 'N3';
+      else stage = 'R';
+
+      const hrBpm = randBetween(59, 74);
       const markers = [];
       let caseLabel = "";
       let rationale = "";
       let aasmRule = "";
+
+      // Expected 4-category ISR truths for Active Epoch N (t in [0, 30])
+      let expectedArousals = 0;
+      let expectedPLMs = 0;
+      let expectedResp = 'None';
+
+      // Configure optional overlay events across [-30, +90]
+      let arousalWindows = []; // [{ start, end, chinBoost }]
+      let legBursts = [];      // [{ start, end, amp }]
+      let respEvent = null;    // { type, start, end, desatPeakTime, desatDrop }
+
+      if (scenario === 'N2_PLM_AROUSAL') {
+        arousalWindows.push({ start: 18.2, end: 22.0, chinBoost: 18 }); // 3.8s arousal after >18s sleep
+        // 4 consecutive PLMs spaced ~28s apart across 120s context (t = -18, +10, +38, +66)
+        [-18.0, 10.0, 38.0, 66.0].forEach(t0 => {
+          legBursts.push({ start: t0, end: t0 + 1.8, amp: 14.5 });
+        });
+        expectedArousals = 1;
+        expectedPLMs = 1;
+        markers.push(
+          { ch: 1, tStart: 18.2, tEnd: 22.0, label: "Arousal (3.8s >= 3s, >10s sleep)" },
+          { ch: 7, tStart: 10.0, tEnd: 11.8, label: "PLM #2 of 4-Series (>=8uV, 28s IMI)" }
+        );
+      } else if (scenario === 'N2_OBSTRUCTIVE_APNEA') {
+        respEvent = { type: 'Obstructive Apnea', start: 12.5, end: 26.0, desatPeakTime: 29.2, desatDrop: 4.5 };
+        // Peri-respiratory leg jerk 0.3s after apnea end -> MUST BE EXCLUDED from PLMs (<0.5s & not 4-series)
+        legBursts.push({ start: 26.3, end: 27.6, amp: 14.0 });
+        expectedArousals = 0;
+        expectedPLMs = 0;
+        expectedResp = 'Obstructive Apnea';
+        markers.push(
+          { ch: 8, tStart: 12.5, tEnd: 26.0, label: "Obstructive Apnea (>=90% drop, 13.5s >=10s)" },
+          { ch: 9, tStart: 12.5, tEnd: 26.0, label: "Continued Thoracic Effort" },
+          { ch: 7, tStart: 26.3, tEnd: 27.6, label: "Excluded LM (<0.5s post-apnea)" }
+        );
+      } else if (scenario === 'N1_CENTRAL_APNEA') {
+        respEvent = { type: 'Central Apnea', start: 9.0, end: 23.0, desatPeakTime: 26.5, desatDrop: 4.2 };
+        expectedResp = 'Central Apnea';
+        markers.push(
+          { ch: 8, tStart: 9.0, tEnd: 23.0, label: "Central Apnea (>=90% flow drop, 14.0s)" },
+          { ch: 9, tStart: 9.0, tEnd: 23.0, label: "Absent Thoracic Effort Throughout" }
+        );
+      } else if (scenario === 'N2_MIXED_APNEA') {
+        respEvent = { type: 'Mixed Apnea', start: 10.0, end: 25.5, desatPeakTime: 28.5, desatDrop: 4.5 };
+        expectedResp = 'Mixed Apnea';
+        markers.push(
+          { ch: 8, tStart: 10.0, tEnd: 25.5, label: "Mixed Apnea (>=90% drop, 15.5s)" },
+          { ch: 9, tStart: 10.0, tEnd: 25.5, label: "Absent Effort -> Resumed Effort" }
+        );
+      } else if (scenario === 'N2_HYPOPNEA') {
+        respEvent = { type: 'Hypopnea', start: 11.0, end: 25.0, desatPeakTime: 28.5, desatDrop: 3.8 };
+        expectedResp = 'Hypopnea';
+        markers.push(
+          { ch: 8, tStart: 11.0, tEnd: 25.0, label: "Hypopnea (>=30% nasal drop, 14.0s)" },
+          { ch: 10, tStart: 24.5, tEnd: 30.0, label: ">=3% SpO2 Desaturation" }
+        );
+      } else if (scenario === 'R_LOOKBACK') {
+        // 3.6s arousal + 1.4s Chin EMG elevation inside REM, followed by LAMF & Atonia (NO SEMs -> stays R)
+        arousalWindows.push({ start: 15.0, end: 18.6, chinBoost: 17, chinEnd: 16.4 });
+        expectedArousals = 1;
+        markers.push(
+          { ch: 1, tStart: 15.0, tEnd: 18.6, label: "REM Arousal (3.6s + 1.4s Chin EMG)" },
+          { ch: 3, tStart: -22.0, tEnd: -8.0, label: "Epoch N-1 Phasic REMs (Look-Back!)" }
+        );
+      }
+
+      // Randomized secondary events on plain random stage draws too
+      if (stages.includes(scenario) && scenario === 'W' && Math.random() < 0.4) {
+        // Wake leg jerk: ALWAYS excluded in ISR!
+        legBursts.push({ start: 14.0, end: 15.8, amp: 14.5 });
+      }
+
       let pointEval;
 
       if (stage === 'W') {
-        const isArousalVariant = Math.random() < 0.45;
-        const alphaFreq = randBetween(9.3, 11.4);
-        const blink1 = randBetween(1.8, 7.5);
+        const isArousalVariant = Math.random() < 0.45 && forcedMode !== 'W';
+        const alphaFreq = randBetween(9.4, 11.3);
+        const blink1 = randBetween(2.2, 7.5);
         const blink2 = randBetween(16.0, 24.5);
 
         if (isArousalVariant) {
           const arousalT = randBetween(8.5, 11.5);
-          const emgEnd = arousalT + randBetween(3.2, 4.6);
-          const alphaStart = arousalT + randBetween(0.8, 1.6);
+          const emgEnd = arousalT + randBetween(3.2, 4.5);
+          const alphaStart = arousalT + randBetween(0.7, 1.4);
           caseLabel = "Stage W — Arousal & Sustained Alpha Return";
-          rationale = `An abrupt EMG muscle surge at ${arousalT.toFixed(1)}s transitions into sustained Posterior Dominant Alpha Rhythm (${alphaFreq.toFixed(1)} Hz) in O2-M1 from ${alphaStart.toFixed(1)}s–30.0s (> 50% of epoch), paired with conjugate blinks on L-EOG and R-EOG.`;
-          aasmRule = "AASM Rule 2.1: Return of posterior alpha rhythm for > 50% (> 15 s) of the epoch scores Stage W.";
+          rationale = `Muscle & EEG arousal at ${arousalT.toFixed(1)}s transitions into sustained Posterior Dominant Alpha Rhythm (${alphaFreq.toFixed(1)} Hz) in O2-M1 from ${alphaStart.toFixed(1)}s–30.0s (> 50% of epoch), paired with conjugate blinks on L/R-EOG.`;
+          aasmRule = "AASM Rule 2.1: Return of posterior alpha (8–13 Hz) for > 50% (> 15 s) scores Stage W. Any leg movements in Stage W are NOT scored as PLMs.";
           markers.push(
-            { ch: 5, tStart: arousalT, tEnd: emgEnd, label: "Chin EMG Arousal Burst" },
+            { ch: 5, tStart: arousalT, tEnd: emgEnd, label: "Chin EMG Awakening Burst" },
             { ch: 2, tStart: alphaStart, tEnd: 29.5, label: `Alpha Return (${alphaFreq.toFixed(1)} Hz, >50%)` },
-            { ch: 3, tStart: Math.max(0.5, blink2 - 0.6), tEnd: Math.min(29.5, blink2 + 0.6), label: "L-EOG / R-EOG Blink" }
+            { ch: 3, tStart: Math.max(0.5, blink2 - 0.6), tEnd: Math.min(29.5, blink2 + 0.6), label: "L/R-EOG Eye Blink" }
           );
           pointEval = (ch, t) => {
-            if (ch === 2) {
-              return (t >= alphaStart
-                ? Math.sin(2 * Math.PI * alphaFreq * t) * 38
-                : Math.sin(2 * Math.PI * 5.8 * t) * 15) + (Math.random() - 0.5) * 7;
-            }
-            if (ch === 1) return Math.sin(2 * Math.PI * (t >= alphaStart ? alphaFreq : 6.2) * t) * 16 + (Math.random() - 0.5) * 6;
+            if (ch === 2) return (t >= alphaStart || t < 0 ? Math.sin(2 * Math.PI * alphaFreq * t) * 38 : Math.sin(2 * Math.PI * 5.8 * t) * 15) + (Math.random() - 0.5) * 7;
+            if (ch === 1) return Math.sin(2 * Math.PI * (t >= alphaStart || t < 0 ? alphaFreq : 6.2) * t) * 16 + (Math.random() - 0.5) * 6;
             if (ch === 0) return Math.sin(2 * Math.PI * 9.0 * t) * 12 + (Math.random() - 0.5) * 7;
             if (ch === 3 || ch === 4) {
               let blink = 0;
               const sign = ch === 3 ? 1 : -1;
-              if (Math.abs(t - blink1) < 0.3) blink = Math.sin((t - (blink1 - 0.3)) * Math.PI / 0.6) * 52 * sign;
-              if (Math.abs(t - blink2) < 0.3) blink = Math.sin((t - (blink2 - 0.3)) * Math.PI / 0.6) * 60 * sign;
+              if (Math.abs(t - blink1) < 0.28) blink = Math.sin((t - (blink1 - 0.28)) * Math.PI / 0.56) * 52 * sign;
+              if (Math.abs(t - blink2) < 0.28) blink = Math.sin((t - (blink2 - 0.28)) * Math.PI / 0.56) * 60 * sign;
               return blink + (Math.random() - 0.5) * 6;
             }
-            if (ch === 5) {
-              const burst = (t >= arousalT && t <= emgEnd) ? (Math.random() - 0.5) * 62 : 0;
-              return (Math.random() - 0.5) * 24 + burst;
-            }
+            if (ch === 5) return (Math.random() - 0.5) * 24 + ((t >= arousalT && t <= emgEnd) ? (Math.random() - 0.5) * 60 : 0);
             if (ch === 6) return generateECG(t, hrBpm);
             return 0;
           };
         } else {
-          const alphaStart = randBetween(1.0, 5.0);
-          const alphaEnd = Math.min(29.5, alphaStart + randBetween(18.5, 23.5));
+          const alphaStart = randBetween(1.2, 4.5);
+          const alphaEnd = Math.min(29.5, alphaStart + randBetween(19.0, 23.5));
           caseLabel = "Stage W — Eyes-Closed Posterior Dominant Alpha";
-          rationale = `Occipital O2-M1 demonstrates ${alphaFreq.toFixed(1)} Hz Posterior Dominant Alpha Rhythm across ${((alphaEnd - alphaStart) / 30 * 100).toFixed(0)}% of the epoch. High tonic Chin1-Chin2 EMG tone and out-of-phase eye blinks on L-EOG and R-EOG confirm Wakefulness.`;
-          aasmRule = "AASM Rule 2.1: Stage W is scored when > 50% of the epoch contains occipital alpha rhythm (8–13 Hz).";
+          rationale = `Occipital O2-M1 shows ${alphaFreq.toFixed(1)} Hz Posterior Dominant Alpha Rhythm across ${((alphaEnd - alphaStart) / 30 * 100).toFixed(0)}% of the epoch (> 50%), with high tonic Chin1-Chin2 EMG and conjugate eye blinks on L-EOG & R-EOG.`;
+          aasmRule = "AASM Rule 2.1: Stage W is scored when > 50% of the epoch contains occipital alpha rhythm (8–13 Hz). Wake leg jerks never count toward PLMs.";
           markers.push(
             { ch: 2, tStart: alphaStart, tEnd: alphaEnd, label: `Alpha Rhythm (${alphaFreq.toFixed(1)} Hz, >50%)` },
-            { ch: 3, tStart: Math.max(0.5, blink1 - 0.6), tEnd: blink1 + 0.6, label: "L-EOG / R-EOG Conjugate Blink" }
+            { ch: 3, tStart: Math.max(0.5, blink1 - 0.6), tEnd: blink1 + 0.6, label: "L/R-EOG Conjugate Blink (<0.5s)" }
           );
           pointEval = (ch, t) => {
             if (ch === 2) {
-              const amp = (t >= alphaStart && t <= alphaEnd) ? 36 : 12;
+              const amp = ((t >= alphaStart && t <= alphaEnd) || t < 0 || t > 30) ? 36 : 12;
               return Math.sin(2 * Math.PI * alphaFreq * t) * amp + Math.sin(2 * Math.PI * 19 * t) * 5 + (Math.random() - 0.5) * 7;
             }
             if (ch === 1) return Math.sin(2 * Math.PI * alphaFreq * t) * 16 + Math.sin(2 * Math.PI * 21 * t) * 7 + (Math.random() - 0.5) * 6;
@@ -1810,8 +2116,8 @@
             if (ch === 3 || ch === 4) {
               let blink = 0;
               const sign = ch === 3 ? 1 : -1;
-              if (Math.abs(t - blink1) < 0.3) blink = Math.sin((t - (blink1 - 0.3)) * Math.PI / 0.6) * 62 * sign;
-              if (Math.abs(t - blink2) < 0.3) blink = Math.sin((t - (blink2 - 0.3)) * Math.PI / 0.6) * 54 * sign;
+              if (Math.abs(t - blink1) < 0.24) blink = Math.sin((t - (blink1 - 0.24)) * Math.PI / 0.48) * 62 * sign;
+              if (Math.abs(t - blink2) < 0.24) blink = Math.sin((t - (blink2 - 0.24)) * Math.PI / 0.48) * 54 * sign;
               return blink + (Math.random() - 0.5) * 6;
             }
             if (ch === 5) return (Math.random() - 0.5) * 30 + Math.sin(2 * Math.PI * 44 * t) * 8;
@@ -1823,23 +2129,25 @@
         const thetaFreq = randBetween(4.5, 6.2);
         const semStart = randBetween(2.0, 5.0);
         const semEnd = semStart + randBetween(6.5, 10.5);
-        const semFreq = randBetween(0.22, 0.34);
-        const vTime = randBetween(13.5, 23.0);
-        caseLabel = "Stage N1 — Alpha Attenuation, LAMF Theta & SEMs";
-        rationale = `Occipital alpha drops out and is replaced by Low-Amplitude Mixed-Frequency (${thetaFreq.toFixed(1)} Hz theta) EEG for > 50% of the epoch. L-EOG and R-EOG display slow rolling eye movements (SEMs) at ${semStart.toFixed(1)}s–${semEnd.toFixed(1)}s, with a sharp Vertex Sharp Wave in C4-M1 at ${vTime.toFixed(1)}s.`;
-        aasmRule = "AASM Rule 2.2: Stage N1 is scored when alpha attenuates and LAMF (4–7 Hz) occupies > 50% of the epoch.";
+        const semFreq = randBetween(0.22, 0.33);
+        const vTime = randBetween(13.5, 22.5);
+        caseLabel = scenario === 'N1_CENTRAL_APNEA'
+          ? "Stage N1 + Central Sleep Apnea"
+          : "Stage N1 — Alpha Dropout, LAMF Theta & SEMs";
+        rationale = `Occipital alpha drops out (< 50%) and is replaced by LAMF theta (${thetaFreq.toFixed(1)} Hz) for > 50%. L-EOG & R-EOG show Slow Rolling Eye Movements (initial deflection > 0.5 s) plus a central Vertex Sharp Wave (< 0.5 s) at ${vTime.toFixed(1)}s.${scenario === 'N1_CENTRAL_APNEA' ? ' Thermal flow drops >= 90% for 14.0s with completely absent Thoracic Effort (Central Apnea).' : ''}`;
+        aasmRule = "AASM Rule 2.2: Stage N1 starts when alpha attenuates > 50% -> LAMF theta (or >= 1 Hz slower than Wake), SEMs (> 0.5 s), and Vertex Waves (< 0.5 s).";
         markers.push(
-          { ch: 3, tStart: semStart, tEnd: semEnd, label: "L-EOG / R-EOG Slow Rolling Eye Movements" },
-          { ch: 1, tStart: vTime - 0.4, tEnd: vTime + 0.4, label: "Vertex Sharp Wave (<200 ms)" }
+          { ch: 3, tStart: semStart, tEnd: semEnd, label: "L/R-EOG Slow Eye Movements (>0.5s)" },
+          { ch: 1, tStart: vTime - 0.4, tEnd: vTime + 0.4, label: "Vertex Sharp Wave (<0.5s)" }
         );
         pointEval = (ch, t) => {
           if (ch === 2) {
-            const briefAlpha = t < 3.5 ? Math.sin(2 * Math.PI * 9.5 * t) * 20 : 0;
+            const briefAlpha = (t < 3.0 && t >= 0) ? Math.sin(2 * Math.PI * 9.5 * t) * 18 : 0;
             return briefAlpha + Math.sin(2 * Math.PI * thetaFreq * t) * 17 + (Math.random() - 0.5) * 8;
           }
           if (ch === 1) {
             let vWave = 0;
-            if (Math.abs(t - vTime) < 0.14) vWave = -Math.sin((t - (vTime - 0.14)) * Math.PI / 0.28) * 66;
+            if (Math.abs(t - vTime) < 0.16) vWave = -Math.sin((t - (vTime - 0.16)) * Math.PI / 0.32) * 66;
             return vWave + Math.sin(2 * Math.PI * thetaFreq * t) * 20 + (Math.random() - 0.5) * 8;
           }
           if (ch === 0) return Math.sin(2 * Math.PI * (thetaFreq - 0.3) * t) * 16 + (Math.random() - 0.5) * 8;
@@ -1853,18 +2161,51 @@
           return 0;
         };
       } else if (stage === 'N2') {
-        const spStart = randBetween(4.5, 11.5);
-        const spDur = randBetween(0.65, 1.05);
+        const isPriorLookback = (scenario === 'N2_PRIOR');
+        const spStart = isPriorLookback ? -11.0 : randBetween(4.5, 11.0);
+        const spDur = randBetween(0.70, 1.05);
         const spFreq = randBetween(12.2, 14.4);
-        const kStart = randBetween(16.0, 23.5);
-        const kDur = randBetween(0.75, 1.05);
-        caseLabel = "Stage N2 — Sleep Spindles & K-Complexes";
-        rationale = `Shows a distinct ${spFreq.toFixed(1)} Hz Sleep Spindle in C4-M1 (${spStart.toFixed(1)}s–${(spStart + spDur).toFixed(1)}s, duration ${spDur.toFixed(2)}s ≥ 0.50s) alongside a biphasic frontal K-Complex in F4-M1 at ${kStart.toFixed(1)}s (${kDur.toFixed(2)}s ≥ 0.50s). L-EOG and R-EOG show quiet background with minimal slow pickup (< 20% SWA).`;
-        aasmRule = "AASM Rule 2.3: Stage N2 is scored when >= 1 Sleep Spindle or K-Complex (>= 0.50 s) occurs without >= 20% slow waves.";
-        markers.push(
-          { ch: 1, tStart: spStart, tEnd: spStart + spDur, label: `Sleep Spindle (${spFreq.toFixed(1)} Hz, ${spDur.toFixed(2)}s)` },
-          { ch: 0, tStart: kStart, tEnd: kStart + kDur, label: `K-Complex (${kDur.toFixed(2)}s >= 0.5s)` }
-        );
+        const kStart = isPriorLookback ? 42.0 : randBetween(15.5, 21.5);
+        const kDur = randBetween(0.78, 1.05);
+
+        if (isPriorLookback) {
+          caseLabel = "Stage N2 — Preceding-Epoch Spindle Look-Back Rule";
+          rationale = `Active Epoch N (0–30s) shows quiet LAMF theta without a brand-new spindle, BUT inspecting 120s Context reveals a 13 Hz Sleep Spindle in the last half of Epoch N-1 (t = -11.0s) with NO intervening arousal -> ISR Stage remains N2.`;
+          aasmRule = "AASM Rule 2.3a (Look-Back): Score N2 if a Spindle or K-Complex (>= 0.50 s) occurred in the last half of the preceding epoch with no arousal.";
+          markers.push({ ch: 1, tStart: spStart, tEnd: spStart + spDur, label: "Epoch N-1 Spindle Carry-Over (N2!)" });
+        } else if (scenario === 'N2_PLM_AROUSAL') {
+          caseLabel = "Stage N2 + NREM Arousal (3.8s) + 4-PLM Series";
+          rationale = `Core Stage N2 (${spFreq.toFixed(1)} Hz Spindle >= 0.5s, K-Complex >= 0.5s) PLUS 1 NREM Arousal at 18.2s–22.0s (3.8s EEG frequency shift after >10s sleep), AND 1 PLM in LAT/RAT at 10.0s validated as #2 in a 4-movement series (120s Context: -18s, +10s, +38s, +66s).`;
+          aasmRule = "ISR Rules A & L: Arousals require >= 3 s EEG shift after >= 10 s stable sleep. PLMs require >= 4 LMs (0.5–10s, >= 8 uV) separated by 5–90 s.";
+          markers.push(
+            { ch: 1, tStart: spStart, tEnd: spStart + spDur, label: `Sleep Spindle (${spDur.toFixed(2)}s >=0.5s)` },
+            { ch: 0, tStart: kStart, tEnd: kStart + kDur, label: `K-Complex (${kDur.toFixed(2)}s >=0.5s)` }
+          );
+        } else if (scenario === 'N2_OBSTRUCTIVE_APNEA') {
+          caseLabel = "Stage N2 + Obstructive Apnea + Excluded Post-Apnea LM";
+          rationale = `Stage N2 background (Spindle at ${spStart.toFixed(1)}s) with an Obstructive Apnea (12.5s–26.0s): >= 90% flow drop for 13.5 s with persistent Thoracic Effort. Notice the leg jerk at 26.3s occurs < 0.5 s after the apnea and is NOT in a 4-series -> 0 PLMs scored.`;
+          aasmRule = "ISR Rule L & R Exclusion: Do NOT score leg movements within 0.5 s before/during/after a respiratory event. Apnea requires >= 90% flow drop >= 10 s.";
+          markers.push({ ch: 1, tStart: spStart, tEnd: spStart + spDur, label: `Sleep Spindle (${spDur.toFixed(2)}s)` });
+        } else if (scenario === 'N2_MIXED_APNEA') {
+          caseLabel = "Stage N2 + Mixed Apnea";
+          rationale = `Stage N2 (Spindle & K-Complex >= 0.5s) with a 15.5 s Mixed Apnea (10.0s–25.5s): >= 90% airflow cessation with absent thoracic effort in the initial half followed by resumed inspiratory effort.`;
+          aasmRule = "ISR Respiratory Rule: Mixed Apnea = >= 10 s with >= 90% airflow drop, starting with absent effort and ending with resumed effort.";
+          markers.push({ ch: 1, tStart: spStart, tEnd: spStart + spDur, label: "Sleep Spindle (>=0.5s)" });
+        } else if (scenario === 'N2_HYPOPNEA') {
+          caseLabel = "Stage N2 + Obstructive Hypopnea (>=30% + >=3% SpO2)";
+          rationale = `Stage N2 background with a 14.0 s Hypopnea (11.0s–25.0s): >= 30% nasal pressure reduction paired with a delayed >= 3% SpO2 desaturation dipping at ~28.5s.`;
+          aasmRule = "AASM Rule 1A Hypopnea: >= 30% flow reduction for >= 10 s (nadir-to-baseline) associated with >= 3% SpO2 desaturation or arousal.";
+          markers.push({ ch: 1, tStart: spStart, tEnd: spStart + spDur, label: "Sleep Spindle (>=0.5s)" });
+        } else {
+          caseLabel = "Stage N2 — Sleep Spindles & K-Complexes";
+          rationale = `Distinct ${spFreq.toFixed(1)} Hz Sleep Spindle in C4-M1 (${spStart.toFixed(1)}s–${(spStart + spDur).toFixed(1)}s, ${spDur.toFixed(2)}s >= 0.50s) and frontal K-Complex in F4-M1 at ${kStart.toFixed(1)}s (${kDur.toFixed(2)}s >= 0.50s), with < 20% slow waves.`;
+          aasmRule = "AASM Rule 2.3: Stage N2 requires >= 1 Sleep Spindle or K-Complex (>= 0.50 s) without >= 20% SWA.";
+          markers.push(
+            { ch: 1, tStart: spStart, tEnd: spStart + spDur, label: `Sleep Spindle (${spFreq.toFixed(1)} Hz, ${spDur.toFixed(2)}s)` },
+            { ch: 0, tStart: kStart, tEnd: kStart + kDur, label: `K-Complex (${kDur.toFixed(2)}s >= 0.5s)` }
+          );
+        }
+
         pointEval = (ch, t) => {
           let spindle = 0;
           if (t >= spStart && t <= spStart + spDur) {
@@ -1874,72 +2215,85 @@
           if (t >= kStart && t <= kStart + kDur) {
             const rel = t - kStart;
             const split = kDur * 0.38;
-            kComplex = rel < split
-              ? -Math.sin(rel * Math.PI / split) * 86
-              : Math.sin((rel - split) * Math.PI / (kDur - split)) * 46;
+            kComplex = rel < split ? -Math.sin(rel * Math.PI / split) * 86 : Math.sin((rel - split) * Math.PI / (kDur - split)) * 46;
           }
           if (ch === 1) return spindle + kComplex * 0.7 + Math.sin(2 * Math.PI * 5.8 * t) * 15 + (Math.random() - 0.5) * 6;
           if (ch === 0) return kComplex + spindle * 0.55 + Math.sin(2 * Math.PI * 5.1 * t) * 17 + (Math.random() - 0.5) * 6;
           if (ch === 2) return spindle * 0.3 + Math.sin(2 * Math.PI * 6.2 * t) * 13 + (Math.random() - 0.5) * 6;
-          if (ch === 3 || ch === 4) return kComplex * 0.18 + Math.sin(2 * Math.PI * 0.3 * t) * 5 + (Math.random() - 0.5) * 5;
+          if (ch === 3 || ch === 4) return kComplex * 0.16 + Math.sin(2 * Math.PI * 0.3 * t) * 5 + (Math.random() - 0.5) * 5;
           if (ch === 5) return (Math.random() - 0.5) * 9;
           if (ch === 6) return generateECG(t, hrBpm);
           return 0;
         };
       } else if (stage === 'N3') {
-        const swaStart = randBetween(2.0, 8.0);
-        const swaDur = randBetween(7.2, 14.0);
+        const hasK = (scenario === 'N3_KCOMPLEX');
+        const swaStart = randBetween(2.0, 6.5);
+        const swaDur = randBetween(7.5, 13.5);
         const swaEnd = swaStart + swaDur;
         const pct = ((swaDur / 30.0) * 100).toFixed(1);
         const deltaFreq = randBetween(0.85, 1.35);
-        caseLabel = "Stage N3 — Slow Wave Sleep (>75 μV, ≥20%)";
-        rationale = `High-amplitude (> 75 μV), low-frequency (${deltaFreq.toFixed(2)} Hz) delta slow waves occupy ${swaDur.toFixed(1)}s (${pct}% ≥ 20% threshold) in F4-M1, with expected attenuated volume-conducted slow deflections in L-EOG and R-EOG.`;
-        aasmRule = "AASM Rule 2.4: Stage N3 requires >= 20% (>= 6.0 s) of the epoch to show 0.5–2.0 Hz delta waves > 75 μV peak-to-peak.";
+        const kStart = randBetween(19.5, 24.0);
+        const spStart = 21.0;
+
+        caseLabel = hasK
+          ? "Stage N3 — Slow Wave Sleep (>75 μV) With Persisting Spindle"
+          : "Stage N3 — Slow Wave Sleep (>75 μV, ≥20%)";
+        rationale = `Frontal F4-M1 demonstrates 0.5–2.0 Hz (${deltaFreq.toFixed(2)} Hz) delta waves > 75 μV peak-to-peak occupying ${swaDur.toFixed(1)}s (${pct}% >= 20% = 6.0 s).${hasK ? ' Although a spindle/K-complex persists, Stage N3 takes precedence once >= 6.0 s zero-crossed SWA is met.' : ''}`;
+        aasmRule = "AASM Rule 2.4 & ISR Zero-Line Rule: Measure slow waves from onset until recrossing the isoelectric Zero-Line (F). >= 20% (>= 6.0 s) scores N3 over N2.";
         markers.push(
-          { ch: 0, tStart: swaStart, tEnd: swaEnd, label: `SWA Delta (${swaDur.toFixed(1)}s = ${pct}% >= 20%, >75μV)` }
+          { ch: 0, tStart: swaStart, tEnd: swaEnd, label: `SWA Delta (${swaDur.toFixed(1)}s = ${pct}% >= 20%, >75uV)` }
         );
         pointEval = (ch, t) => {
-          const active = (t >= swaStart && t <= swaEnd);
+          const active = (t >= swaStart && t <= swaEnd) || (t < -5 && t > -18);
           const delta = active
             ? Math.sin(2 * Math.PI * deltaFreq * t) * 90 + Math.sin(2 * Math.PI * 0.65 * t) * 40
             : Math.sin(2 * Math.PI * 5.6 * t) * 14;
+          const sp = (hasK && t >= spStart && t <= spStart + 0.85) ? Math.sin(2 * Math.PI * 13.2 * t) * 38 : 0;
           if (ch === 0) return delta + (Math.random() - 0.5) * 6;
-          if (ch === 1) return delta * 0.76 + (Math.random() - 0.5) * 6;
+          if (ch === 1) return delta * 0.76 + sp + (Math.random() - 0.5) * 6;
           if (ch === 2) return delta * 0.45 + (Math.random() - 0.5) * 6;
-          if (ch === 3 || ch === 4) return (active ? delta * 0.22 : 0) + (Math.random() - 0.5) * 4;
+          if (ch === 3 || ch === 4) return (active ? delta * 0.20 : 0) + (Math.random() - 0.5) * 4;
           if (ch === 5) return (Math.random() - 0.5) * 6.5;
           if (ch === 6) return generateECG(t, hrBpm);
           return 0;
         };
       } else {
         // Stage R (REM)
-        const sawStart = randBetween(4.5, 10.5);
-        const sawEnd = sawStart + randBetween(2.4, 3.6);
-        const remStart1 = randBetween(12.5, 16.5);
-        const remEnd1 = remStart1 + randBetween(3.0, 4.2);
-        const remStart2 = randBetween(21.5, 24.5);
-        const remEnd2 = remStart2 + randBetween(2.2, 3.2);
-        caseLabel = "Stage R — Phasic REM, Sawtooth Waves & EMG Atonia";
-        rationale = `Complete submental Chin1-Chin2 EMG atonia coexists with desynchronized LAMF EEG, 3 Hz Sawtooth Waves in C4-M1 (${sawStart.toFixed(1)}s–${sawEnd.toFixed(1)}s), and sharp conjugate out-of-phase Rapid Eye Movements on L-EOG and R-EOG.`;
-        aasmRule = "AASM Rule 2.5: Stage R requires simultaneous LAMF EEG (often sawtooth waves), lowest chin EMG atonia, and rapid eye movements.";
+        const isLookback = (scenario === 'R_LOOKBACK');
+        const sawStart = isLookback ? 5.0 : randBetween(4.5, 10.5);
+        const sawEnd = sawStart + 2.8;
+        const remStart1 = isLookback ? -22.0 : randBetween(12.5, 16.5);
+        const remEnd1 = remStart1 + (isLookback ? 12.0 : randBetween(3.0, 4.2));
+        const remStart2 = isLookback ? 38.0 : randBetween(21.5, 24.5);
+        const remEnd2 = remStart2 + 3.0;
+
+        caseLabel = isLookback
+          ? "Stage R — Look-Back & Continuity Rule (No REMs in Active Epoch)"
+          : "Stage R — Phasic REM, Sawtooth Waves & EMG Atonia";
+        rationale = isLookback
+          ? "Active Epoch N (0–30s) has NO rapid eye movements and includes a 3.6 s arousal with 1.4 s Chin EMG burst (15.0s–16.4s), then returns to LAMF + EMG Atonia with NO SEMs or N2 features. Using 120s Context reveals phasic REMs in Epoch N-1 -> ISR Stage stays R (1 REM Arousal)."
+          : `Lowest Chin1-Chin2 EMG atonia coexists with desynchronized LAMF EEG, 3 Hz Sawtooth Waves in C4-M1 (${sawStart.toFixed(1)}s–${sawEnd.toFixed(1)}s), and sharp (< 0.5 s) conjugate Rapid Eye Movements on L-EOG & R-EOG.`;
+        aasmRule = isLookback
+          ? "AASM REM Continuity Rule: Continue R into epochs without REMs while LAMF + low EMG hold. Arousal + EMG >= 1 s alone does NOT exit REM without SEMs (N1) or N2 features."
+          : "AASM Rule 2.5: Stage R requires LAMF/sawtooth EEG, lowest Chin EMG atonia, and rapid eye movements (< 0.5 s deflection).";
         markers.push(
-          { ch: 1, tStart: sawStart, tEnd: sawEnd, label: "Sawtooth Waves (3 Hz)" },
-          { ch: 3, tStart: remStart1, tEnd: remEnd1, label: "Conjugate Rapid Eye Movements (L/R-EOG)" },
-          { ch: 5, tStart: 0.0, tEnd: 30.0, label: "Chin EMG Atonia (Flat Baseline)" }
+          { ch: 1, tStart: sawStart, tEnd: sawEnd, label: "Sawtooth Waves (2–6 Hz)" },
+          { ch: 5, tStart: 0.0, tEnd: 30.0, label: "Chin EMG Atonia (Baseline Lowest)" }
         );
+        if (!isLookback) {
+          markers.push({ ch: 3, tStart: remStart1, tEnd: remEnd1, label: "Conjugate REMs (<0.5s, L/R-EOG)" });
+        }
         pointEval = (ch, t) => {
           if (ch === 1) {
             let saw = 0;
-            if (t >= sawStart && t <= sawEnd) {
-              saw = (2 * ((t * 3.3) - Math.floor((t * 3.3) + 0.5))) * 32;
-            }
+            if (t >= sawStart && t <= sawEnd) saw = (2 * ((t * 3.3) - Math.floor((t * 3.3) + 0.5))) * 30;
             return saw + Math.sin(2 * Math.PI * 5.8 * t) * 15 + (Math.random() - 0.5) * 8;
           }
           if (ch === 0 || ch === 2) return Math.sin(2 * Math.PI * 6.1 * t) * 14 + (Math.random() - 0.5) * 8;
           if (ch === 3 || ch === 4) {
             const sign = ch === 3 ? 1 : -1;
             let rem = 0;
-            if (t >= remStart1 && t <= remEnd1) rem = Math.sin(2 * Math.PI * 2.1 * t) * 76 * sign;
+            if (t >= remStart1 && t <= remEnd1) rem = Math.sin(2 * Math.PI * 2.3 * t) * 76 * sign;
             else if (t >= remStart2 && t <= remEnd2) rem = Math.sin(2 * Math.PI * 2.5 * t) * 68 * sign;
             return rem + (Math.random() - 0.5) * 4.5;
           }
@@ -1949,17 +2303,94 @@
         };
       }
 
-      // Pre-compute deterministic sample array (7 channels x 801 samples) so caliper drags remain jitter-free
-      const samples = CHANNELS.map((_, chIdx) => {
-        const arr = new Float32Array(SAMPLE_POINTS + 1);
-        for (let p = 0; p <= SAMPLE_POINTS; p++) {
-          const t = (p / SAMPLE_POINTS) * 30.0;
-          arr[p] = pointEval(chIdx, t);
+      // Unified physiological evaluation across all 11 channels (0..10) over [-30, +90]
+      const evalFullChannel = (ch, t) => {
+        // Base 7 channels + overlay arousals
+        if (ch < 7) {
+          let val = pointEval(ch, t);
+          arousalWindows.forEach(ar => {
+            if (t >= ar.start && t <= ar.end && (ch === 0 || ch === 1 || ch === 2)) {
+              val += Math.sin(2 * Math.PI * 10.6 * t) * 28 + Math.sin(2 * Math.PI * 19.0 * t) * 14;
+            }
+            const chinEnd = ar.chinEnd || ar.end;
+            if (ch === 5 && t >= ar.start && t <= chinEnd) {
+              val += (Math.random() - 0.5) * 38;
+            }
+          });
+          return val;
+        }
+
+        // Ch 7: LAT/RAT EMG (resting ~ +/- 2 uV; burst >= 14 uV > +/- 8 uV threshold)
+        if (ch === 7) {
+          let emg = (Math.random() - 0.5) * 3.6;
+          legBursts.forEach(lb => {
+            if (t >= lb.start && t <= lb.end) {
+              emg += (Math.random() - 0.5) * (lb.amp * 2.1) + Math.sin(2 * Math.PI * 22 * t) * lb.amp * 0.45;
+            }
+          });
+          return emg;
+        }
+
+        // Ch 8: Thermal / Nasal Airflow (normal 0.25 Hz sinusoidal breath ~ +/- 55%)
+        if (ch === 8) {
+          const breath = Math.sin(2 * Math.PI * 0.25 * t) * 55;
+          if (respEvent && t >= respEvent.start && t <= respEvent.end) {
+            if (respEvent.type === 'Hypopnea') return breath * 0.45 + (Math.random() - 0.5) * 3;
+            return breath * 0.05 + (Math.random() - 0.5) * 2; // >= 90% apnea cessation
+          }
+          return breath + (Math.random() - 0.5) * 3;
+        }
+
+        // Ch 9: Thoracic Effort
+        if (ch === 9) {
+          const effort = Math.sin(2 * Math.PI * 0.25 * t + 0.4) * 50;
+          if (respEvent && t >= respEvent.start && t <= respEvent.end) {
+            if (respEvent.type === 'Central Apnea') return (Math.random() - 0.5) * 2.5;
+            if (respEvent.type === 'Mixed Apnea') {
+              const mid = (respEvent.start + respEvent.end) * 0.52;
+              return t < mid ? (Math.random() - 0.5) * 2.5 : effort * 1.15;
+            }
+            if (respEvent.type === 'Obstructive Apnea') return effort * 1.15;
+          }
+          return effort + (Math.random() - 0.5) * 2.5;
+        }
+
+        // Ch 10: SpO2 (%) — centered visually around 96% baseline (mapped -60..+60 where 0 = 94%)
+        if (ch === 10) {
+          let spo2 = 96.5 + Math.sin(t * 0.2) * 0.2;
+          if (respEvent) {
+            const dtPeak = t - respEvent.desatPeakTime;
+            if (dtPeak > -9 && dtPeak < 8) {
+              const drop = respEvent.desatDrop * Math.exp(-(dtPeak * dtPeak) / 14);
+              spo2 -= drop;
+            }
+          }
+          return (spo2 - 94.0) * 14.0;
+        }
+        return 0;
+      };
+
+      const samples = ALL_CHANNELS.map((_, chIdx) => {
+        const arr = new Float32Array(TOTAL_POINTS_120 + 1);
+        for (let p = 0; p <= TOTAL_POINTS_120; p++) {
+          const t = -30.0 + (p / TOTAL_POINTS_120) * 120.0;
+          arr[p] = evalFullChannel(chIdx, t);
         }
         return arr;
       });
 
-      return { stage, caseLabel, rationale, aasmRule, markers, samples };
+      return {
+        stage,
+        scenario,
+        caseLabel,
+        rationale,
+        aasmRule,
+        markers,
+        samples,
+        expectedArousals,
+        expectedPLMs,
+        expectedResp
+      };
     }
 
     /* =====================================================================
@@ -1968,7 +2399,15 @@
     let epochCounter = 1;
     let currentEpoch = buildSyntheticEpoch('W');
     let currentEpochScoredStage = null;
+    let selectedArousals = 0;
+    let selectedPLMs = 0;
+    let selectedResp = 'None';
+    let fullIsrCheckedForEpoch = false;
+
     let totalScoredEpochs = 0;
+    let passMode = 'pass1';      // 'pass1' (7 Ch Staging) | 'pass2' (11 Ch Full ISR)
+    let contextView = '30s';     // '30s' (0..30s) | '120s' (-30..+90s)
+    let showZeroLine = false;    // AASM 'F' isoelectric / +-8uV reference toggle
     let caliperActive = false;
     let showClues = false;
 
@@ -1977,37 +2416,32 @@
       web3formsKey: "51eac464-e8cd-43cc-8f06-4254aebfcb84",
       formspreeEndpoint: ""
     };
-    const ACTIVE_FEEDBACK_DELAY_SECONDS = 120; // Auto-prompt after 2 minutes of active use per session until submitted
+    const ACTIVE_FEEDBACK_DELAY_SECONDS = 120;
 
-    // Privacy-safe cookie-free analytics state (GoatCounter custom events)
     let sessionStartedTracked = false;
     let caliperTracked = false;
 
     function trackAnalyticsEvent(eventPath, eventTitle) {
       try {
         if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-          window.goatcounter.count({
-            path: eventPath,
-            title: eventTitle,
-            event: true
-          });
+          window.goatcounter.count({ path: eventPath, title: eventTitle, event: true });
         }
-      } catch (_) {
-        // Silently ignore if blocked by privacy extensions
-      }
+      } catch (_) {}
     }
 
-    // Caliper drag interaction coordinates
     let isDraggingCaliper = false;
     let caliperStart = null;
     let caliperEnd = null;
 
-    // Canvas & UI references
+    const canvasWrapper = document.getElementById('canvasViewportWrapper');
     const psgCanvas = document.getElementById('psgCanvas');
     const ctx = psgCanvas.getContext('2d');
     const epochDisplayTag = document.getElementById('epochDisplayTag');
     const epochCaseTitle = document.getElementById('epochCaseTitle');
     const regenerateEpochBtn = document.getElementById('regenerateEpochBtn');
+    const togglePassBtn = document.getElementById('togglePassBtn');
+    const toggleContextBtn = document.getElementById('toggleContextBtn');
+    const toggleZeroLineBtn = document.getElementById('toggleZeroLineBtn');
     const toggleCaliperBtn = document.getElementById('toggleCaliperBtn');
     const toggleCluesBtn = document.getElementById('toggleCluesBtn');
     const caliperOverlay = document.getElementById('caliperOverlay');
@@ -2024,9 +2458,10 @@
 
     function setupCanvasResolution() {
       const rect = psgCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       psgCanvas.width = rect.width * window.devicePixelRatio;
       psgCanvas.height = rect.height * window.devicePixelRatio;
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
     }
 
     window.addEventListener('resize', () => {
@@ -2036,109 +2471,183 @@
     });
 
     /* =====================================================================
-       3. 30-SECOND PSG CANVAS RENDERING ENGINE
+       3. 30s / 120s PSG CANVAS RENDERING ENGINE
        ===================================================================== */
     function renderCurrentEpoch() {
       const rect = psgCanvas.getBoundingClientRect();
       const W = rect.width;
       const H = rect.height;
+      if (!W || !H) return;
 
-      // 1. Clear background (crisp white chart paper)
+      const is120 = (contextView === '120s');
+      const tMin = is120 ? -30.0 : 0.0;
+      const tMax = is120 ? 90.0 : 30.0;
+      const tSpan = tMax - tMin;
+      const idxStart = is120 ? 0 : ACTIVE_START_IDX;
+      const idxEnd = is120 ? TOTAL_POINTS_120 : ACTIVE_END_IDX;
+
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Draw 30-Second Time Grid (soft pastel blue vertical divisions)
-      const secWidth = W / 30.0;
-      for (let s = 0; s <= 30; s++) {
+      // Highlight Active Epoch N inside 120s Context view (exact Dr. Williams ISR highlight!)
+      if (is120) {
+        const ax1 = ((0 - tMin) / tSpan) * W;
+        const ax2 = ((30 - tMin) / tSpan) * W;
+        ctx.fillStyle = 'rgba(219, 234, 254, 0.28)';
+        ctx.fillRect(ax1, 0, ax2 - ax1, H);
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ax1, 1, ax2 - ax1, H - 2);
+
+        const epochLabels = [
+          { t: -29.2, text: "Epoch N-1 (-30s)" },
+          { t: 0.8,   text: "ACTIVE EPOCH N (0–30s)", bold: true },
+          { t: 30.8,  text: "Epoch N+1 (+30s)" },
+          { t: 60.8,  text: "Epoch N+2 (+60s)" }
+        ];
+        epochLabels.forEach(lbl => {
+          const lx = ((lbl.t - tMin) / tSpan) * W;
+          ctx.fillStyle = lbl.bold ? '#1d4ed8' : '#64748b';
+          ctx.font = lbl.bold ? '700 10px Georgia, serif' : '600 9px Georgia, serif';
+          ctx.fillText(lbl.text, lx, 12);
+        });
+      }
+
+      // Draw time grid lines
+      const gridStepSec = is120 ? 10 : 1;
+      const majorStepSec = is120 ? 30 : 5;
+      for (let s = tMin; s <= tMax; s += gridStepSec) {
+        const x = ((s - tMin) / tSpan) * W;
+        const isMajor = (s % majorStepSec === 0);
         ctx.beginPath();
-        ctx.lineWidth = (s % 5 === 0) ? 1.0 : 0.5;
-        ctx.strokeStyle = (s % 5 === 0) ? 'rgba(147, 197, 253, 0.55)' : 'rgba(191, 219, 254, 0.35)';
-        ctx.moveTo(s * secWidth, 0);
-        ctx.lineTo(s * secWidth, H);
+        ctx.lineWidth = isMajor ? 1.1 : 0.5;
+        ctx.strokeStyle = isMajor ? 'rgba(96, 165, 250, 0.6)' : 'rgba(191, 219, 254, 0.35)';
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
         ctx.stroke();
 
-        if (s % 5 === 0) {
+        if (isMajor) {
           ctx.fillStyle = '#64748b';
           ctx.font = '10px Georgia, serif';
-          ctx.fillText(`${s}s`, s * secWidth + 4, H - 6);
+          ctx.fillText(`${s}s`, x + 4, H - 6);
         }
       }
 
-      // 3. Render Channels
-      const channelSpacing = H / CHANNELS.length;
+      const activeChannels = getActiveChannels();
+      const channelSpacing = H / activeChannels.length;
 
-      CHANNELS.forEach((ch, idx) => {
+      activeChannels.forEach((ch, idx) => {
         const centerY = (idx + 0.5) * channelSpacing;
 
-        // Baseline reference guide (whisper light pink)
+        // Baseline reference guide
         ctx.beginPath();
-        ctx.strokeStyle = 'rgba(244, 114, 182, 0.16)';
-        ctx.lineWidth = 1;
+        if (showZeroLine && (ch.type === 'EEG' || ch.type === 'LegEMG')) {
+          ctx.strokeStyle = ch.type === 'EEG' ? 'rgba(37, 99, 235, 0.55)' : 'rgba(147, 51, 234, 0.55)';
+          ctx.lineWidth = 1.1;
+          ctx.setLineDash([5, 3]);
+        } else {
+          ctx.strokeStyle = 'rgba(244, 114, 182, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([]);
+        }
         ctx.moveTo(0, centerY);
         ctx.lineTo(W, centerY);
         ctx.stroke();
+        ctx.setLineDash([]);
 
-        // Draw Waveform Signal
+        // Zero-Line (F) AASM precision reference bands
+        if (showZeroLine && idx === 0) {
+          // +/- 37.5 uV = 75 uV p-p SWA threshold on F4-M1
+          const swaOffset = 37.5 * (channelSpacing * 0.38) / ch.scale;
+          ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
+          ctx.setLineDash([3, 3]);
+          [centerY - swaOffset, centerY + swaOffset].forEach(yBand => {
+            ctx.beginPath();
+            ctx.moveTo(0, yBand);
+            ctx.lineTo(W, yBand);
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#b45309';
+          ctx.font = '700 9px Georgia, serif';
+          ctx.fillText('Zero-Line (±37.5 μV = 75 μV p-p)', W - 185, centerY - swaOffset - 3);
+        }
+        if (showZeroLine && ch.type === 'LegEMG') {
+          const emgOffset = 8.0 * (channelSpacing * 0.38) / ch.scale;
+          ctx.strokeStyle = 'rgba(147, 51, 234, 0.6)';
+          ctx.setLineDash([3, 3]);
+          [centerY - emgOffset, centerY + emgOffset].forEach(yBand => {
+            ctx.beginPath();
+            ctx.moveTo(0, yBand);
+            ctx.lineTo(W, yBand);
+            ctx.stroke();
+          });
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#7e22ce';
+          ctx.font = '700 9px Georgia, serif';
+          ctx.fillText('±8 μV PLM Trigger', W - 110, centerY - emgOffset - 3);
+        }
+
+        // Waveform signal
         const chSamples = currentEpoch.samples[idx];
         ctx.beginPath();
         ctx.lineWidth = 1.3;
         ctx.strokeStyle = ch.color;
 
-        for (let p = 0; p <= SAMPLE_POINTS; p++) {
-          const x = (p / SAMPLE_POINTS) * W;
+        const ptsCount = idxEnd - idxStart;
+        for (let p = idxStart; p <= idxEnd; p++) {
+          const x = ((p - idxStart) / ptsCount) * W;
           const y = centerY - (chSamples[p] * (channelSpacing * 0.38) / ch.scale);
-          if (p === 0) ctx.moveTo(x, y);
+          if (p === idxStart) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
-        // Channel Label and Sensitivity Calibration (with crisp subtle white backdrop)
+        // Channel label
         ctx.font = '700 11px Georgia, serif';
         const nameWidth = ctx.measureText(ch.name).width;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.fillRect(8, centerY - 25, Math.max(nameWidth, 38) + 8, 24);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        ctx.fillRect(8, centerY - 23, Math.max(nameWidth, 42) + 8, 22);
 
         ctx.fillStyle = ch.color;
-        ctx.fillText(ch.name, 12, centerY - 14);
+        ctx.fillText(ch.name, 12, centerY - 12);
 
         ctx.fillStyle = '#64748b';
         ctx.font = '9px Georgia, serif';
-        ctx.fillText(`${ch.scale} μV`, 12, centerY - 4);
+        ctx.fillText(ch.type === 'SpO2' ? '92–98%' : `${ch.scale} ${ch.unit}`, 12, centerY - 3);
 
-        // 4. Highlight Markers (if toggled)
+        // Highlight Markers (if toggled)
         if (showClues && currentEpoch.markers) {
           currentEpoch.markers.forEach(m => {
-            if (m.ch === idx) {
-              const x1 = (m.tStart / 30.0) * W;
-              const x2 = (m.tEnd / 30.0) * W;
+            if (m.ch === idx && m.tEnd >= tMin && m.tStart <= tMax) {
+              const x1 = ((Math.max(tMin, m.tStart) - tMin) / tSpan) * W;
+              const x2 = ((Math.min(tMax, m.tEnd) - tMin) / tSpan) * W;
               const boxW = Math.max(24, x2 - x1);
 
               ctx.fillStyle = 'rgba(250, 204, 21, 0.18)';
               ctx.fillRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
-
               ctx.strokeStyle = '#eab308';
               ctx.lineWidth = 1.5;
               ctx.strokeRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
 
               ctx.fillStyle = '#a16207';
               ctx.font = '700 10px Georgia, serif';
-              const markerLabelX = (x1 < 98 && boxW > 140) ? 104 : x1 + 6;
+              const markerLabelX = (x1 < 98 && boxW > 140) ? 104 : Math.min(x1 + 6, W - 180);
               ctx.fillText(`★ ${m.label}`, markerLabelX, centerY - channelSpacing * 0.45 + 14);
             }
           });
         }
       });
 
-      // 5. Draw Digital Caliper Box (if currently measuring)
       if (caliperStart && caliperEnd) {
-        drawCaliperTool(W, H);
+        drawCaliperTool(W, H, tSpan, activeChannels);
       }
     }
 
     /* =====================================================================
-       4. DIGITAL CALIPER TOOL IMPLEMENTATION
+       4. CHANNEL-AWARE DIGITAL CALIPER TOOL
        ===================================================================== */
-    function drawCaliperTool(W, H) {
+    function drawCaliperTool(W, H, tSpan, activeChannels) {
       const x1 = Math.min(caliperStart.x, caliperEnd.x);
       const x2 = Math.max(caliperStart.x, caliperEnd.x);
       const y1 = Math.min(caliperStart.y, caliperEnd.y);
@@ -2146,32 +2655,55 @@
 
       ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
       ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
-
       ctx.strokeStyle = '#ca8a04';
       ctx.lineWidth = 1.5;
       ctx.setLineDash([4, 4]);
       ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
       ctx.setLineDash([]);
 
-      const dt = ((x2 - x1) / W) * 30.0;
-      const channelSpacing = H / CHANNELS.length;
+      const dt = ((x2 - x1) / W) * tSpan;
+      const channelSpacing = H / activeChannels.length;
+      const midY = (y1 + y2) * 0.5;
+      const chIdx = Math.max(0, Math.min(activeChannels.length - 1, Math.floor(midY / channelSpacing)));
+      const targetCh = activeChannels[chIdx];
       const dyPixels = y2 - y1;
-      const dV = (dyPixels / (channelSpacing * 0.38)) * 70.0;
-      const freq = dt > 0 ? (1.0 / dt).toFixed(1) : 0;
+      const dV = (dyPixels / (channelSpacing * 0.38)) * targetCh.scale;
+      const freq = dt > 0 ? (1.0 / dt).toFixed(1) : '0.0';
 
       document.getElementById('caliperDurationVal').textContent = `${dt.toFixed(2)} s`;
-      document.getElementById('caliperAmpVal').textContent = `${dV.toFixed(1)} μV`;
-      document.getElementById('caliperFreqVal').textContent = `${freq} Hz`;
+      document.getElementById('caliperAmpVal').textContent = `${dV.toFixed(1)} ${targetCh.unit}`;
+      document.getElementById('caliperFreqVal').textContent = `${freq} Hz (${targetCh.name})`;
 
       const ruleFeedback = document.getElementById('caliperRuleFeedback');
-      if (dt >= 0.50 && dV < 75) {
-        ruleFeedback.textContent = "✔ Meets Spindle/K-Complex Duration (>= 0.5s)";
+      if (targetCh.type === 'EOG') {
+        ruleFeedback.textContent = dt < 0.50
+          ? "✔ REM speed (< 0.50 s initial deflection)"
+          : "✔ SEM speed (> 0.50 s slow rolling eye movement)";
         ruleFeedback.className = "caliper-rule-tag met";
-      } else if (dV >= 75.0 && dt >= 0.5) {
-        ruleFeedback.textContent = "✔ Meets N3 Slow Wave Criteria (> 75 μV, 0.5-2Hz)";
+      } else if (targetCh.type === 'LegEMG') {
+        if (dt >= 0.5 && dt <= 10.0 && dV >= 8.0) {
+          ruleFeedback.textContent = "✔ Meets LM Duration (0.5–10s) & >= 8 μV Amplitude";
+          ruleFeedback.className = "caliper-rule-tag met";
+        } else {
+          ruleFeedback.textContent = "LM requires 0.5–10 s & >= 8 μV above resting";
+          ruleFeedback.className = "caliper-rule-tag";
+        }
+      } else if (targetCh.type === 'RespFlow' || targetCh.type === 'RespEffort') {
+        ruleFeedback.textContent = dt >= 10.0
+          ? "✔ Meets Respiratory Duration (>= 10.0 s nadir-to-baseline)"
+          : "Resp event must span >= 10.0 s";
+        ruleFeedback.className = dt >= 10.0 ? "caliper-rule-tag met" : "caliper-rule-tag";
+      } else if (dt >= 3.0) {
+        ruleFeedback.textContent = "✔ Meets Arousal Shift Duration (>= 3.0 s)";
+        ruleFeedback.className = "caliper-rule-tag met";
+      } else if (dt >= 0.50 && dV >= 75.0) {
+        ruleFeedback.textContent = "✔ Meets N3 Slow Wave Criteria (> 75 μV, 0.5–2 Hz)";
+        ruleFeedback.className = "caliper-rule-tag met";
+      } else if (dt >= 0.50) {
+        ruleFeedback.textContent = "✔ Meets Spindle/K-Complex Duration (>= 0.50 s)";
         ruleFeedback.className = "caliper-rule-tag met";
       } else {
-        ruleFeedback.textContent = "Duration < 0.5s or Amplitude < 75 μV";
+        ruleFeedback.textContent = "Duration < 0.50 s (Vertex / REM speed range)";
         ruleFeedback.className = "caliper-rule-tag";
       }
 
@@ -2179,10 +2711,59 @@
     }
 
     /* =====================================================================
-       5. CLINICAL SCORING & REGENERATION LOGIC
+       5. CLINICAL SCORING (4-CATEGORY ISR) & REGENERATION LOGIC
        ===================================================================== */
+    function renderFeedbackPanel(includeFullEvents) {
+      const stageMatch = (currentEpochScoredStage === currentEpoch.stage);
+      const aMatch = (selectedArousals === currentEpoch.expectedArousals);
+      const lMatch = (selectedPLMs === currentEpoch.expectedPLMs);
+      const rMatch = (selectedResp === currentEpoch.expectedResp);
+      const overallPass = includeFullEvents ? (stageMatch && aMatch && lMatch && rMatch) : stageMatch;
+
+      epochCaseTitle.textContent = `Synthetic Epoch #${epochCounter} — Revealed: ${currentEpoch.caseLabel}`;
+      feedbackCard.className = overallPass ? "clinical-feedback-card visible" : "clinical-feedback-card visible incorrect";
+
+      const banner = document.getElementById('feedbackBanner');
+      const icon = document.getElementById('feedbackIcon');
+      const title = document.getElementById('feedbackTitle');
+      const breakdown = document.getElementById('feedbackIsrBreakdown');
+      const details = document.getElementById('feedbackDetails');
+      const rationale = document.getElementById('feedbackRationale');
+
+      if (overallPass) {
+        banner.className = "feedback-banner correct";
+        icon.textContent = "✔";
+        title.textContent = includeFullEvents
+          ? `Full 4-Part ISR Match: Stage ${currentEpoch.stage} · A=${currentEpoch.expectedArousals} · L=${currentEpoch.expectedPLMs} · R=${currentEpoch.expectedResp}`
+          : `Correct Stage Assignment: Stage ${currentEpoch.stage}`;
+      } else {
+        banner.className = "feedback-banner incorrect";
+        icon.textContent = "✕";
+        title.textContent = includeFullEvents
+          ? `ISR Mismatch — Review 4-Part Gold Standard Below`
+          : `Stage Mismatch: Scored ${currentEpochScoredStage} vs True ${currentEpoch.stage}`;
+      }
+
+      breakdown.innerHTML = `
+        <div class="feedback-isr-chip ${stageMatch ? 'pass' : 'fail'}">
+          <strong>Sleep Stage (S):</strong><br>${currentEpochScoredStage || '—'} vs True <strong>${currentEpoch.stage}</strong>
+        </div>
+        <div class="feedback-isr-chip ${!includeFullEvents || aMatch ? 'pass' : 'fail'}">
+          <strong>Arousals (A):</strong><br>Scored ${selectedArousals} vs True <strong>${currentEpoch.expectedArousals}</strong>
+        </div>
+        <div class="feedback-isr-chip ${!includeFullEvents || lMatch ? 'pass' : 'fail'}">
+          <strong>PLMs (L):</strong><br>Scored ${selectedPLMs} vs True <strong>${currentEpoch.expectedPLMs}</strong>
+        </div>
+        <div class="feedback-isr-chip ${!includeFullEvents || rMatch ? 'pass' : 'fail'}">
+          <strong>Respiratory (R):</strong><br>${selectedResp} vs True <strong>${currentEpoch.expectedResp}</strong>
+        </div>
+      `;
+
+      details.innerHTML = `<strong>Clinical Presentation:</strong> ${currentEpoch.rationale}`;
+      rationale.textContent = currentEpoch.aasmRule;
+    }
+
     function scoreEpoch(selectedStage) {
-      const isCorrect = (selectedStage === currentEpoch.stage);
       const isFirstScoreForEpoch = (currentEpochScoredStage === null);
       currentEpochScoredStage = selectedStage;
 
@@ -2199,38 +2780,66 @@
         btn.classList.toggle('selected', btn.getAttribute('data-stage') === selectedStage);
       });
 
-      epochCaseTitle.textContent = `Synthetic Epoch #${epochCounter} — Revealed: ${currentEpoch.caseLabel}`;
-
-      feedbackCard.className = isCorrect ? "clinical-feedback-card visible" : "clinical-feedback-card visible incorrect";
-      const banner = document.getElementById('feedbackBanner');
-      const icon = document.getElementById('feedbackIcon');
-      const title = document.getElementById('feedbackTitle');
-      const details = document.getElementById('feedbackDetails');
-      const rationale = document.getElementById('feedbackRationale');
-
-      if (isCorrect) {
-        banner.className = "feedback-banner correct";
-        icon.textContent = "✔";
-        title.textContent = `Correct Diagnosis: Stage ${currentEpoch.stage}`;
-      } else {
-        banner.className = "feedback-banner incorrect";
-        icon.textContent = "✕";
-        title.textContent = `Diagnostic Mismatch: Scored ${selectedStage} vs True ${currentEpoch.stage}`;
-      }
-
-      details.innerHTML = `<strong>Clinical Presentation:</strong> ${currentEpoch.rationale}`;
-      rationale.textContent = currentEpoch.aasmRule;
-
+      renderFeedbackPanel(fullIsrCheckedForEpoch);
       refreshTutorialTaskState();
     }
 
-    function regenerateEpoch(forcedStage = null, fromUserClick = true) {
+    function checkCompleteISRScore() {
+      if (!currentEpochScoredStage) {
+        // Auto-select stage highlight prompt if missing
+        alert("Select a Sleep Stage ([1]–[5]) first, then click ✔ Check Full ISR Score.");
+        return;
+      }
+      fullIsrCheckedForEpoch = true;
+      renderFeedbackPanel(true);
+      trackAnalyticsEvent('isr-4part-checked', 'Full 4-Part ISR Score Verified');
+      refreshTutorialTaskState();
+    }
+
+    function setPassMode(mode) {
+      passMode = mode;
+      canvasWrapper.classList.toggle('pass2', passMode === 'pass2');
+      togglePassBtn.classList.toggle('active', passMode === 'pass2');
+      togglePassBtn.classList.toggle('green', passMode === 'pass2');
+      togglePassBtn.textContent = passMode === 'pass2' ? 'Pass 2: Full ISR (11 Ch)' : 'Pass 1: Staging (7 Ch)';
+      setupCanvasResolution();
+      renderCurrentEpoch();
+      refreshTutorialTaskState();
+    }
+
+    function setContextView(mode) {
+      contextView = mode;
+      toggleContextBtn.classList.toggle('active', contextView === '120s');
+      toggleContextBtn.textContent = contextView === '120s' ? '⏱ View: 120s Context (Space)' : '⏱ View: 30s Epoch (Space)';
+      caliperStart = null;
+      caliperEnd = null;
+      renderCurrentEpoch();
+      refreshTutorialTaskState();
+    }
+
+    function setZeroLine(enabled) {
+      showZeroLine = enabled;
+      toggleZeroLineBtn.classList.toggle('active', showZeroLine);
+      renderCurrentEpoch();
+      refreshTutorialTaskState();
+    }
+
+    function regenerateEpoch(forcedScenarioOrStage = null, fromUserClick = true) {
       epochCounter += 1;
-      currentEpoch = buildSyntheticEpoch(forcedStage, currentEpoch.stage);
+      currentEpoch = buildSyntheticEpoch(forcedScenarioOrStage, currentEpoch.stage);
       currentEpochScoredStage = null;
+      fullIsrCheckedForEpoch = false;
+
+      // Reset secondary selectors to clean defaults on fresh epoch
+      selectedArousals = 0;
+      selectedPLMs = 0;
+      selectedResp = 'None';
+      document.querySelectorAll('#arousalSelector .isr-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-arousal') === '0'));
+      document.querySelectorAll('#plmSelector .isr-pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-plm') === '0'));
+      document.getElementById('respEventSelect').value = 'None';
 
       epochDisplayTag.textContent = `EPOCH #${epochCounter}`;
-      epochCaseTitle.textContent = `Synthetic 30-Second Epoch — Inspect channels & assign stage`;
+      epochCaseTitle.textContent = `Synthetic Epoch #${epochCounter} — Inspect channels & assign S · A · L · R`;
 
       caliperStart = null;
       caliperEnd = null;
@@ -2240,7 +2849,7 @@
       feedbackCard.className = "clinical-feedback-card";
 
       if (fromUserClick) {
-        if (tutorialOpen && tutorialStepIndex === 3) {
+        if (tutorialOpen && tutorialStepIndex === 6) {
           regeneratedInTutorial = true;
         }
         trackAnalyticsEvent('regenerate-epoch', 'Synthetic Epoch Regenerated');
@@ -2309,12 +2918,18 @@
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable)) return;
         if (e.metaKey || e.ctrlKey || e.altKey) return;
+
         if (e.key === '1') scoreEpoch('W');
         else if (e.key === '2') scoreEpoch('N1');
         else if (e.key === '3') scoreEpoch('N2');
         else if (e.key === '4') scoreEpoch('N3');
         else if (e.key === '5') scoreEpoch('R');
         else if (e.key.toLowerCase() === 'r') regenerateEpoch(null, true);
+        else if (e.key.toLowerCase() === 'f') setZeroLine(!showZeroLine);
+        else if (e.code === 'Space' && tag !== 'button') {
+          e.preventDefault();
+          setContextView(contextView === '30s' ? '120s' : '30s');
+        }
       });
 
       document.querySelectorAll('.stage-btn').forEach(btn => {
@@ -2323,11 +2938,33 @@
         });
       });
 
-      regenerateEpochBtn.addEventListener('click', () => regenerateEpoch(null, true));
-
-      toggleCaliperBtn.addEventListener('click', () => {
-        setCaliperEnabled(!caliperActive);
+      document.querySelectorAll('#arousalSelector .isr-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedArousals = Number(btn.getAttribute('data-arousal')) || 0;
+          document.querySelectorAll('#arousalSelector .isr-pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          refreshTutorialTaskState();
+        });
       });
+
+      document.querySelectorAll('#plmSelector .isr-pill-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPLMs = Number(btn.getAttribute('data-plm')) || 0;
+          document.querySelectorAll('#plmSelector .isr-pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+          refreshTutorialTaskState();
+        });
+      });
+
+      document.getElementById('respEventSelect').addEventListener('change', (e) => {
+        selectedResp = e.target.value;
+        refreshTutorialTaskState();
+      });
+
+      document.getElementById('checkFullIsrBtn').addEventListener('click', checkCompleteISRScore);
+      regenerateEpochBtn.addEventListener('click', () => regenerateEpoch(null, true));
+      togglePassBtn.addEventListener('click', () => setPassMode(passMode === 'pass1' ? 'pass2' : 'pass1'));
+      toggleContextBtn.addEventListener('click', () => setContextView(contextView === '30s' ? '120s' : '30s'));
+      toggleZeroLineBtn.addEventListener('click', () => setZeroLine(!showZeroLine));
+      toggleCaliperBtn.addEventListener('click', () => setCaliperEnabled(!caliperActive));
 
       toggleCluesBtn.addEventListener('click', () => {
         showClues = !showClues;
@@ -2375,29 +3012,18 @@
         });
       });
 
-      // Modal Drawers
       const guidelinesModal = document.getElementById('guidelinesModal');
-      document.getElementById('openGuidelinesBtn').addEventListener('click', () => {
-        guidelinesModal.classList.add('open');
-      });
-      document.getElementById('closeGuidelinesBtn').addEventListener('click', () => {
-        guidelinesModal.classList.remove('open');
-      });
-      guidelinesModal.addEventListener('click', (e) => {
-        if (e.target === guidelinesModal) guidelinesModal.classList.remove('open');
-      });
+      document.getElementById('openGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.add('open'));
+      document.getElementById('closeGuidelinesBtn').addEventListener('click', () => guidelinesModal.classList.remove('open'));
+      guidelinesModal.addEventListener('click', (e) => { if (e.target === guidelinesModal) guidelinesModal.classList.remove('open'); });
 
       const methodologyModal = document.getElementById('methodologyModal');
       const openMethodology = () => methodologyModal.classList.add('open');
       document.getElementById('openMethodologyBtn').addEventListener('click', openMethodology);
       document.getElementById('noticeMethodologyLink').addEventListener('click', openMethodology);
       document.getElementById('footerMethodologyBtn').addEventListener('click', openMethodology);
-      document.getElementById('closeMethodologyBtn').addEventListener('click', () => {
-        methodologyModal.classList.remove('open');
-      });
-      methodologyModal.addEventListener('click', (e) => {
-        if (e.target === methodologyModal) methodologyModal.classList.remove('open');
-      });
+      document.getElementById('closeMethodologyBtn').addEventListener('click', () => methodologyModal.classList.remove('open'));
+      methodologyModal.addEventListener('click', (e) => { if (e.target === methodologyModal) methodologyModal.classList.remove('open'); });
 
       document.getElementById('runISRAuditBtn').addEventListener('click', () => {
         populateConfusionMatrixSim();
@@ -2412,106 +3038,167 @@
     }
 
     /* =====================================================================
-       8. INTERACTIVE STUDY TUTORIAL & ISR WALKTHROUGH ENGINE
+       8. 8-STEP INTERACTIVE STUDY TUTORIAL & ISR EXAM PREP WALKTHROUGH
        ===================================================================== */
     let tutorialStepIndex = 0;
     let highestUnlockedStepIndex = 0;
     let tutorialOpen = false;
     let lastCaliperMeasurement = { dt: 0, dV: 0 };
     let caliperVerifiedInTutorial = false;
+    let zeroLineVerifiedInTutorial = false;
+    let context120VerifiedInTutorial = false;
+    let step5Pass2Verified = false;
+    let step6RespVerified = false;
     let regeneratedInTutorial = false;
-    let step4ScoredAfterRegen = false;
     let isrAuditTriggeredInTutorial = false;
 
     const TUTORIAL_STEPS = [
       {
-        title: "Step 1: 7-Channel Scan Order (EEG, L-EOG, R-EOG, EMG)",
+        title: "Step 1: Pass 1 Scan Order & Eye Deflection Speed",
         targetSelector: ".oscilloscope-panel",
         actionSelectors: ["#toggleCluesBtn"],
         tab: "tab-scoring",
-        forcedStage: "W",
+        forcedScenario: "W",
+        passMode: "pass1",
+        contextView: "30s",
+        zeroLine: false,
         caliper: false,
-        taskLabel: "Try it: Click 'Show Waveform Markers' to highlight features",
+        taskLabel: "Try it: Click 'Show Waveform Markers' above",
         isComplete: () => showClues,
-        how: "Scan the 7 PSG channels top-to-bottom: Frontal (F4-M1), Central (C4-M1), Occipital (O2-M1), Left &amp; Right Eyes (<strong>L-EOG [E1-M2]</strong>, <strong>R-EOG [E2-M2]</strong>), Chin EMG, and ECG Lead II. Click <strong>Show Waveform Markers</strong> to inspect this Wake epoch.",
-        defs: "<strong>Epoch:</strong> Standardized 30-second sleep scoring page.<br><strong>L-EOG / R-EOG:</strong> Left &amp; Right eye leads referenced to M2 so real eye blinks deflect in opposite directions.<br><strong>Chin EMG:</strong> Submental muscle tone indicator.",
-        doctor: "In a hospital PSG, the sleep physician checks Chin EMG tone, L-EOG/R-EOG eye movements, and occipital/central/frontal EEG together before reviewing respiratory or SpO2 leads.",
-        isr: "Always scan in fixed clinical order: <strong>Chin EMG &rarr; L-EOG &amp; R-EOG &rarr; O2/C4/F4 EEG</strong>. Judging one lead without checking the others is a leading cause of ISR discordance."
+        how: "In <strong>Pass 1 (7 Staging Channels)</strong>, scan fixed clinical leads top-to-bottom: F4-M1, C4-M1, O2-M1, <strong>L-EOG &amp; R-EOG</strong>, Chin1-Chin2 EMG, and ECG. Click <strong>Show Waveform Markers</strong> to verify Wake alpha and eye blinks.",
+        defs: "<strong>EEG Bands:</strong> SWA (0.5–2.0 Hz), Delta (0–3.99 Hz), Theta (4–7.99 Hz), Alpha (8–13 Hz), Beta (&gt; 13 Hz).<br><strong>Eye Speed Rule:</strong> REMs have sharp initial deflections <strong>&lt; 0.5 s</strong>; SEMs are slow rolling deflections <strong>&gt; 0.5 s</strong>.",
+        doctor: "In a diagnostic sleep lab, clinicians follow the two-pass ISR strategy: score Sleep Stages &amp; Arousals cleanly on Pass 1 before adding leg EMG and respiratory channels in Pass 2.",
+        isr: "Always scan <strong>Chin EMG &rarr; L/R-EOG (&lt;0.5s vs &gt;0.5s) &rarr; O2/C4/F4 EEG</strong> so an eye artifact or EMG surge never fools you into mis-staging an epoch."
       },
       {
-        title: "Step 2: Score Wake vs. N1 Transition",
+        title: "Step 2: Wake vs. N1 (&gt; 50% Alpha Dropout &amp; Vertex Waves)",
         targetSelector: ".oscilloscope-panel",
         actionSelectors: [".scoring-cockpit", ".stage-btn[data-stage='N1']"],
         tab: "tab-scoring",
-        forcedStage: "N1",
+        forcedScenario: "N1",
+        passMode: "pass1",
+        contextView: "30s",
+        zeroLine: false,
         caliper: false,
         taskLabel: "Try it: Score this drowsy epoch as [2] Stage N1 below",
         isComplete: () => currentEpochScoredStage === "N1",
-        how: "Notice occipital alpha has dropped out into 4–7 Hz theta, slow rolling eye movements appear in <strong>L-EOG &amp; R-EOG</strong>, and a sharp Vertex Wave spikes in C4-M1. Assign <strong>[2] Stage N1</strong> in the AASM Diagnostic Stage Assignment panel below.",
-        defs: "<strong>Alpha Rhythm (8–13 Hz):</strong> Eyes-closed Wake rhythm in O2-M1.<br><strong>LAMF (4–7 Hz):</strong> Low-Amplitude Mixed-Frequency theta replacing alpha in N1.<br><strong>SEMs:</strong> Slow Rolling Eye Movements (&lt; 0.5 Hz) on L-EOG / R-EOG.",
-        doctor: "Doctors carefully audit the Wake-to-N1 boundary to verify Sleep Onset Latency and rule out drowsy artifacts.",
-        isr: "<strong>W &harr; N1 is the #1 ISR error in sleep labs.</strong> AASM rules require <strong>&gt; 50% (&gt; 15 s)</strong> alpha attenuation for N1; guessing without checking O2-M1 coverage lowers concordance."
+        how: "Check O2-M1: occipital alpha (8–13 Hz) drops out (&gt; 50% replaced by 4–7 Hz LAMF), <strong>SEMs (&gt; 0.5 s)</strong> roll in opposite directions on L/R-EOG, and a <strong>Vertex Sharp Wave (&lt; 0.5 s)</strong> peaks in C4-M1. Click <strong>[2] Stage N1</strong>.",
+        defs: "<strong>Alpha Dropout:</strong> &gt; 50% (&gt; 15 s) replacement of alpha by LAMF theta.<br><strong>No-Alpha Patient Rule:</strong> Score N1 when EEG frequency slows by <strong>&ge; 1 Hz</strong> from Stage W.<br><strong>Vertex Wave:</strong> Sharply contoured central wave <strong>&lt; 0.5 s</strong>.",
+        doctor: "Physicians scrutinize the Wake-to-N1 boundary to calculate accurate Sleep Onset Latency (SOL).",
+        isr: "<strong>W &harr; N1 is the #1 ISR test miss.</strong> Confirm &gt; 50% O2-M1 alpha loss and verify initial EOG slope &gt; 0.5 s before moving on from Stage W."
       },
       {
-        title: "Step 3: Digital Caliper ≥ 0.50 s Rule (Stage N2)",
+        title: "Step 3: Caliper (&ge;0.5s) &amp; Zero-Line (F) SWA Rule",
         targetSelector: ".oscilloscope-panel",
-        actionSelectors: [".canvas-viewport-wrapper", ".scoring-cockpit", ".stage-btn[data-stage='N2']"],
+        actionSelectors: ["#toggleZeroLineBtn", ".canvas-viewport-wrapper", ".stage-btn[data-stage='N2']"],
         tab: "tab-scoring",
-        forcedStage: "N2",
+        forcedScenario: "N2",
+        passMode: "pass1",
+        contextView: "30s",
+        zeroLine: false,
         caliper: true,
-        taskLabel: "Try it: Drag caliper (&ge; 0.50 s) on C4-M1 spindle &amp; score [3] N2",
-        isComplete: () => (caliperVerifiedInTutorial || lastCaliperMeasurement.dt >= 0.50) && currentEpochScoredStage === "N2",
-        how: "Digital Caliper is ON! Drag across the <strong>Sleep Spindle on C4-M1</strong> (or K-Complex on F4-M1) until Duration turns green (<strong>&ge; 0.50 s</strong>), then score <strong>[3] Stage N2</strong> below.",
-        defs: "<strong>Sleep Spindle (11–16 Hz):</strong> Waxing-and-waning central burst lasting <strong>&ge; 0.50 s</strong>.<br><strong>K-Complex:</strong> Frontal sharp negative + slow positive wave lasting <strong>&ge; 0.50 s</strong>.",
-        doctor: "Interpreting physicians expect technologists to verify borderline bursts with digital calipers before signing off on Stage N2.",
-        isr: "<strong>Never eyeball borderline spindles.</strong> ISR gold standards strictly reject bursts &lt; 0.50 s; caliper verification eliminates N1 &harr; N2 boundary drift."
+        taskLabel: "Try it: Toggle Zero-Line (F), drag caliper &ge; 0.50s, &amp; score [3] N2",
+        isComplete: () => (zeroLineVerifiedInTutorial || showZeroLine) && (caliperVerifiedInTutorial || lastCaliperMeasurement.dt >= 0.50) && currentEpochScoredStage === "N2",
+        how: "Click <strong>Zero-Line (F)</strong> to show the isoelectric baseline + &plusmn;37.5 &mu;V (75 &mu;V p-p) SWA threshold guides. Then drag the <strong>Digital Caliper (&ge; 0.50 s)</strong> across a C4-M1 Spindle or F4-M1 K-Complex and score <strong>[3] Stage N2</strong>.",
+        defs: "<strong>ISR Zero-Line Convention (F key):</strong> For N3, start counting a slow wave on F4-M1 and <strong>stop as soon as the wave recrosses the Zero-Line</strong> (&ge; 6.0 s = 20% scores N3 even if spindles/K-complexes persist!).<br><strong>N2 Rule:</strong> Spindle (11–16 Hz) or K-Complex lasting <strong>&ge; 0.50 s</strong>.",
+        doctor: "Board-certified scorers rely on isoelectric horizontal guides so borderline slow delta troughs are neither under- nor over-measured.",
+        isr: "On the real ISR software, pressing <strong>F</strong> toggles this baseline guide. Never score a spindle &lt; 0.50 s, and remember N3 (&ge; 6.0 s &gt; 75 &mu;V) supersedes N2."
       },
       {
-        title: "Step 4: Practice Fresh Epochs With ↻ Regenerate",
+        title: "Step 4: REM Look-Back, Continuity &amp; 120s Context (Space)",
+        targetSelector: ".oscilloscope-panel",
+        actionSelectors: ["#toggleContextBtn", ".scoring-cockpit", ".stage-btn[data-stage='R']"],
+        tab: "tab-scoring",
+        forcedScenario: "R_LOOKBACK",
+        passMode: "pass1",
+        contextView: "30s",
+        zeroLine: false,
+        caliper: false,
+        taskLabel: "Try it: Click '120s Context (Space)' to inspect Epoch N-1, then score [5] Stage R",
+        isComplete: () => (context120VerifiedInTutorial || contextView === "120s") && currentEpochScoredStage === "R",
+        how: "Active Epoch N shows LAMF EEG, Chin Atonia, and a 3.6 s arousal—yet <strong>NO REMs in 30s view!</strong> Click <strong>View: 120s Context (Space)</strong> to check <strong>Epoch N-1</strong> on the left, confirm prior phasic REMs, and score <strong>[5] Stage R</strong>.",
+        defs: "<strong>REM Continuity Rule:</strong> Continue scoring R without new REMs while LAMF + low EMG hold.<br><strong>REM Arousal Exception:</strong> An arousal (+ EMG &ge; 1 s) does <em>NOT</em> end Stage R unless followed by SEMs (&rarr; N1) or K-complex/spindle (&rarr; N2).<br><strong>N2 Look-Back:</strong> Spindles in the last half of N-1 also make Epoch N Stage N2.",
+        doctor: "In a clinical PSG, REM epochs frequently lose eye movements temporarily between bursts or keep a single isolated K-complex without exiting REM.",
+        isr: "Always press <strong>Spacebar (120s view)</strong> on ambiguous LAMF epochs! Looking at Epoch N-1 prevents wrongly downgrading quiet REM to N1."
+      },
+      {
+        title: "Step 5: Pass 2 — Arousals (A) &amp; PLM Series (L)",
+        targetSelector: ".oscilloscope-panel",
+        actionSelectors: ["#togglePassBtn", ".stage-btn[data-stage='N2']", "#isrEventsBar", "#checkFullIsrBtn"],
+        tab: "tab-scoring",
+        forcedScenario: "N2_PLM_AROUSAL",
+        passMode: "pass1",
+        contextView: "120s",
+        zeroLine: true,
+        caliper: false,
+        taskLabel: "Try it: Switch to 'Pass 2: Full ISR', score [3] N2 + A=1 + L=1 &amp; click Check Full ISR Score",
+        isComplete: () => step5Pass2Verified,
+        how: "Click <strong>Pass 1 &rarr; Pass 2: Full ISR (11 Ch)</strong> to reveal <code>LAT/RAT EMG</code>. Verify <strong>4 leg bursts</strong> spaced ~28 s apart across 120s (PLM = 1), 1 arousal at 18.2s–22.0s (A = 1), select <strong>[3] N2</strong>, set <strong>A=1</strong>, <strong>L=1</strong>, <strong>R=None</strong>, and click <strong>✔ Check Full ISR Score</strong>.",
+        defs: "<strong>Arousal (A):</strong> &ge; 3.0 s abrupt EEG shift after &ge; 10 s stable sleep (+ &ge; 1.0 s Chin EMG rise if Stage R; spindles don't count).<br><strong>ISR PLM Rule (L):</strong> Leg EMG 0.5–10 s, &ge; 8 &mu;V above resting <em>only if part of &ge; 4 consecutive LMs (5–90 s apart)</em>. Never score in Wake or within 0.5 s of a resp event.",
+        doctor: "Sleep technologists switch to a respiratory + leg montage in Pass 2 so every periodic limb movement is confirmed against a full 4-event train.",
+        isr: "An isolated leg twitch on a 30s page is a classic ISR trap—only count it if <strong>120s Context proves 4+ LMs spaced 5–90 s</strong> and no respiratory event sits within &plusmn;0.5 s!"
+      },
+      {
+        title: "Step 6: Respiratory Events (R) &amp; Cross-Epoch Scoring",
+        targetSelector: ".scoring-cockpit",
+        actionSelectors: [".stage-btn[data-stage='N2']", "#respEventSelect", "#checkFullIsrBtn"],
+        tab: "tab-scoring",
+        forcedScenario: "N2_OBSTRUCTIVE_APNEA",
+        passMode: "pass2",
+        contextView: "30s",
+        zeroLine: true,
+        caliper: false,
+        taskLabel: "Try it: Score [3] N2 + A=0 + L=0 + Obstructive Apnea &amp; Check Full ISR Score",
+        isComplete: () => step6RespVerified,
+        how: "Observe <code>Thermal/Nasal</code> dropping &ge; 90% for 13.5 s (12.5s–26.0s) while <code>Thoracic Effort</code> keeps trying. Notice the leg jerk at 26.3s (<0.5 s after apnea &rarr; L=0!). Select <strong>[3] N2</strong>, <strong>Obstructive Apnea</strong>, leave A=0/L=0, and click <strong>✔ Check Full ISR Score</strong>.",
+        defs: "<strong>Nadir-to-Baseline (&ge; 10 s):</strong> Measure from the nadir preceding the first reduced breath to the start of baseline recovery. Score in <em>every epoch touched</em>.<br><strong>Apnea (&ge; 90% drop):</strong> Obstructive (effort), Central (no effort), Mixed (absent &rarr; effort).<br><strong>Hypopnea:</strong> &ge; 30% drop + &ge; 3% SpO2 desat or arousal.",
+        doctor: "Clinicians inspect effort belts carefully because a Central vs. Obstructive distinction completely changes PAP vs. ASV titration therapy.",
+        isr: "Remember: <strong>score a respiratory event in every epoch it touches</strong> (even a short tail crossing the 30s border), and never double-count peri-respiratory leg jerks within 0.5 s!"
+      },
+      {
+        title: "Step 7: Blinded Randomized Drill With ↻ Regenerate",
         targetSelector: ".oscilloscope-panel",
         actionSelectors: ["#regenerateEpochBtn", ".scoring-cockpit"],
         tab: "tab-scoring",
-        forcedStage: null,
+        forcedScenario: null,
+        passMode: "pass2",
+        contextView: "30s",
+        zeroLine: false,
         caliper: false,
-        taskLabel: "Try it: Click '↻ Regenerate' &amp; score the new randomized epoch",
+        taskLabel: "Try it: Click '↻ Regenerate' &amp; score your fresh randomized ISR epoch",
         isComplete: () => regeneratedInTutorial && currentEpochScoredStage !== null,
-        how: "Click <strong>↻ Regenerate</strong> (or press <strong>R</strong>) to synthesize a brand-new randomized 30-second epoch (W, N1, N2, N3, or R) with fresh L-EOG, R-EOG, EEG, and EMG patterns, then score it below to reveal the diagnosis.",
-        defs: "<strong>Stage N3:</strong> &ge; 20% (&ge; 6.0 s) slow delta waves (&gt; 75 &mu;V).<br><strong>Stage R:</strong> LAMF/sawtooth EEG + Chin EMG atonia + conjugate rapid eye movements on L-EOG &amp; R-EOG.",
-        doctor: "Clinicians build pattern recognition across hundreds of varied patients rather than memorizing fixed slides.",
-        isr: "Practicing blinded randomized epochs builds real-world consistency before formal monthly AASM ISR proficiency testing."
+        how: "Click <strong>↻ Regenerate</strong> (or press <strong>R</strong>) to synthesize a random unseen ISR case (Prior-Epoch N2, REM Continuity, Mixed/Central Apnea, Hypopnea, N3+Spindle, or 4-PLM train), inspect both Pass 1/Pass 2 + 120s Context, and score it below.",
+        defs: "<strong>ISR Exam Readiness:</strong> Practicing unseen blinded epochs across S, A, L, and R builds speed and prevents overfitting to fixed examples.",
+        doctor: "Real PSG scoring requires rapid switching between staging, arousal criteria, PLM exclusions, and respiratory classifications across 800+ epochs per night.",
+        isr: "Use <strong>↻ Regenerate + Space (120s) + F (Zero-Line)</strong> together as your daily ISR warm-up drill."
       },
       {
-        title: "Step 5: Auditing ISR & Cohen's Kappa (Lab QA Tab)",
+        title: "Step 8: Lab QA &amp; Cohen's Kappa ISR Audit",
         targetSelector: ".isr-audit-grid",
         actionSelectors: ["#runISRAuditBtn"],
         tab: "tab-qa",
-        forcedStage: null,
+        forcedScenario: null,
+        passMode: "pass1",
+        contextView: "30s",
+        zeroLine: false,
         caliper: false,
         taskLabel: "Try it: Click 'Run Simulated Laboratory Audit'",
         isComplete: () => isrAuditTriggeredInTutorial,
-        how: "Inspect <strong>Cohen's Kappa (&kappa; = 0.884)</strong>, review the 5&times;5 <strong>Diagnostic Confusion Matrix</strong> (green diagonals = matches; pink off-diagonals = boundary errors), read the Quality Manager Remediation Finding, and click <strong>Run Simulated Laboratory Audit</strong>.",
-        defs: "<strong>Cohen's Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>)/(1 &minus; P<sub>e</sub>)):</strong> Chance-adjusted inter-rater agreement (&gt; 0.80 = clinical compliance).<br><strong>Confusion Matrix:</strong> True Gold Standard vs. Technician scores.",
-        doctor: "The Medical Director runs monthly AASM ISR audits and assigns targeted retraining wherever stage concordance drops.",
-        isr: "Accredited labs target <strong>&ge; 85% overall agreement</strong> (&kappa; &gt; 0.80) and must remediate specific boundary errors (most commonly N1 vs. W and N2 vs. N3)."
+        how: "Review <strong>Cohen's Kappa (&kappa; = 0.884)</strong>, inspect the 5&times;5 <strong>Diagnostic Confusion Matrix</strong> (green diagonals vs. pink boundary errors), read the Quality Manager Remediation Finding, and click <strong>Run Simulated Laboratory Audit</strong>.",
+        defs: "<strong>Cohen's Kappa (&kappa;):</strong> Chance-adjusted agreement against the Gold Standard Panel (&gt; 0.80 clinical target).<br><strong>Overall Target:</strong> &ge; 85% agreement for accredited facilities.",
+        doctor: "Medical Directors track confusion matrices monthly to see whether technologists struggle most on W&harr;N1 alpha dropout or N2&harr;N3 slow-wave amplitude.",
+        isr: "With all 4 ISR categories (Stage, Arousals, PLMs, Respiratory) + 120s context + Zero-Line mastery, you are fully equipped for the AASM ISR exam!"
       }
     ];
 
     function clearTutorialSpotlights() {
-      document.querySelectorAll('.tutorial-spotlight-active').forEach(el => {
-        el.classList.remove('tutorial-spotlight-active');
-      });
-      document.querySelectorAll('.tutorial-action-highlight').forEach(el => {
-        el.classList.remove('tutorial-action-highlight');
-      });
+      document.querySelectorAll('.tutorial-spotlight-active').forEach(el => el.classList.remove('tutorial-spotlight-active'));
+      document.querySelectorAll('.tutorial-action-highlight').forEach(el => el.classList.remove('tutorial-action-highlight'));
     }
 
     function activateAppTab(tabId) {
-      document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
-      });
-      document.querySelectorAll('.tab-content').forEach(c => {
-        c.classList.toggle('active', c.id === tabId);
-      });
+      document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === tabId));
       if (tabId === 'tab-scoring') {
         setupCanvasResolution();
         renderCurrentEpoch();
@@ -2533,6 +3220,17 @@
 
     function refreshTutorialTaskState() {
       if (!tutorialOpen) return;
+      if (showZeroLine && tutorialStepIndex === 2) zeroLineVerifiedInTutorial = true;
+      if (contextView === '120s' && tutorialStepIndex === 3) context120VerifiedInTutorial = true;
+      if (tutorialStepIndex === 4 && passMode === 'pass2' && fullIsrCheckedForEpoch &&
+          currentEpochScoredStage === 'N2' && selectedArousals === 1 && selectedPLMs === 1 && selectedResp === 'None') {
+        step5Pass2Verified = true;
+      }
+      if (tutorialStepIndex === 5 && fullIsrCheckedForEpoch &&
+          currentEpochScoredStage === 'N2' && selectedArousals === 0 && selectedPLMs === 0 && selectedResp === 'Obstructive Apnea') {
+        step6RespVerified = true;
+      }
+
       const step = TUTORIAL_STEPS[tutorialStepIndex];
       const done = Boolean(step.isComplete());
       if (done && tutorialStepIndex + 1 > highestUnlockedStepIndex) {
@@ -2569,37 +3267,32 @@
       const step = TUTORIAL_STEPS[tutorialStepIndex];
 
       activateAppTab(step.tab);
-      if (step.forcedStage && currentEpoch.stage !== step.forcedStage) {
-        regenerateEpoch(step.forcedStage, false);
+      if (step.forcedScenario && currentEpoch.scenario !== step.forcedScenario) {
+        regenerateEpoch(step.forcedScenario, false);
       }
+      if (step.passMode) setPassMode(step.passMode);
+      if (step.contextView) setContextView(step.contextView);
+      if (typeof step.zeroLine === 'boolean') setZeroLine(step.zeroLine);
       setCaliperEnabled(Boolean(step.caliper));
 
       clearTutorialSpotlights();
       const targetEl = document.querySelector(step.targetSelector);
       if (targetEl) {
         targetEl.classList.add('tutorial-spotlight-active');
-        if (!skipScroll) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
-      if (step.secondarySelector) {
-        const secEl = document.querySelector(step.secondarySelector);
-        if (secEl) secEl.classList.add('tutorial-spotlight-active');
+        if (!skipScroll) targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       if (Array.isArray(step.actionSelectors)) {
         step.actionSelectors.forEach(sel => {
           const actEl = document.querySelector(sel);
           if (actEl) {
             actEl.classList.add('tutorial-action-highlight');
-            if (!skipScroll) {
-              actEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+            if (!skipScroll) actEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         });
       }
 
       document.getElementById('tutorialStepPill').textContent = `STEP ${tutorialStepIndex + 1} OF ${TUTORIAL_STEPS.length}`;
-      document.getElementById('tutorialStepTitle').textContent = step.title;
+      document.getElementById('tutorialStepTitle').innerHTML = step.title;
       document.getElementById('tutorialTaskText').innerHTML = step.taskLabel;
       document.getElementById('tutorialHowText').innerHTML = step.how;
       document.getElementById('tutorialDefsText').innerHTML = step.defs;
@@ -2607,7 +3300,6 @@
       document.getElementById('tutorialIsrText').innerHTML = step.isr;
 
       document.getElementById('prevTutorialBtn').disabled = (tutorialStepIndex === 0);
-
       refreshTutorialTaskState();
     }
 
@@ -2663,7 +3355,7 @@
         if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
           renderTutorialStep(tutorialStepIndex + 1);
         } else {
-          trackAnalyticsEvent('tutorial-completed', 'Completed All 5 Study Tutorial Steps');
+          trackAnalyticsEvent('tutorial-completed', 'Completed All 8 ISR Study Tutorial Steps');
           closeTutorial();
         }
       });

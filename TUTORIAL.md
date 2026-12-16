@@ -1,65 +1,63 @@
-# Quickstart User Guide: How to Use NeuroEpoch 🧠💤
-### *A 1-Page Field Manual for First-Time Scorers & Students*
+# Quickstart & AASM ISR Exam Study Guide — NeuroEpoch
 
-Welcome to **NeuroEpoch**! This web platform simulates the diagnostic workstation used by clinical sleep technologists and neurologists to analyze overnight sleep studies (Polysomnography).
+Welcome to **NeuroEpoch**! This open-source clinical study simulator is built to prepare pre-med students, Neurodiagnostics and Sleep Science (NDSS) learners, and sleep technologists for the **American Academy of Sleep Medicine (AASM) Inter-Scorer Reliability (ISR)** exam across all **4 scored ISR categories**: **Sleep Stage (S)**, **Arousals (A)**, **Periodic Limb Movements / PLMs (L)**, and **Respiratory Events (R)**.
 
-Whether you have never seen a brain wave before or are studying for clinical board exams, follow this quick guide to start scoring within 60 seconds.
-
----
-
-## 1. What You Are Looking At (The Screen Layout)
-
-When you open the app, you see a **30-second continuous recording** (an **epoch**) divided by vertical dashed gridlines (every 1 second):
-
-* **Top 3 Channels (Blue - EEG)**: Brain waves from Frontal ($F_4$), Central ($C_4$), and Occipital ($O_2$) scalp electrodes.
-* **Middle 2 Channels (Green - EOG)**: Eye movements ($E_1$ and $E_2$) tracking slow rolling or rapid eye saccades.
-* **Lower Channel (Pink - EMG)**: Submental chin muscle tightness (high when awake, flatlined when dreaming in REM).
-* **Bottom Channel (Orange - ECG)**: Heart rhythm (Lead II).
+*(Note: Every tracing in NeuroEpoch is algorithmically synthesized from AASM waveform morphology — zero real patient data or PHI.)*
 
 ---
 
-## 2. The 3-Step Scoring Workflow
+## 1. Screen Layout & Two-Pass ISR Montage
 
-### Step 1: Scan for Key Visual Signatures
-Look at the channels and ask:
-1. *Is the chin muscle line (pink) thick and noisy (awake), or almost completely flat (REM)?*
-2. *Do the occipital brain waves (O2-M1) look like a steady, rhythmic ripple (Alpha / Wake)?*
-3. *Do you see tight "football-shaped" bursts or giant sharp deflections (Spindles / K-Complexes in N2)?*
-4. *Are there massive, tall rolling waves taking up over a fifth of the page (Slow Waves in N3)?*
+Click **`Pass 1: Staging (7 Ch)` ↔ `Pass 2: Full ISR (11 Ch)`** to switch between the two clinical review passes taught in AASM ISR prep:
 
-### Step 2: Use the Digital Caliper (The Pro Diagnostic Ruler)
-Human eyes can be deceived. When you see a wave:
-1. Click **`[ 📐 Digital Caliper: OFF ]`** at the top right to turn it **ON**.
-2. **Click and drag** a box across any suspicious wave.
-3. Check the real-time readout in the top-right card:
-   * **Duration ($\Delta t$)**: Confirms if the wave lasts **$\ge 0.50\text{ seconds}$** (required for Sleep Spindles and K-complexes).
-   * **Amplitude ($\Delta V$)**: Confirms if the wave is taller than **$> 75\ \mu\text{V}$** (required for Stage N3 Slow Wave Sleep).
-
-> 💡 **Tip**: If you are stuck, click **`[ Show Waveform Markers ]`** to overlay golden clinical highlight boxes directly onto the target waves!
-
-### Step 3: Assign a Stage
-Click one of the 5 stage buttons or press keys **`1`** through **`5`** on your keyboard:
-
-| Key | Stage | What to Look For |
-| :---: | :--- | :--- |
-| **`[1]`** | **Stage W (Wake)** | Steady 8–13 Hz ripples (Alpha) on $O_2\text{-}M_1$, blinking eyes, high pink muscle tone. |
-| **`[2]`** | **Stage N1 (Light Sleep)** | Alpha disappears into gentle drifting waves (theta), slow rolling eyes on green traces. |
-| **`[3]`** | **Stage N2 (Core Sleep)** | Spot at least one tight 12–14 Hz **Sleep Spindle** or sharp **K-Complex** ($\ge 0.5\text{ s}$). |
-| **`[4]`** | **Stage N3 (Deep Sleep)** | Giant, slow Delta waves ($> 75\ \mu\text{V}$) covering at least $20\%$ of the screen ($\ge 6\text{ s}$). |
-| **`[5]`** | **Stage REM (Dreaming)** | Flatlined chin EMG line (atonia) + sharp rapid eye blinks on green traces + sawtooth waves. |
+* **Pass 1 (Staging Focus — 7 Channels)**:
+  * **Blue (EEG)**: Frontal `F4-M1`, Central `C4-M1`, Occipital `O2-M1`.
+  * **Green (EOG)**: `L-EOG (E1-M2)` and `R-EOG (E2-M2)` (conjugate movements deflect in opposite directions).
+  * **Pink (EMG)**: `Chin1-Chin2` submental muscle tone (highest in Wake, baseline atonia in REM).
+  * **Orange (ECG)**: `ECG Lead II`.
+* **Pass 2 (Full ISR Events — 11 Channels)** adds:
+  * **Purple (`LAT/RAT EMG`)**: Anterior tibialis leg EMG (`±8 μV` threshold).
+  * **Sky Blue (`Thermal / Nasal`)**: Oronasal airflow (`≥ 90%` drop = apnea; `≥ 30%` drop = hypopnea).
+  * **Teal (`Thoracic Effort`)**: Respiratory effort belt distinguishing Obstructive, Central, and Mixed apneas.
+  * **Rose (`SpO2 (%)`)**: Pulse oximetry to confirm `≥ 3%` desaturation for hypopneas.
 
 ---
 
-## 3. Instant Feedback & Building Your Hypnogram
+## 2. Essential ISR Controls & Keyboard Shortcuts
 
-* **Diagnostic Feedback**: Immediately after scoring, a green/red box will appear explaining why your diagnosis was correct or incorrect, citing official **AASM Clinical Rules**.
-* **Live Hypnogram**: Look at the bottom card! As you score each epoch, a blue staircase line will assemble, showing the patient's full sleep architecture cycle. Watch your **Sleep Efficiency %** and **Total Sleep Time (TST)** update in real time.
-* **Navigate**: Press the **Left/Right Arrow keys** (`◀` / `▶`) or click **Next Epoch** to advance through the patient's study.
+| Shortcut / Button | Purpose | AASM ISR Convention |
+| :--- | :--- | :--- |
+| **`Space`** (`View: 30s / 120s Context`) | Switches between 1 epoch (`0–30s`) and 4 epochs (`-30s` to `+90s` with `Epoch N` boxed) | Required for **N2/REM Look-Back & Continuity**, **4-event PLM trains**, and **cross-epoch respiratory events**. |
+| **`F`** (`Zero-Line (F)`) | Draws horizontal baseline + `±37.5 μV` (`75 μV` p-p) EEG & `±8 μV` Leg EMG bands | ISR convention: stop measuring an N3 slow wave as soon as it recrosses the **isoelectric zero line**. |
+| **`📐 Digital Caliper`** | Click & drag on any trace to measure duration ($\Delta t$), amplitude ($\Delta V$), and frequency | Channel-aware grading for Spindles/K-complexes (`≥ 0.50 s`), REMs (`< 0.5 s`) vs SEMs (`> 0.5 s`), Arousals (`≥ 3 s`), LMs (`0.5–10 s`, `≥ 8 μV`), & Apneas (`≥ 10 s`). |
+| **`1` – `5`** | Assign Sleep Stage (`W`, `N1`, `N2`, `N3`, `R`) | Majority rule (`> 50%` of the 30s epoch). |
+| **`R`** (`↻ Regenerate`) | Synthesize a fresh randomized 120s multi-channel ISR scenario | Unlimited blinded practice across Stage Transitions, PLMs, & Respiratory events. |
 
 ---
 
-## 4. Explore Other Tabs
+## 3. High-Yield AASM ISR Scoring Rules Checklist
 
-* **Lab QA & Inter-Scorer (ISR) Tab**: Discover how hospital sleep center directors run monthly quality assurance audits. Click **"Run Simulated Laboratory Audit"** to view Cohen's Kappa ($\kappa$) and the $5 \times 5$ diagnostic confusion matrix.
-* **10-20 Scalp & Montages Tab**: Click on any of the 10-20 electrode dots on the 2D head model to see what lobe of the brain it measures and learn how neurologists pinpoint seizure origins using **Phase Reversals**.
-* **AASM Manual Button**: Click anytime in the top bar for a handy digital pocket manual of all scoring criteria.
+1. **Sleep Staging (`S`) & Frequency Bands**:
+   * **EEG Bands**: SWA (`0.5–2.0 Hz`, `> 75 μV`), Delta (`0–3.99 Hz`), Theta (`4–7.99 Hz`), Alpha (`8–13 Hz`), Beta (`> 13 Hz`).
+   * **Stage W → N1**: Alpha attenuates (`< 50%` in `O2-M1`) to LAMF theta (or `≥ 1 Hz` slower than Wake), with **SEMs (`> 0.5 s`)** and central **Vertex Sharp Waves (`< 0.5 s`)**.
+   * **Stage N2**: Spindle (`11–16 Hz`) or K-complex **`≥ 0.50 s`** in first half of Epoch N **or last half of Epoch N-1** (no intervening arousal).
+   * **Stage N3**: `≥ 20%` (`≥ 6.0 s`) frontal slow waves `> 75 μV` using zero-line termination. Persisting spindles/K-complexes stay **N3**.
+   * **Stage R Continuity**: Continue **R** into epochs *without* REMs while LAMF + low Chin EMG persist. An arousal (+ EMG `≥ 1 s`) without SEMs or N2 features stays **R**.
+2. **Arousals (`A`)**:
+   * Abrupt EEG shift (not spindles) lasting **`≥ 3.0 s`** after **`≥ 10.0 s`** of stable sleep (`≥ 10 s` apart between arousals).
+   * In **Stage R**, must also include a concurrent **Chin EMG increase `≥ 1.0 s`**.
+3. **PLMs (`L`) — Strict ISR Rule**:
+   * Leg burst `0.5–10.0 s` and `≥ 8 μV` above resting baseline (`16 μV` full band), **ONLY scored if part of a series of `≥ 4` consecutive LMs spaced `5–90 s` onset-to-onset**.
+   * **Exclusions**: Never score during Stage W, or within **`0.5 s` before, during, or after** any respiratory event.
+4. **Respiratory Events (`R`)**:
+   * Duration **`≥ 10.0 s`** measured **nadir-to-baseline recovery**, scored in **every epoch the event touches**.
+   * **Apnea (`≥ 90%` drop)**: *Obstructive* (effort), *Central* (no effort), *Mixed* (absent → resumed effort).
+   * **Hypopnea (`≥ 30%` drop)**: Paired with `≥ 3% SpO2` desaturation or arousal.
+
+---
+
+## 4. Built-In 8-Step Gated Study Tutorial & Lab QA (`ISR`)
+
+* Click **`🎓 Study Tutorial`** (auto-launches on visit) to walk hands-on through all 8 interactive ISR drills before advancing (`Lab QA (ISR)` tab included).
+* Click **`Lab QA (ISR)`** to inspect monthly facility Quality Assurance metrics: **Cohen's Kappa ($\kappa = 0.884$)** and the **$5 \times 5$ Confusion Matrix** against Medical Director Gold Standard consensus.
+* Click **`📖 AASM Manual`** anytime for the quick-reference ISR board table.
