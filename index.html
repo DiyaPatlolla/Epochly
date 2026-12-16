@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Epochly | Clinical AASM 30-Second Polysomnography & Quality Assurance Lab</title>
   <link rel="icon" type="image/jpeg" href="docs/assets/epochly-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <meta name="description" content="Clinical electrophysiology 30-second epoch sleep staging simulator, digital caliper measurement tool, and laboratory quality assurance inter-scorer reliability platform aligned with UNC NDSS student learning outcomes.">
   <style>
     :root {
@@ -49,17 +52,29 @@
       --psg-eog: #16a34a;
       --psg-emg: #db2777;
       --psg-ecg: #d97706;
+
+      --font-display: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --logo-slate: #4f6488;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Georgia, 'Times New Roman', serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
     body {
       background-color: var(--bg-base);
       color: var(--text-main);
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .stage-code {
+      font-family: var(--font-display);
+      letter-spacing: -0.015em;
     }
 
     /* Top Clinical Navigation Bar */
@@ -98,10 +113,11 @@
     }
 
     .brand-title p {
-      font-size: 0.7rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
-      font-family: Georgia, serif;
+      font-family: var(--font-sans);
       white-space: nowrap;
+      line-height: 1.35;
     }
 
     .welcome-brand-header {
@@ -179,7 +195,8 @@
       align-items: center;
       gap: 6px;
       font-size: 0.7rem;
-      font-family: Georgia, serif;
+      font-family: var(--font-mono);
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
@@ -249,7 +266,7 @@
       background: transparent;
       border: none;
       color: var(--cyan);
-      font-family: Georgia, serif;
+      font-family: var(--font-sans);
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
@@ -319,7 +336,8 @@
     }
 
     .epoch-tag {
-      font-family: Georgia, serif;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.82rem;
       font-weight: 700;
       background: var(--pastel-blue-bg);
@@ -438,7 +456,8 @@
       border: 1px solid #facc15;
       border-radius: 8px;
       padding: 10px 14px;
-      font-family: Georgia, serif;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.78rem;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
       display: none;
@@ -534,7 +553,7 @@
       position: absolute;
       top: 6px;
       right: 8px;
-      font-family: Georgia, serif;
+      font-family: var(--font-mono);
       font-size: 0.68rem;
       color: var(--text-sub);
       background: #f1f5f9;
@@ -671,7 +690,7 @@
       border-radius: 6px;
       font-size: 0.78rem;
       font-weight: 600;
-      font-family: Georgia, serif;
+      font-family: var(--font-sans);
       cursor: pointer;
     }
 
@@ -784,7 +803,7 @@
       border-radius: 0 6px 6px 0;
       font-size: 0.82rem;
       color: var(--text-muted);
-      font-family: Georgia, serif;
+      font-family: var(--font-sans);
     }
 
     @keyframes fadeIn {
@@ -838,7 +857,8 @@
     .stat-hero-number {
       font-size: 2.8rem;
       font-weight: 700;
-      font-family: Georgia, serif;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       color: var(--emerald);
       letter-spacing: -0.02em;
     }
@@ -852,7 +872,8 @@
     .confusion-matrix-table {
       width: 100%;
       border-collapse: collapse;
-      font-family: Georgia, serif;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 0.78rem;
       margin-top: 8px;
     }
@@ -964,18 +985,22 @@
       background: var(--pastel-yellow-bg);
       border: 1px solid var(--pastel-yellow-border);
       color: var(--amber);
-      font-size: 0.74rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .welcome-hero h2 {
+      font-family: var(--font-display);
       font-size: 1.75rem;
       font-weight: 700;
-      line-height: 1.25;
-      color: var(--text-main);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: #2f3e59;
     }
 
     .welcome-hero-lead {
@@ -994,25 +1019,26 @@
     .btn-welcome-launch {
       width: 100%;
       justify-content: center;
-      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      background: linear-gradient(135deg, #4b6187, #2563eb);
       color: #ffffff;
-      border: 1px solid #1d4ed8;
+      border: 1px solid #354d75;
       padding: 20px 32px;
       border-radius: 12px;
-      font-size: 1.28rem;
+      font-family: var(--font-display);
+      font-size: 1.22rem;
       font-weight: 700;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 8px 24px rgba(59, 85, 128, 0.24);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn-welcome-launch:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.36);
+      box-shadow: 0 12px 28px rgba(59, 85, 128, 0.34);
     }
 
     .welcome-disclaimer-banner {
@@ -1080,7 +1106,7 @@
       text-decoration: none;
       background: transparent;
       border: none;
-      font-family: Georgia, serif;
+      font-family: var(--font-sans);
       font-size: inherit;
       cursor: pointer;
       padding: 0;
@@ -1154,7 +1180,7 @@
       color: var(--text-main);
       border-radius: 8px;
       padding: 9px 12px;
-      font-family: Georgia, serif;
+      font-family: var(--font-sans);
       font-size: 0.85rem;
       outline: none;
       transition: border-color 0.2s ease;
@@ -1590,7 +1616,7 @@
 
       <div class="welcome-cta-row">
         <button type="button" class="btn-welcome-launch" id="enterScorerBtn">
-          🚀 Go to Epoch Scorer &rarr;
+          Go to Epoch Scorer &rarr;
         </button>
       </div>
     </section>
@@ -1664,7 +1690,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/></svg>
             AASM Diagnostic Stage Assignment (Press 1–5 or click stage)
           </h3>
-          <span style="font-size: 0.78rem; color: var(--text-muted); font-family: Georgia, serif;">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">
             Rule: Assign stage occupying &gt; 50% of the 30-second epoch
           </span>
         </div>
@@ -1786,7 +1812,7 @@
             <p class="stat-hero-sub" id="kappaExplanationText">
               Adjusts raw agreement for chance probability. Values &gt; 0.80 indicate strong clinical compliance fulfilling AASM Sleep Facility Accreditation Standards.
             </p>
-            <div style="margin-top: 8px; font-family: Georgia, serif; font-size: 0.78rem; color: var(--text-muted);">
+            <div style="margin-top: 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">
               Overall Agreement: <strong style="color: var(--text-main);" id="overallAgreementVal">91.4%</strong> (Target &ge; 85%)
             </div>
           </div>
@@ -1924,7 +1950,7 @@
           <h4 style="color: var(--rose);">Author &amp; Contact</h4>
           <p>
             <strong>Built by Diya Patlolla</strong> &mdash; Pre-Medical Student at the <strong>University of North Carolina at Chapel Hill</strong> (Intended Major: <strong>Neurodiagnostics and Sleep Science [NDSS]</strong>). Aligned with UNC NDSS Student Learning Outcomes and ABRET / BRPT / AASM clinical standards.<br>
-            <span style="display: inline-block; margin-top: 6px; font-family: Georgia, serif; font-size: 0.8rem; color: var(--text-muted);">
+            <span style="display: inline-block; margin-top: 6px; font-size: 0.8rem; color: var(--text-muted);">
               Email: <a href="mailto:diyapatlolla@gmail.com" style="color: var(--cyan);">diyapatlolla@gmail.com</a> &nbsp;|&nbsp;
               GitHub: <a href="https://github.com/DiyaPatlolla/NeuroEpoch" target="_blank" rel="noopener noreferrer" style="color: var(--cyan);">github.com/DiyaPatlolla/NeuroEpoch</a>
             </span>
@@ -1982,7 +2008,7 @@
                 <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">★</button>
                 <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">★</button>
                 <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars">★</button>
-                <span style="font-family: Georgia, serif; font-size: 0.8rem; color: var(--amber); margin-left: 6px;" id="ratingLabel">5 / 5</span>
+                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--amber); margin-left: 6px;" id="ratingLabel">5 / 5</span>
               </div>
             </div>
             <div class="form-field">
@@ -2680,7 +2706,7 @@
         epochLabels.forEach(lbl => {
           const lx = ((lbl.t - tMin) / tSpan) * W;
           ctx.fillStyle = lbl.bold ? '#1d4ed8' : '#64748b';
-          ctx.font = lbl.bold ? '700 10px Georgia, serif' : '600 9px Georgia, serif';
+          ctx.font = lbl.bold ? '700 10px Inter, sans-serif' : '600 9px Inter, sans-serif';
           ctx.fillText(lbl.text, lx, 13);
         });
       }
@@ -2700,7 +2726,7 @@
 
         if (isMajor && s < tMax) {
           ctx.fillStyle = '#64748b';
-          ctx.font = '10px Georgia, serif';
+          ctx.font = '10px JetBrains Mono, monospace';
           ctx.fillText(`${s}s`, x + 4, H - 5);
         }
       }
@@ -2740,7 +2766,7 @@
           });
           ctx.setLineDash([]);
           const zLabel = 'Zero-Line (±37.5 μV = 75 μV p-p)';
-          ctx.font = '700 9px Georgia, serif';
+          ctx.font = '700 9px Inter, sans-serif';
           const zw = ctx.measureText(zLabel).width;
           ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
           ctx.fillRect(W - zw - 14, centerY + swaOffset - 11, zw + 8, 12);
@@ -2759,7 +2785,7 @@
           });
           ctx.setLineDash([]);
           const eLabel = '±8 μV PLM Trigger';
-          ctx.font = '700 9px Georgia, serif';
+          ctx.font = '700 9px Inter, sans-serif';
           const ew = ctx.measureText(eLabel).width;
           ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
           ctx.fillRect(W - ew - 14, centerY + emgOffset - 11, ew + 8, 12);
@@ -2783,7 +2809,7 @@
         ctx.stroke();
 
         // Channel label (padded comfortably from left border)
-        ctx.font = '700 11px Georgia, serif';
+        ctx.font = '700 11px Inter, sans-serif';
         const nameWidth = ctx.measureText(ch.name).width;
         const labelBoxW = Math.max(nameWidth, 44) + 10;
         ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
@@ -2793,7 +2819,7 @@
         ctx.fillText(ch.name, 14, centerY - 11);
 
         ctx.fillStyle = '#64748b';
-        ctx.font = '9px Georgia, serif';
+        ctx.font = '9px JetBrains Mono, monospace';
         ctx.fillText(ch.type === 'SpO2' ? '92–98%' : `${ch.scale} ${ch.unit}`, 14, centerY - 2);
 
         // Highlight Markers (with anti-overlap stagger and right-edge clamping)
@@ -2811,7 +2837,7 @@
               ctx.lineWidth = 1.5;
               ctx.strokeRect(x1, centerY - channelSpacing * 0.44, boxW, channelSpacing * 0.88);
 
-              ctx.font = '700 10px Georgia, serif';
+              ctx.font = '700 10px Inter, sans-serif';
               const markerStr = `★ ${m.label}`;
               const textW = ctx.measureText(markerStr).width;
               let markerLabelX = (x1 < labelBoxW + 14 && boxW > 130) ? labelBoxW + 18 : x1 + 6;
