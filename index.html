@@ -266,33 +266,6 @@
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
-    /* Sub-bar / Telemetry Banner */
-    .telemetry-bar {
-      background: var(--pastel-blue-bg);
-      border-bottom: 1px solid #dbeafe;
-      padding: 6px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-family: Georgia, serif;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .telemetry-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .telemetry-item span.val {
-      color: #1d4ed8;
-      font-weight: 700;
-    }
-
     /* Main App Layout */
     main.app-container {
       flex: 1;
@@ -671,13 +644,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Lower Analytics Grid (Hypnogram & Metrics) */
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 18px;
-    }
-
     .dashboard-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -702,49 +668,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    .hypnogram-canvas-wrapper {
-      position: relative;
-      width: 100%;
-      height: 140px;
-      background: #ffffff;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    canvas#hypnogramCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .metrics-summary-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .metric-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 12px;
-      background: var(--bg-surface);
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-    }
-
-    .metric-row span.label {
-      color: var(--text-muted);
-    }
-
-    .metric-row span.value {
-      font-family: Georgia, serif;
-      font-weight: 700;
-      color: var(--text-main);
     }
 
     /* Inter-Scorer Reliability (ConcordanceLab) View */
@@ -807,83 +730,6 @@
     .confusion-matrix-table td.error {
       background: var(--pastel-pink-bg);
       color: var(--rose);
-    }
-
-    /* 10-20 Scalp & Montage Explorer View */
-    .scalp-view-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .scalp-interactive-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .scalp-svg-wrapper {
-      width: 380px;
-      height: 380px;
-      position: relative;
-    }
-
-    .scalp-node {
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .scalp-node circle {
-      fill: #ffffff;
-      stroke: var(--pastel-blue-border);
-      stroke-width: 2;
-      transition: all 0.2s ease;
-    }
-
-    .scalp-node text {
-      fill: var(--text-main);
-      font-family: Georgia, serif;
-      font-size: 11px;
-      font-weight: 700;
-      text-anchor: middle;
-      dominant-baseline: central;
-      pointer-events: none;
-    }
-
-    .scalp-node:hover circle, .scalp-node.active circle {
-      fill: #dbeafe;
-      stroke: #2563eb;
-      filter: drop-shadow(0 0 6px rgba(147, 197, 253, 0.7));
-    }
-
-    .scalp-node:hover text, .scalp-node.active text {
-      fill: #1e3a8a;
-    }
-
-    .electrode-inspector-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .phase-reversal-box {
-      background: var(--pastel-yellow-bg);
-      border: 1px solid var(--pastel-yellow-border);
-      border-radius: 8px;
-      padding: 16px;
-      font-family: Georgia, serif;
-      font-size: 0.82rem;
-      line-height: 1.6;
     }
 
     /* Modal / Guidelines Drawer */
@@ -1193,7 +1039,7 @@
 
     .tutorial-coach-panel {
       position: fixed;
-      top: 158px;
+      top: 132px;
       bottom: 48px;
       right: 20px;
       width: 396px;
@@ -1392,10 +1238,6 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         Lab QA (ISR)
       </button>
-      <button class="nav-tab-btn" data-tab="tab-montage">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20"/><path d="M2 12h20"/></svg>
-        10-20 Montages
-      </button>
       <button class="nav-tab-btn" id="openGuidelinesBtn">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         AASM Manual
@@ -1427,28 +1269,6 @@
     </div>
   </header>
 
-  <!-- Technical Telemetry Strip -->
-  <div class="telemetry-bar">
-    <div class="telemetry-item">
-      <span>WINDOW:</span> <span class="val">30.0s</span>
-    </div>
-    <div class="telemetry-item">
-      <span>TIMEBASE:</span> <span class="val">10 mm/s</span>
-    </div>
-    <div class="telemetry-item">
-      <span>NOTCH:</span> <span class="val">60 Hz</span>
-    </div>
-    <div class="telemetry-item">
-      <span>FILTERS:</span> <span class="val">EEG 0.3–35 Hz | EMG 10–100 Hz</span>
-    </div>
-    <div class="telemetry-item">
-      <span>RATE:</span> <span class="val">200 Hz</span>
-    </div>
-    <div class="telemetry-item">
-      <span>SOURCE:</span> <span class="val" style="color: var(--amber);">SYNTHETIC AASM MODEL (HIPAA-SAFE)</span>
-    </div>
-  </div>
-
   <!-- Clinical Simulation & HIPAA Notice -->
   <div class="sim-notice-bar">
     <div>
@@ -1469,10 +1289,11 @@
       <div class="oscilloscope-panel">
         <div class="oscilloscope-header">
           <div class="epoch-selector-group">
-            <button class="btn-icon" id="prevEpochBtn">◀ Prev Epoch</button>
-            <div class="epoch-tag" id="epochDisplayTag">EPOCH #1 / 8</div>
-            <button class="btn-icon" id="nextEpochBtn">Next Epoch ▶</button>
-            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 8px;" id="epochCaseTitle">Synthetic Epoch #1: Eyes-Closed Resting State (Sleep Onset Latency)</span>
+            <div class="epoch-tag" id="epochDisplayTag">EPOCH #1</div>
+            <button class="btn-icon" id="regenerateEpochBtn" title="Procedurally generate a brand-new synthetic 30-second epoch" style="background: var(--pastel-blue-bg); border-color: var(--pastel-blue-border); color: #1d4ed8;">
+              &#8635; Regenerate
+            </button>
+            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 4px;" id="epochCaseTitle">Synthetic 30-Second Epoch — Inspect channels &amp; assign stage</span>
           </div>
 
           <div class="tool-controls">
@@ -1563,51 +1384,6 @@
         </div>
       </div>
 
-      <!-- Lower Hypnogram & Sleep Architecture Analytics -->
-      <div class="analytics-grid">
-        <div class="dashboard-card">
-          <div class="dashboard-card-header">
-            <h4>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              Live Hypnogram (Sleep Architecture Progression)
-            </h4>
-            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: Georgia, serif;" id="hypnogramProgressLabel">
-              Scored: 0 / 8 Epochs
-            </span>
-          </div>
-          <div class="hypnogram-canvas-wrapper">
-            <canvas id="hypnogramCanvas"></canvas>
-          </div>
-        </div>
-
-        <div class="dashboard-card">
-          <div class="dashboard-card-header">
-            <h4>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
-              Clinical Polysomnography Metrics
-            </h4>
-          </div>
-          <div class="metrics-summary-list">
-            <div class="metric-row">
-              <span class="label">Total Recording Time (TRT):</span>
-              <span class="value" id="metricTRT">4.0 min</span>
-            </div>
-            <div class="metric-row">
-              <span class="label">Total Sleep Time (TST):</span>
-              <span class="value" id="metricTST">0.0 min</span>
-            </div>
-            <div class="metric-row">
-              <span class="label">Sleep Efficiency (SE %):</span>
-              <span class="value" id="metricSE">0.0%</span>
-            </div>
-            <div class="metric-row">
-              <span class="label">Scoring Accuracy:</span>
-              <span class="value" id="metricAccuracy" style="color: var(--cyan);">100%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </section>
 
     <!-- ================================================================= -->
@@ -1682,112 +1458,6 @@
       </div>
     </section>
 
-    <!-- ================================================================= -->
-    <!-- TAB 3: 10-20 SCALP MAP & MONTAGE EXPLORER                         -->
-    <!-- ================================================================= -->
-    <section id="tab-montage" class="tab-content">
-      <div class="scalp-view-container">
-        
-        <!-- Interactive 2D Scalp SVG -->
-        <div class="scalp-interactive-card">
-          <div style="text-align: center;">
-            <h3 style="font-size: 1.05rem; font-weight: 700;">International 10-20 Electrode System</h3>
-            <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 4px;">
-              Click any electrode site to inspect anatomical lobe, clinical derivation, and typical waveforms.
-            </p>
-          </div>
-
-          <div class="scalp-svg-wrapper">
-            <svg viewBox="0 0 400 400" width="100%" height="100%">
-              <!-- Head Outline -->
-              <circle cx="200" cy="200" r="160" fill="#fbfcfe" stroke="#cbd5e1" stroke-width="3"/>
-              <!-- Nose (Nasion) -->
-              <polygon points="185,40 215,40 200,12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
-              <text x="200" y="32" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">NASION</text>
-              <!-- Ears (Preauricular) -->
-              <ellipse cx="38" cy="200" rx="10" ry="24" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
-              <text x="22" y="204" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">L</text>
-              <ellipse cx="362" cy="200" rx="10" ry="24" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
-              <text x="378" y="204" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">R</text>
-              <text x="200" y="380" fill="#475569" font-size="10" font-family="Georgia, serif" text-anchor="middle">INION</text>
-
-              <!-- Reference Grid Lines -->
-              <line x1="200" y1="40" x2="200" y2="360" stroke="#e2e8f0" stroke-dasharray="4,4"/>
-              <line x1="40" y1="200" x2="360" y2="200" stroke="#e2e8f0" stroke-dasharray="4,4"/>
-
-              <!-- Electrode Nodes -->
-              <!-- Frontal Polar -->
-              <g class="scalp-node" data-electrode="Fp1" transform="translate(145, 95)"><circle r="18"/><text>Fp1</text></g>
-              <g class="scalp-node" data-electrode="Fp2" transform="translate(255, 95)"><circle r="18"/><text>Fp2</text></g>
-              <g class="scalp-node" data-electrode="Fz" transform="translate(200, 140)"><circle r="18"/><text>Fz</text></g>
-              <g class="scalp-node" data-electrode="F3" transform="translate(130, 145)"><circle r="18"/><text>F3</text></g>
-              <g class="scalp-node" data-electrode="F4" transform="translate(270, 145)"><circle r="18"/><text>F4</text></g>
-              <!-- Central -->
-              <g class="scalp-node active" data-electrode="C3" transform="translate(115, 200)"><circle r="18"/><text>C3</text></g>
-              <g class="scalp-node" data-electrode="Cz" transform="translate(200, 200)"><circle r="18"/><text>Cz</text></g>
-              <g class="scalp-node" data-electrode="C4" transform="translate(285, 200)"><circle r="18"/><text>C4</text></g>
-              <!-- Parietal -->
-              <g class="scalp-node" data-electrode="P3" transform="translate(130, 255)"><circle r="18"/><text>P3</text></g>
-              <g class="scalp-node" data-electrode="Pz" transform="translate(200, 260)"><circle r="18"/><text>Pz</text></g>
-              <g class="scalp-node" data-electrode="P4" transform="translate(270, 255)"><circle r="18"/><text>P4</text></g>
-              <!-- Occipital -->
-              <g class="scalp-node" data-electrode="O1" transform="translate(150, 315)"><circle r="18"/><text>O1</text></g>
-              <g class="scalp-node" data-electrode="O2" transform="translate(250, 315)"><circle r="18"/><text>O2</text></g>
-              <!-- Mastoid References -->
-              <g class="scalp-node" data-electrode="M1" transform="translate(50, 240)"><circle r="16"/><text>M1</text></g>
-              <g class="scalp-node" data-electrode="M2" transform="translate(350, 240)"><circle r="16"/><text>M2</text></g>
-            </svg>
-          </div>
-        </div>
-
-        <!-- Electrode Details & Phase Reversal Demo -->
-        <div class="electrode-inspector-card">
-          <div>
-            <span class="badge" style="color: var(--cyan); background: var(--pastel-blue-bg); border-color: var(--pastel-blue-border);" id="electrodeLobeBadge">CENTRAL REGION (LEFT HEMISPHERE)</span>
-            <h3 style="font-size: 1.4rem; font-weight: 800; margin-top: 8px;" id="electrodeTitle">Electrode Site: C3</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-top: 6px;" id="electrodeDesc">
-              Located over the left sensorimotor cortex (Rolandic area). Essential in polysomnography and clinical EEG for registering vertex sharp waves, sleep spindles (11–16 Hz), and mu rhythm. Referenced to contralateral mastoid (M2) in standard AASM PSG montage.
-            </p>
-          </div>
-
-          <!-- Phase Reversal Electrophysiology Demonstration -->
-          <div class="phase-reversal-box">
-            <h4 style="color: var(--amber); font-size: 0.85rem; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
-              ⚡ Clinical Electrophysiology: Phase Reversal Localization
-            </h4>
-            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
-              In a bipolar longitudinal ("Double Banana") montage, when an epileptic spike occurs under electrode <strong>C3</strong>:
-            </p>
-            <div style="background: #ffffff; padding: 8px 12px; border-radius: 6px; font-size: 0.78rem; border: 1px solid var(--pastel-yellow-border); border-left: 3px solid #eab308;">
-              • Channel 1 (F3 - C3): Grid 2 is more negative &rarr; <strong>Deflects DOWNWARD</strong><br>
-              • Channel 2 (C3 - P3): Grid 1 is more negative &rarr; <strong>Deflects UPWARD</strong><br>
-              • <strong>Result</strong>: The two channels point toward each other, localizing the focus to <strong>C3</strong>!
-            </div>
-          </div>
-
-          <!-- Montage Comparison Table -->
-          <div style="display: flex; flex-direction: column; gap: 8px;">
-            <h4 style="font-size: 0.85rem; font-weight: 700;">AASM Recommended Diagnostic Montages</h4>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.78rem;">
-              <div style="background: var(--bg-surface); padding: 10px; border-radius: 6px; border: 1px solid var(--border);">
-                <strong style="color: var(--cyan);">Referential Montage (AASM)</strong><br>
-                F4-M1, C4-M1, O2-M1<br>
-                F3-M2, C3-M2, O1-M2<br>
-                <em>Best for sleep staging &amp; amplitudes.</em>
-              </div>
-              <div style="background: var(--bg-surface); padding: 10px; border-radius: 6px; border: 1px solid var(--border);">
-                <strong style="color: var(--indigo);">Bipolar Montage (Longitudinal)</strong><br>
-                Fp1-F3, F3-C3, C3-P3, P3-O1<br>
-                Fp2-F4, F4-C4, C4-P4, P4-O2<br>
-                <em>Best for spike localization &amp; phase reversals.</em>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
   <!-- Guidelines Modal -->
@@ -1848,7 +1518,7 @@
 
         <div class="guideline-card" style="border-left: 4px solid var(--amber);">
           <h4 style="color: var(--amber);">Synthetic Educational Data &amp; HIPAA Compliance</h4>
-          <p>All polysomnography (PSG) tracings (F4-M1, C4-M1, O2-M1, E1-M2, E2-M2, Chin1-Chin2, ECG Lead II) and laboratory QA confusion matrices in NeuroEpoch are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
+          <p>All polysomnography (PSG) tracings (F4-M1, C4-M1, O2-M1, L-EOG [E1-M2], R-EOG [E2-M2], Chin1-Chin2, ECG Lead II) and laboratory QA confusion matrices in NeuroEpoch are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
         </div>
 
         <div class="methodology-grid">
@@ -1914,7 +1584,7 @@
                 <option value="General Experience / Endorsement">General Experience / Endorsement</option>
                 <option value="Waveform Accuracy / Artifact">Waveform Accuracy / Artifact</option>
                 <option value="AASM Rules / Digital Caliper">AASM Rules / Digital Caliper</option>
-                <option value="Lab QA (ISR) / 10-20 Montages">Lab QA (ISR) / 10-20 Montages</option>
+                <option value="Lab QA (ISR)">Lab QA (ISR)</option>
                 <option value="Feature / New Epoch Suggestion">Feature / New Epoch Suggestion</option>
               </select>
             </div>
@@ -1978,8 +1648,8 @@
   <aside class="tutorial-coach-panel" id="tutorialCoachPanel" aria-label="Interactive Study Tutorial and ISR Walkthrough">
     <div class="tutorial-coach-header">
       <div>
-        <div class="tutorial-step-pill" id="tutorialStepPill">STEP 1 OF 7</div>
-        <h4 style="font-size: 0.96rem; font-weight: 700; color: var(--text-main);" id="tutorialStepTitle">Telemetry &amp; 7-Channel Strip</h4>
+        <div class="tutorial-step-pill" id="tutorialStepPill">STEP 1 OF 5</div>
+        <h4 style="font-size: 0.96rem; font-weight: 700; color: var(--text-main);" id="tutorialStepTitle">Step 1: 7-Channel Scan Order</h4>
       </div>
       <div style="display: flex; gap: 6px; align-items: center;">
         <button type="button" class="btn-icon" id="dockTutorialBtn" title="Move tutorial panel left or right" style="padding: 4px 8px; font-size: 0.72rem;">&#9643; Move</button>
@@ -2035,274 +1705,270 @@
     </div>
   </footer>
 
-  <!-- Core Electrophysiology & Simulation Engine -->
+  <!-- Core Electrophysiology & Procedural Simulation Engine -->
   <script>
     /* =====================================================================
-       1. SYNTHETIC EDUCATIONAL EPOCH REPOSITORY (Modeled to AASM Standards)
+       1. PROCEDURAL SYNTHETIC EPOCH GENERATOR (AASM v2.6 / v3.0 Standards)
        ===================================================================== */
-    const EPOCHS = [
-      {
-        id: 1,
-        title: "Epoch #1: Eyes-Closed Resting State (Sleep Onset Latency)",
-        stage: "W",
-        rationale: "Posterior Dominant Alpha Rhythm (10 Hz) covers > 70% of the occipital channel (O2-M1). Submental chin EMG shows high tonic muscle tone with intermittent voluntary blink deflections on EOG.",
-        aasmRule: "AASM Rule 2.1: Stage W is scored when > 50% of the epoch has alpha rhythm in occipital derivations.",
-        markers: [
-          { ch: 2, tStart: 4.2, tEnd: 24.8, label: "Alpha Rhythm (10 Hz, >50%)" },
-          { ch: 3, tStart: 1.5, tEnd: 3.2, label: "Eye Blink Saccade" }
-        ],
-        generator: (ch, t) => {
-          // ch: 0=F4-M1, 1=C4-M1, 2=O2-M1, 3=E1-M2, 4=E2-M2, 5=Chin, 6=ECG
-          if (ch === 2) {
-            // Occipital Alpha (10 Hz, 50 uV)
-            return Math.sin(2 * Math.PI * 10 * t) * 35 + Math.sin(2 * Math.PI * 19 * t) * 6 + (Math.random() - 0.5) * 8;
-          } else if (ch === 1) {
-            // Central (mixture of alpha and beta)
-            return Math.sin(2 * Math.PI * 10 * t) * 16 + Math.sin(2 * Math.PI * 22 * t) * 8 + (Math.random() - 0.5) * 6;
-          } else if (ch === 0) {
-            // Frontal
-            return Math.sin(2 * Math.PI * 9.8 * t) * 12 + (Math.random() - 0.5) * 8;
-          } else if (ch === 3 || ch === 4) {
-            // EOG with blink deflections around 2s and 18s
-            let blink = 0;
-            if (Math.abs(t - 2.2) < 0.3) blink = Math.sin((t - 1.9) * Math.PI / 0.6) * (ch === 3 ? 60 : -60);
-            if (Math.abs(t - 18.5) < 0.3) blink = Math.sin((t - 18.2) * Math.PI / 0.6) * (ch === 3 ? 55 : -55);
-            return blink + (Math.random() - 0.5) * 6;
-          } else if (ch === 5) {
-            // Chin EMG: High tonic
-            return (Math.random() - 0.5) * 30 + Math.sin(2 * Math.PI * 45 * t) * 8;
-          } else if (ch === 6) {
-            // ECG QRS
-            return generateECG(t);
-          }
-          return 0;
-        }
-      },
-      {
-        id: 2,
-        title: "Epoch #2: Drowsy Transition (Sleep Onset)",
-        stage: "N1",
-        rationale: "Occipital alpha rhythm attenuates and is replaced by Low-Amplitude Mixed-Frequency (LAMF, 4–7 Hz theta) activity. EOG demonstrates classic Slow Rolling Eye Movements (SEMs). Prominent Vertex Sharp Wave noted at second 14.",
-        aasmRule: "AASM Rule 2.2: Stage N1 is scored when alpha rhythm is attenuated and replaced by LAMF for > 50% of the epoch.",
-        markers: [
-          { ch: 3, tStart: 3.0, tEnd: 9.5, label: "Slow Rolling Eye Movements (SEMs)" },
-          { ch: 1, tStart: 13.8, tEnd: 14.6, label: "Vertex Sharp Wave (<200ms)" }
-        ],
-        generator: (ch, t) => {
-          if (ch === 2) {
-            // Attenuated Alpha, LAMF theta (5 Hz)
-            return Math.sin(2 * Math.PI * 5.2 * t) * 18 + Math.sin(2 * Math.PI * 11 * t) * 6 + (Math.random() - 0.5) * 8;
-          } else if (ch === 1) {
-            // Central with Vertex wave at t=14.2
-            let vWave = 0;
-            if (Math.abs(t - 14.2) < 0.15) {
-              vWave = -Math.sin((t - 14.05) * Math.PI / 0.3) * 65;
-            }
-            return vWave + Math.sin(2 * Math.PI * 5 * t) * 22 + (Math.random() - 0.5) * 8;
-          } else if (ch === 0) {
-            return Math.sin(2 * Math.PI * 4.8 * t) * 16 + (Math.random() - 0.5) * 8;
-          } else if (ch === 3 || ch === 4) {
-            // Slow rolling eye movements (0.2 Hz out of phase)
-            const sem = Math.sin(2 * Math.PI * 0.25 * t) * (ch === 3 ? 42 : -42);
-            return sem + (Math.random() - 0.5) * 6;
-          } else if (ch === 5) {
-            // Moderately decreased EMG
-            return (Math.random() - 0.5) * 14;
-          } else if (ch === 6) {
-            return generateECG(t);
-          }
-          return 0;
-        }
-      },
-      {
-        id: 3,
-        title: "Epoch #3: Stable NREM Stage 2 (Classic Spindles & K-Complex)",
-        stage: "N2",
-        rationale: "Displays multiple distinctive 13 Hz Sleep Spindles (duration 0.85s) in central channels, alongside a prominent biphasic K-Complex (>0.5s duration) at second 18. Slow wave activity is < 20%.",
-        aasmRule: "AASM Rule 2.3: Stage N2 is scored when one or more K-complexes or sleep spindles occur in the epoch.",
-        markers: [
-          { ch: 1, tStart: 6.2, tEnd: 7.2, label: "Sleep Spindle (13 Hz, 0.9s)" },
-          { ch: 0, tStart: 17.5, tEnd: 18.6, label: "K-Complex (Biphasic, >0.5s)" }
-        ],
-        generator: (ch, t) => {
-          let spindle = 0;
-          if (t >= 6.2 && t <= 7.2) {
-            const env = Math.sin((t - 6.2) * Math.PI / 1.0);
-            spindle = Math.sin(2 * Math.PI * 13.5 * t) * 45 * env;
-          }
-          let kComplex = 0;
-          if (t >= 17.5 && t <= 18.6) {
-            const relT = t - 17.5;
-            if (relT < 0.4) kComplex = -Math.sin(relT * Math.PI / 0.4) * 85;
-            else kComplex = Math.sin((relT - 0.4) * Math.PI / 0.7) * 45;
-          }
-
-          if (ch === 1) { // Central
-            return spindle + kComplex * 0.7 + Math.sin(2 * Math.PI * 6 * t) * 15 + (Math.random() - 0.5) * 6;
-          } else if (ch === 0) { // Frontal (Max K-Complex)
-            return kComplex + spindle * 0.5 + Math.sin(2 * Math.PI * 5 * t) * 18 + (Math.random() - 0.5) * 6;
-          } else if (ch === 2) { // Occipital
-            return spindle * 0.3 + Math.sin(2 * Math.PI * 6.5 * t) * 14 + (Math.random() - 0.5) * 6;
-          } else if (ch === 3 || ch === 4) {
-            return (Math.random() - 0.5) * 5;
-          } else if (ch === 5) {
-            return (Math.random() - 0.5) * 10;
-          } else if (ch === 6) {
-            return generateECG(t);
-          }
-          return 0;
-        }
-      },
-      {
-        id: 4,
-        title: "Epoch #4: Borderline Spindle Duration Assessment",
-        stage: "N2",
-        rationale: "Caliper measurement confirms the focal 14 Hz rhythmic burst at second 11.2 lasts 0.68 seconds, fulfilling the AASM criterion of duration >= 0.5s.",
-        aasmRule: "AASM Criterion: Sleep spindles must have a duration >= 0.5 seconds to be scored.",
-        markers: [
-          { ch: 1, tStart: 11.2, tEnd: 11.9, label: "Verified Spindle (0.7s >= 0.5s)" }
-        ],
-        generator: (ch, t) => {
-          let spindle = 0;
-          if (t >= 11.2 && t <= 11.9) {
-            const env = Math.sin((t - 11.2) * Math.PI / 0.7);
-            spindle = Math.sin(2 * Math.PI * 14.0 * t) * 42 * env;
-          }
-          if (ch === 1) return spindle + Math.sin(2 * Math.PI * 5.5 * t) * 14 + (Math.random() - 0.5) * 6;
-          if (ch === 0) return spindle * 0.6 + Math.sin(2 * Math.PI * 5.0 * t) * 16 + (Math.random() - 0.5) * 6;
-          if (ch === 2) return Math.sin(2 * Math.PI * 6.0 * t) * 12 + (Math.random() - 0.5) * 6;
-          if (ch === 5) return (Math.random() - 0.5) * 8;
-          if (ch === 6) return generateECG(t);
-          return (Math.random() - 0.5) * 5;
-        }
-      },
-      {
-        id: 5,
-        title: "Epoch #5: Slow Wave Sleep / Deep Sleep (N3)",
-        stage: "N3",
-        rationale: "High-voltage (> 75 μV), low-frequency (0.5–2.0 Hz) Delta waves occupy 11.5 seconds of the epoch (~38% of total epoch time, easily surpassing the >= 20% AASM threshold).",
-        aasmRule: "AASM Rule 2.4: Stage N3 is scored when >= 20% of an epoch consists of slow wave activity (>75 μV, 0.5–2.0 Hz).",
-        markers: [
-          { ch: 0, tStart: 2.0, tEnd: 13.5, label: "Slow Wave Delta Activity (>75μV, >=20%)" }
-        ],
-        generator: (ch, t) => {
-          // Continuous high-voltage slow waves in frontal & central
-          const delta = Math.sin(2 * Math.PI * 1.1 * t) * 92 + Math.sin(2 * Math.PI * 0.7 * t) * 45;
-          if (ch === 0) return delta + (Math.random() - 0.5) * 6;
-          if (ch === 1) return delta * 0.75 + (Math.random() - 0.5) * 6;
-          if (ch === 2) return delta * 0.45 + (Math.random() - 0.5) * 6;
-          if (ch === 3 || ch === 4) return delta * 0.2 + (Math.random() - 0.5) * 4;
-          if (ch === 5) return (Math.random() - 0.5) * 6;
-          if (ch === 6) return generateECG(t);
-          return 0;
-        }
-      },
-      {
-        id: 6,
-        title: "Epoch #6: Phasic & Tonic REM Sleep (Dream Sleep)",
-        stage: "R",
-        rationale: "Low-amplitude mixed-frequency EEG with classic Sawtooth Waves (3 Hz) in central leads. Chin EMG shows complete muscle atonia (flatlined baseline). EOG demonstrates conjugate out-of-phase Rapid Eye Movements.",
-        aasmRule: "AASM Rule 2.5: Stage R requires simultaneous presence of LAMF EEG, lowest submental EMG tone, and rapid eye movements.",
-        markers: [
-          { ch: 3, tStart: 14.0, tEnd: 17.5, label: "Rapid Eye Movement Bursts (Conjugate)" },
-          { ch: 1, tStart: 8.5, tEnd: 11.0, label: "Sawtooth Waves (3 Hz)" },
-          { ch: 5, tStart: 0.0, tEnd: 30.0, label: "Complete Chin EMG Atonia" }
-        ],
-        generator: (ch, t) => {
-          if (ch === 1) { // Central with sawtooth waves at t=9-11
-            let saw = 0;
-            if (t >= 8.5 && t <= 11.0) {
-              saw = (2 * ((t * 3.5) - Math.floor((t * 3.5) + 0.5))) * 32;
-            }
-            return saw + Math.sin(2 * Math.PI * 5.8 * t) * 16 + (Math.random() - 0.5) * 8;
-          } else if (ch === 0 || ch === 2) {
-            return Math.sin(2 * Math.PI * 6.2 * t) * 14 + (Math.random() - 0.5) * 8;
-          } else if (ch === 3 || ch === 4) {
-            // Bursts of REMs at t=14-17
-            let rem = 0;
-            if (t >= 14.0 && t <= 17.5) {
-              rem = Math.sin(2 * Math.PI * 2.2 * t) * (ch === 3 ? 75 : -75);
-            }
-            return rem + (Math.random() - 0.5) * 5;
-          } else if (ch === 5) {
-            // Muscle Atonia: virtually flatlined
-            return (Math.random() - 0.5) * 3.5;
-          } else if (ch === 6) {
-            return generateECG(t);
-          }
-          return 0;
-        }
-      },
-      {
-        id: 7,
-        title: "Epoch #7: Borderline Slow Wave / N3 Transition",
-        stage: "N3",
-        rationale: "Delta slow waves with amplitude > 75 μV occupy exactly 6.8 seconds (22.6% of the 30-second epoch). Because this meets the >= 20% rule, N3 is the mandatory clinical stage.",
-        aasmRule: "AASM Precision Threshold: Exactly >= 6.0 seconds (20%) of slow waves defines Stage N3.",
-        markers: [
-          { ch: 0, tStart: 5.0, tEnd: 11.8, label: "6.8s of SWA (22.6% >= 20% threshold)" }
-        ],
-        generator: (ch, t) => {
-          let delta = 0;
-          if (t >= 5.0 && t <= 11.8) {
-            delta = Math.sin(2 * Math.PI * 0.9 * t) * 88 + Math.sin(2 * Math.PI * 1.4 * t) * 35;
-          }
-          if (ch === 0) return delta + Math.sin(2 * Math.PI * 5.5 * t) * 14 + (Math.random() - 0.5) * 6;
-          if (ch === 1) return delta * 0.8 + Math.sin(2 * Math.PI * 5.5 * t) * 14 + (Math.random() - 0.5) * 6;
-          if (ch === 5) return (Math.random() - 0.5) * 7;
-          if (ch === 6) return generateECG(t);
-          return (Math.random() - 0.5) * 6;
-        }
-      },
-      {
-        id: 8,
-        title: "Epoch #8: Arousal with Transient Muscle Burst",
-        stage: "W",
-        rationale: "Sudden abrupt shift in EEG frequency accompanied by a high-amplitude tonic EMG burst and returning continuous occipital alpha rhythm lasting > 15 seconds.",
-        aasmRule: "AASM Arousal & Staging Rule: Return of alpha rhythm for > 50% of the epoch returns diagnosis to Stage W.",
-        markers: [
-          { ch: 5, tStart: 8.0, tEnd: 13.0, label: "Muscle Tone Surge (Arousal)" },
-          { ch: 2, tStart: 11.0, tEnd: 29.5, label: "Sustained Alpha Rhythm Return" }
-        ],
-        generator: (ch, t) => {
-          let emgBurst = 0;
-          if (t >= 8.0 && t <= 13.0) emgBurst = (Math.random() - 0.5) * 65;
-          if (ch === 5) return (Math.random() - 0.5) * 16 + emgBurst;
-          if (ch === 2) {
-            const alpha = t > 11.0 ? Math.sin(2 * Math.PI * 10.2 * t) * 42 : Math.sin(2 * Math.PI * 6 * t) * 16;
-            return alpha + (Math.random() - 0.5) * 6;
-          }
-          if (ch === 6) return generateECG(t);
-          return Math.sin(2 * Math.PI * 8 * t) * 14 + (Math.random() - 0.5) * 6;
-        }
-      }
+    const SAMPLE_POINTS = 800;
+    const CHANNELS = [
+      { name: "F4-M1", type: "EEG", color: "#2563eb", scale: 70 },
+      { name: "C4-M1", type: "EEG", color: "#2563eb", scale: 70 },
+      { name: "O2-M1", type: "EEG", color: "#2563eb", scale: 70 },
+      { name: "L-EOG (E1-M2)", type: "EOG", color: "#16a34a", scale: 50 },
+      { name: "R-EOG (E2-M2)", type: "EOG", color: "#16a34a", scale: 50 },
+      { name: "Chin1-Chin2", type: "EMG", color: "#db2777", scale: 20 },
+      { name: "ECG Lead II", type: "ECG", color: "#d97706", scale: 100 }
     ];
 
-    function generateECG(t) {
-      const cycle = (t * 1.1) % 1.0; // ~66 bpm
+    function randBetween(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function generateECG(t, hrBpm = 66) {
+      const freq = hrBpm / 60.0;
+      const cycle = (t * freq) % 1.0;
       if (cycle > 0.18 && cycle < 0.22) {
-        // QRS complex
         const rel = (cycle - 0.2) / 0.02;
         return -Math.cos(rel * Math.PI) * 55;
       }
       return (Math.random() - 0.5) * 3;
     }
 
-    const CHANNELS = [
-      { name: "F4-M1", type: "EEG", color: "#2563eb", scale: 70 },
-      { name: "C4-M1", type: "EEG", color: "#2563eb", scale: 70 },
-      { name: "O2-M1", type: "EEG", color: "#2563eb", scale: 70 },
-      { name: "E1-M2", type: "EOG", color: "#16a34a", scale: 50 },
-      { name: "E2-M2", type: "EOG", color: "#16a34a", scale: 50 },
-      { name: "Chin1-Chin2", type: "EMG", color: "#db2777", scale: 20 },
-      { name: "ECG Lead II", type: "ECG", color: "#d97706", scale: 100 }
-    ];
+    function buildSyntheticEpoch(forcedStage = null, previousStage = null) {
+      const stages = ['W', 'N1', 'N2', 'N3', 'R'];
+      let stage = forcedStage;
+      if (!stage) {
+        const candidates = previousStage ? stages.filter(s => s !== previousStage) : stages;
+        stage = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+
+      const hrBpm = randBetween(58, 76);
+      const markers = [];
+      let caseLabel = "";
+      let rationale = "";
+      let aasmRule = "";
+      let pointEval;
+
+      if (stage === 'W') {
+        const isArousalVariant = Math.random() < 0.45;
+        const alphaFreq = randBetween(9.3, 11.4);
+        const blink1 = randBetween(1.8, 7.5);
+        const blink2 = randBetween(16.0, 24.5);
+
+        if (isArousalVariant) {
+          const arousalT = randBetween(8.5, 11.5);
+          const emgEnd = arousalT + randBetween(3.2, 4.6);
+          const alphaStart = arousalT + randBetween(0.8, 1.6);
+          caseLabel = "Stage W — Arousal & Sustained Alpha Return";
+          rationale = `An abrupt EMG muscle surge at ${arousalT.toFixed(1)}s transitions into sustained Posterior Dominant Alpha Rhythm (${alphaFreq.toFixed(1)} Hz) in O2-M1 from ${alphaStart.toFixed(1)}s–30.0s (> 50% of epoch), paired with conjugate blinks on L-EOG and R-EOG.`;
+          aasmRule = "AASM Rule 2.1: Return of posterior alpha rhythm for > 50% (> 15 s) of the epoch scores Stage W.";
+          markers.push(
+            { ch: 5, tStart: arousalT, tEnd: emgEnd, label: "Chin EMG Arousal Burst" },
+            { ch: 2, tStart: alphaStart, tEnd: 29.5, label: `Alpha Return (${alphaFreq.toFixed(1)} Hz, >50%)` },
+            { ch: 3, tStart: Math.max(0.5, blink2 - 0.6), tEnd: Math.min(29.5, blink2 + 0.6), label: "L-EOG / R-EOG Blink" }
+          );
+          pointEval = (ch, t) => {
+            if (ch === 2) {
+              return (t >= alphaStart
+                ? Math.sin(2 * Math.PI * alphaFreq * t) * 38
+                : Math.sin(2 * Math.PI * 5.8 * t) * 15) + (Math.random() - 0.5) * 7;
+            }
+            if (ch === 1) return Math.sin(2 * Math.PI * (t >= alphaStart ? alphaFreq : 6.2) * t) * 16 + (Math.random() - 0.5) * 6;
+            if (ch === 0) return Math.sin(2 * Math.PI * 9.0 * t) * 12 + (Math.random() - 0.5) * 7;
+            if (ch === 3 || ch === 4) {
+              let blink = 0;
+              const sign = ch === 3 ? 1 : -1;
+              if (Math.abs(t - blink1) < 0.3) blink = Math.sin((t - (blink1 - 0.3)) * Math.PI / 0.6) * 52 * sign;
+              if (Math.abs(t - blink2) < 0.3) blink = Math.sin((t - (blink2 - 0.3)) * Math.PI / 0.6) * 60 * sign;
+              return blink + (Math.random() - 0.5) * 6;
+            }
+            if (ch === 5) {
+              const burst = (t >= arousalT && t <= emgEnd) ? (Math.random() - 0.5) * 62 : 0;
+              return (Math.random() - 0.5) * 24 + burst;
+            }
+            if (ch === 6) return generateECG(t, hrBpm);
+            return 0;
+          };
+        } else {
+          const alphaStart = randBetween(1.0, 5.0);
+          const alphaEnd = Math.min(29.5, alphaStart + randBetween(18.5, 23.5));
+          caseLabel = "Stage W — Eyes-Closed Posterior Dominant Alpha";
+          rationale = `Occipital O2-M1 demonstrates ${alphaFreq.toFixed(1)} Hz Posterior Dominant Alpha Rhythm across ${((alphaEnd - alphaStart) / 30 * 100).toFixed(0)}% of the epoch. High tonic Chin1-Chin2 EMG tone and out-of-phase eye blinks on L-EOG and R-EOG confirm Wakefulness.`;
+          aasmRule = "AASM Rule 2.1: Stage W is scored when > 50% of the epoch contains occipital alpha rhythm (8–13 Hz).";
+          markers.push(
+            { ch: 2, tStart: alphaStart, tEnd: alphaEnd, label: `Alpha Rhythm (${alphaFreq.toFixed(1)} Hz, >50%)` },
+            { ch: 3, tStart: Math.max(0.5, blink1 - 0.6), tEnd: blink1 + 0.6, label: "L-EOG / R-EOG Conjugate Blink" }
+          );
+          pointEval = (ch, t) => {
+            if (ch === 2) {
+              const amp = (t >= alphaStart && t <= alphaEnd) ? 36 : 12;
+              return Math.sin(2 * Math.PI * alphaFreq * t) * amp + Math.sin(2 * Math.PI * 19 * t) * 5 + (Math.random() - 0.5) * 7;
+            }
+            if (ch === 1) return Math.sin(2 * Math.PI * alphaFreq * t) * 16 + Math.sin(2 * Math.PI * 21 * t) * 7 + (Math.random() - 0.5) * 6;
+            if (ch === 0) return Math.sin(2 * Math.PI * (alphaFreq - 0.3) * t) * 12 + (Math.random() - 0.5) * 7;
+            if (ch === 3 || ch === 4) {
+              let blink = 0;
+              const sign = ch === 3 ? 1 : -1;
+              if (Math.abs(t - blink1) < 0.3) blink = Math.sin((t - (blink1 - 0.3)) * Math.PI / 0.6) * 62 * sign;
+              if (Math.abs(t - blink2) < 0.3) blink = Math.sin((t - (blink2 - 0.3)) * Math.PI / 0.6) * 54 * sign;
+              return blink + (Math.random() - 0.5) * 6;
+            }
+            if (ch === 5) return (Math.random() - 0.5) * 30 + Math.sin(2 * Math.PI * 44 * t) * 8;
+            if (ch === 6) return generateECG(t, hrBpm);
+            return 0;
+          };
+        }
+      } else if (stage === 'N1') {
+        const thetaFreq = randBetween(4.5, 6.2);
+        const semStart = randBetween(2.0, 5.0);
+        const semEnd = semStart + randBetween(6.5, 10.5);
+        const semFreq = randBetween(0.22, 0.34);
+        const vTime = randBetween(13.5, 23.0);
+        caseLabel = "Stage N1 — Alpha Attenuation, LAMF Theta & SEMs";
+        rationale = `Occipital alpha drops out and is replaced by Low-Amplitude Mixed-Frequency (${thetaFreq.toFixed(1)} Hz theta) EEG for > 50% of the epoch. L-EOG and R-EOG display slow rolling eye movements (SEMs) at ${semStart.toFixed(1)}s–${semEnd.toFixed(1)}s, with a sharp Vertex Sharp Wave in C4-M1 at ${vTime.toFixed(1)}s.`;
+        aasmRule = "AASM Rule 2.2: Stage N1 is scored when alpha attenuates and LAMF (4–7 Hz) occupies > 50% of the epoch.";
+        markers.push(
+          { ch: 3, tStart: semStart, tEnd: semEnd, label: "L-EOG / R-EOG Slow Rolling Eye Movements" },
+          { ch: 1, tStart: vTime - 0.4, tEnd: vTime + 0.4, label: "Vertex Sharp Wave (<200 ms)" }
+        );
+        pointEval = (ch, t) => {
+          if (ch === 2) {
+            const briefAlpha = t < 3.5 ? Math.sin(2 * Math.PI * 9.5 * t) * 20 : 0;
+            return briefAlpha + Math.sin(2 * Math.PI * thetaFreq * t) * 17 + (Math.random() - 0.5) * 8;
+          }
+          if (ch === 1) {
+            let vWave = 0;
+            if (Math.abs(t - vTime) < 0.14) vWave = -Math.sin((t - (vTime - 0.14)) * Math.PI / 0.28) * 66;
+            return vWave + Math.sin(2 * Math.PI * thetaFreq * t) * 20 + (Math.random() - 0.5) * 8;
+          }
+          if (ch === 0) return Math.sin(2 * Math.PI * (thetaFreq - 0.3) * t) * 16 + (Math.random() - 0.5) * 8;
+          if (ch === 3 || ch === 4) {
+            const sign = ch === 3 ? 1 : -1;
+            const env = (t >= semStart && t <= semEnd) ? 1.0 : 0.25;
+            return Math.sin(2 * Math.PI * semFreq * t) * 44 * env * sign + (Math.random() - 0.5) * 6;
+          }
+          if (ch === 5) return (Math.random() - 0.5) * 14;
+          if (ch === 6) return generateECG(t, hrBpm);
+          return 0;
+        };
+      } else if (stage === 'N2') {
+        const spStart = randBetween(4.5, 11.5);
+        const spDur = randBetween(0.65, 1.05);
+        const spFreq = randBetween(12.2, 14.4);
+        const kStart = randBetween(16.0, 23.5);
+        const kDur = randBetween(0.75, 1.05);
+        caseLabel = "Stage N2 — Sleep Spindles & K-Complexes";
+        rationale = `Shows a distinct ${spFreq.toFixed(1)} Hz Sleep Spindle in C4-M1 (${spStart.toFixed(1)}s–${(spStart + spDur).toFixed(1)}s, duration ${spDur.toFixed(2)}s ≥ 0.50s) alongside a biphasic frontal K-Complex in F4-M1 at ${kStart.toFixed(1)}s (${kDur.toFixed(2)}s ≥ 0.50s). L-EOG and R-EOG show quiet background with minimal slow pickup (< 20% SWA).`;
+        aasmRule = "AASM Rule 2.3: Stage N2 is scored when >= 1 Sleep Spindle or K-Complex (>= 0.50 s) occurs without >= 20% slow waves.";
+        markers.push(
+          { ch: 1, tStart: spStart, tEnd: spStart + spDur, label: `Sleep Spindle (${spFreq.toFixed(1)} Hz, ${spDur.toFixed(2)}s)` },
+          { ch: 0, tStart: kStart, tEnd: kStart + kDur, label: `K-Complex (${kDur.toFixed(2)}s >= 0.5s)` }
+        );
+        pointEval = (ch, t) => {
+          let spindle = 0;
+          if (t >= spStart && t <= spStart + spDur) {
+            spindle = Math.sin(2 * Math.PI * spFreq * t) * 44 * Math.sin((t - spStart) * Math.PI / spDur);
+          }
+          let kComplex = 0;
+          if (t >= kStart && t <= kStart + kDur) {
+            const rel = t - kStart;
+            const split = kDur * 0.38;
+            kComplex = rel < split
+              ? -Math.sin(rel * Math.PI / split) * 86
+              : Math.sin((rel - split) * Math.PI / (kDur - split)) * 46;
+          }
+          if (ch === 1) return spindle + kComplex * 0.7 + Math.sin(2 * Math.PI * 5.8 * t) * 15 + (Math.random() - 0.5) * 6;
+          if (ch === 0) return kComplex + spindle * 0.55 + Math.sin(2 * Math.PI * 5.1 * t) * 17 + (Math.random() - 0.5) * 6;
+          if (ch === 2) return spindle * 0.3 + Math.sin(2 * Math.PI * 6.2 * t) * 13 + (Math.random() - 0.5) * 6;
+          if (ch === 3 || ch === 4) return kComplex * 0.18 + Math.sin(2 * Math.PI * 0.3 * t) * 5 + (Math.random() - 0.5) * 5;
+          if (ch === 5) return (Math.random() - 0.5) * 9;
+          if (ch === 6) return generateECG(t, hrBpm);
+          return 0;
+        };
+      } else if (stage === 'N3') {
+        const swaStart = randBetween(2.0, 8.0);
+        const swaDur = randBetween(7.2, 14.0);
+        const swaEnd = swaStart + swaDur;
+        const pct = ((swaDur / 30.0) * 100).toFixed(1);
+        const deltaFreq = randBetween(0.85, 1.35);
+        caseLabel = "Stage N3 — Slow Wave Sleep (>75 μV, ≥20%)";
+        rationale = `High-amplitude (> 75 μV), low-frequency (${deltaFreq.toFixed(2)} Hz) delta slow waves occupy ${swaDur.toFixed(1)}s (${pct}% ≥ 20% threshold) in F4-M1, with expected attenuated volume-conducted slow deflections in L-EOG and R-EOG.`;
+        aasmRule = "AASM Rule 2.4: Stage N3 requires >= 20% (>= 6.0 s) of the epoch to show 0.5–2.0 Hz delta waves > 75 μV peak-to-peak.";
+        markers.push(
+          { ch: 0, tStart: swaStart, tEnd: swaEnd, label: `SWA Delta (${swaDur.toFixed(1)}s = ${pct}% >= 20%, >75μV)` }
+        );
+        pointEval = (ch, t) => {
+          const active = (t >= swaStart && t <= swaEnd);
+          const delta = active
+            ? Math.sin(2 * Math.PI * deltaFreq * t) * 90 + Math.sin(2 * Math.PI * 0.65 * t) * 40
+            : Math.sin(2 * Math.PI * 5.6 * t) * 14;
+          if (ch === 0) return delta + (Math.random() - 0.5) * 6;
+          if (ch === 1) return delta * 0.76 + (Math.random() - 0.5) * 6;
+          if (ch === 2) return delta * 0.45 + (Math.random() - 0.5) * 6;
+          if (ch === 3 || ch === 4) return (active ? delta * 0.22 : 0) + (Math.random() - 0.5) * 4;
+          if (ch === 5) return (Math.random() - 0.5) * 6.5;
+          if (ch === 6) return generateECG(t, hrBpm);
+          return 0;
+        };
+      } else {
+        // Stage R (REM)
+        const sawStart = randBetween(4.5, 10.5);
+        const sawEnd = sawStart + randBetween(2.4, 3.6);
+        const remStart1 = randBetween(12.5, 16.5);
+        const remEnd1 = remStart1 + randBetween(3.0, 4.2);
+        const remStart2 = randBetween(21.5, 24.5);
+        const remEnd2 = remStart2 + randBetween(2.2, 3.2);
+        caseLabel = "Stage R — Phasic REM, Sawtooth Waves & EMG Atonia";
+        rationale = `Complete submental Chin1-Chin2 EMG atonia coexists with desynchronized LAMF EEG, 3 Hz Sawtooth Waves in C4-M1 (${sawStart.toFixed(1)}s–${sawEnd.toFixed(1)}s), and sharp conjugate out-of-phase Rapid Eye Movements on L-EOG and R-EOG.`;
+        aasmRule = "AASM Rule 2.5: Stage R requires simultaneous LAMF EEG (often sawtooth waves), lowest chin EMG atonia, and rapid eye movements.";
+        markers.push(
+          { ch: 1, tStart: sawStart, tEnd: sawEnd, label: "Sawtooth Waves (3 Hz)" },
+          { ch: 3, tStart: remStart1, tEnd: remEnd1, label: "Conjugate Rapid Eye Movements (L/R-EOG)" },
+          { ch: 5, tStart: 0.0, tEnd: 30.0, label: "Chin EMG Atonia (Flat Baseline)" }
+        );
+        pointEval = (ch, t) => {
+          if (ch === 1) {
+            let saw = 0;
+            if (t >= sawStart && t <= sawEnd) {
+              saw = (2 * ((t * 3.3) - Math.floor((t * 3.3) + 0.5))) * 32;
+            }
+            return saw + Math.sin(2 * Math.PI * 5.8 * t) * 15 + (Math.random() - 0.5) * 8;
+          }
+          if (ch === 0 || ch === 2) return Math.sin(2 * Math.PI * 6.1 * t) * 14 + (Math.random() - 0.5) * 8;
+          if (ch === 3 || ch === 4) {
+            const sign = ch === 3 ? 1 : -1;
+            let rem = 0;
+            if (t >= remStart1 && t <= remEnd1) rem = Math.sin(2 * Math.PI * 2.1 * t) * 76 * sign;
+            else if (t >= remStart2 && t <= remEnd2) rem = Math.sin(2 * Math.PI * 2.5 * t) * 68 * sign;
+            return rem + (Math.random() - 0.5) * 4.5;
+          }
+          if (ch === 5) return (Math.random() - 0.5) * 3.2;
+          if (ch === 6) return generateECG(t, hrBpm);
+          return 0;
+        };
+      }
+
+      // Pre-compute deterministic sample array (7 channels x 801 samples) so caliper drags remain jitter-free
+      const samples = CHANNELS.map((_, chIdx) => {
+        const arr = new Float32Array(SAMPLE_POINTS + 1);
+        for (let p = 0; p <= SAMPLE_POINTS; p++) {
+          const t = (p / SAMPLE_POINTS) * 30.0;
+          arr[p] = pointEval(chIdx, t);
+        }
+        return arr;
+      });
+
+      return { stage, caseLabel, rationale, aasmRule, markers, samples };
+    }
 
     /* =====================================================================
        2. APPLICATION STATE & CONTROLLER
        ===================================================================== */
-    let currentEpochIndex = 0;
-    let scoredStages = new Array(EPOCHS.length).fill(null);
+    let epochCounter = 1;
+    let currentEpoch = buildSyntheticEpoch('W');
+    let currentEpochScoredStage = null;
+    let totalScoredEpochs = 0;
     let caliperActive = false;
     let showClues = false;
 
@@ -2315,7 +1981,6 @@
 
     // Privacy-safe cookie-free analytics state (GoatCounter custom events)
     let sessionStartedTracked = false;
-    let studyCompletedTracked = false;
     let caliperTracked = false;
 
     function trackAnalyticsEvent(eventPath, eventTitle) {
@@ -2337,26 +2002,20 @@
     let caliperStart = null;
     let caliperEnd = null;
 
-    // Canvas elements
+    // Canvas & UI references
     const psgCanvas = document.getElementById('psgCanvas');
     const ctx = psgCanvas.getContext('2d');
-    const hypCanvas = document.getElementById('hypnogramCanvas');
-    const hypCtx = hypCanvas.getContext('2d');
-
-    // UI references
     const epochDisplayTag = document.getElementById('epochDisplayTag');
     const epochCaseTitle = document.getElementById('epochCaseTitle');
+    const regenerateEpochBtn = document.getElementById('regenerateEpochBtn');
     const toggleCaliperBtn = document.getElementById('toggleCaliperBtn');
     const toggleCluesBtn = document.getElementById('toggleCluesBtn');
-    const prevEpochBtn = document.getElementById('prevEpochBtn');
-    const nextEpochBtn = document.getElementById('nextEpochBtn');
     const caliperOverlay = document.getElementById('caliperOverlay');
     const feedbackCard = document.getElementById('feedbackCard');
 
     function init() {
       setupCanvasResolution();
       renderCurrentEpoch();
-      renderHypnogram();
       attachEventListeners();
       populateConfusionMatrixSim();
       initFeedbackPromptTimer();
@@ -2368,17 +2027,11 @@
       psgCanvas.width = rect.width * window.devicePixelRatio;
       psgCanvas.height = rect.height * window.devicePixelRatio;
       ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-
-      const hRect = hypCanvas.getBoundingClientRect();
-      hypCanvas.width = hRect.width * window.devicePixelRatio;
-      hypCanvas.height = hRect.height * window.devicePixelRatio;
-      hypCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
     }
 
     window.addEventListener('resize', () => {
       setupCanvasResolution();
       renderCurrentEpoch();
-      renderHypnogram();
       refreshTutorialTaskState();
     });
 
@@ -2404,7 +2057,6 @@
         ctx.lineTo(s * secWidth, H);
         ctx.stroke();
 
-        // Second Labels at major 5-second intervals
         if (s % 5 === 0) {
           ctx.fillStyle = '#64748b';
           ctx.font = '10px Georgia, serif';
@@ -2414,7 +2066,6 @@
 
       // 3. Render Channels
       const channelSpacing = H / CHANNELS.length;
-      const currentEpoch = EPOCHS[currentEpochIndex];
 
       CHANNELS.forEach((ch, idx) => {
         const centerY = (idx + 0.5) * channelSpacing;
@@ -2427,32 +2078,32 @@
         ctx.lineTo(W, centerY);
         ctx.stroke();
 
-        // Channel Label and Sensitivity Calibration
-        ctx.fillStyle = ch.color;
-        ctx.font = '700 11px Georgia, serif';
-        ctx.fillText(ch.name, 12, centerY - 14);
-
-        ctx.fillStyle = '#64748b';
-        ctx.font = '9px Georgia, serif';
-        ctx.fillText(`${ch.scale} μV`, 12, centerY - 3);
-
-        // Draw Waveform Signal (Sampled at ~600 points across 30 seconds)
+        // Draw Waveform Signal
+        const chSamples = currentEpoch.samples[idx];
         ctx.beginPath();
         ctx.lineWidth = 1.3;
         ctx.strokeStyle = ch.color;
 
-        const points = 800;
-        for (let p = 0; p <= points; p++) {
-          const t = (p / points) * 30.0;
-          const x = (t / 30.0) * W;
-          const val = currentEpoch.generator(idx, t);
-          // Scale to canvas pixels
-          const y = centerY - (val * (channelSpacing * 0.38) / ch.scale);
-
+        for (let p = 0; p <= SAMPLE_POINTS; p++) {
+          const x = (p / SAMPLE_POINTS) * W;
+          const y = centerY - (chSamples[p] * (channelSpacing * 0.38) / ch.scale);
           if (p === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
+
+        // Channel Label and Sensitivity Calibration (with crisp subtle white backdrop)
+        ctx.font = '700 11px Georgia, serif';
+        const nameWidth = ctx.measureText(ch.name).width;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.fillRect(8, centerY - 25, Math.max(nameWidth, 38) + 8, 24);
+
+        ctx.fillStyle = ch.color;
+        ctx.fillText(ch.name, 12, centerY - 14);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '9px Georgia, serif';
+        ctx.fillText(`${ch.scale} μV`, 12, centerY - 4);
 
         // 4. Highlight Markers (if toggled)
         if (showClues && currentEpoch.markers) {
@@ -2460,7 +2111,7 @@
             if (m.ch === idx) {
               const x1 = (m.tStart / 30.0) * W;
               const x2 = (m.tEnd / 30.0) * W;
-              const boxW = x2 - x1;
+              const boxW = Math.max(24, x2 - x1);
 
               ctx.fillStyle = 'rgba(250, 204, 21, 0.18)';
               ctx.fillRect(x1, centerY - channelSpacing * 0.45, boxW, channelSpacing * 0.9);
@@ -2492,7 +2143,6 @@
       const y1 = Math.min(caliperStart.y, caliperEnd.y);
       const y2 = Math.max(caliperStart.y, caliperEnd.y);
 
-      // Measurement Box (pastel light yellow fill + golden border)
       ctx.fillStyle = 'rgba(250, 204, 21, 0.24)';
       ctx.fillRect(x1, y1, x2 - x1, y2 - y1);
 
@@ -2502,15 +2152,12 @@
       ctx.strokeRect(x1, y1, x2 - x1, y2 - y1);
       ctx.setLineDash([]);
 
-      // Duration & Amplitude calculation
       const dt = ((x2 - x1) / W) * 30.0;
-      // Amplitude approximation based on active channel scale (~70 uV)
       const channelSpacing = H / CHANNELS.length;
       const dyPixels = y2 - y1;
       const dV = (dyPixels / (channelSpacing * 0.38)) * 70.0;
       const freq = dt > 0 ? (1.0 / dt).toFixed(1) : 0;
 
-      // Update overlay card
       document.getElementById('caliperDurationVal').textContent = `${dt.toFixed(2)} s`;
       document.getElementById('caliperAmpVal').textContent = `${dV.toFixed(1)} μV`;
       document.getElementById('caliperFreqVal').textContent = `${freq} Hz`;
@@ -2531,104 +2178,28 @@
     }
 
     /* =====================================================================
-       5. HYPNOGRAM STAIRCASE ENGINE
-       ===================================================================== */
-    function renderHypnogram() {
-      const rect = hypCanvas.getBoundingClientRect();
-      const W = rect.width;
-      const H = rect.height;
-
-      hypCtx.fillStyle = '#ffffff';
-      hypCtx.fillRect(0, 0, W, H);
-
-      const stages = ['W', 'R', 'N1', 'N2', 'N3'];
-      const stageY = {
-        'W': H * 0.15,
-        'R': H * 0.32,
-        'N1': H * 0.50,
-        'N2': H * 0.68,
-        'N3': H * 0.85
-      };
-
-      // Draw horizontal stage tracks
-      stages.forEach(st => {
-        hypCtx.beginPath();
-        hypCtx.strokeStyle = '#e2e8f0';
-        hypCtx.moveTo(40, stageY[st]);
-        hypCtx.lineTo(W - 10, stageY[st]);
-        hypCtx.stroke();
-
-        hypCtx.fillStyle = '#475569';
-        hypCtx.font = '700 10px Georgia, serif';
-        hypCtx.fillText(st, 12, stageY[st] + 3);
-      });
-
-      // Draw staircase for scored epochs
-      const stepW = (W - 50) / EPOCHS.length;
-      let prevX = 40;
-      let prevY = null;
-
-      hypCtx.beginPath();
-      hypCtx.lineWidth = 2.5;
-      hypCtx.strokeStyle = '#2563eb';
-
-      let scoredCount = 0;
-      let totalSleepEpochs = 0;
-
-      scoredStages.forEach((st, idx) => {
-        const x = 40 + (idx * stepW);
-        if (st) {
-          scoredCount++;
-          if (st !== 'W') totalSleepEpochs++;
-          const y = stageY[st];
-
-          if (prevY === null) {
-            hypCtx.moveTo(x, y);
-            hypCtx.lineTo(x + stepW, y);
-          } else {
-            hypCtx.lineTo(x, y);
-            hypCtx.lineTo(x + stepW, y);
-          }
-          prevY = y;
-        }
-      });
-      hypCtx.stroke();
-
-      // Update metrics
-      document.getElementById('hypnogramProgressLabel').textContent = `Scored: ${scoredCount} / ${EPOCHS.length} Epochs`;
-      const tstMinutes = (totalSleepEpochs * 0.5).toFixed(1);
-      document.getElementById('metricTST').textContent = `${tstMinutes} min`;
-      const se = scoredCount > 0 ? ((totalSleepEpochs / scoredCount) * 100).toFixed(1) : 0;
-      document.getElementById('metricSE').textContent = `${se}%`;
-    }
-
-    /* =====================================================================
-       6. CLINICAL SCORING & INTERACTION LOGIC
+       5. CLINICAL SCORING & REGENERATION LOGIC
        ===================================================================== */
     function scoreEpoch(selectedStage) {
-      const current = EPOCHS[currentEpochIndex];
-      const isCorrect = (selectedStage === current.stage);
-      const isFirstScoreForEpoch = (scoredStages[currentEpochIndex] === null);
-      scoredStages[currentEpochIndex] = selectedStage;
+      const isCorrect = (selectedStage === currentEpoch.stage);
+      const isFirstScoreForEpoch = (currentEpochScoredStage === null);
+      currentEpochScoredStage = selectedStage;
 
       if (isFirstScoreForEpoch) {
+        totalScoredEpochs += 1;
         if (!sessionStartedTracked) {
           sessionStartedTracked = true;
           trackAnalyticsEvent('psg-session-started', 'Simulated PSG Scoring Session Started');
         }
-        trackAnalyticsEvent(`psg-epoch-scored-${current.id}`, `Epoch ${current.id} (${current.stage}) Scored`);
-        if (!studyCompletedTracked && scoredStages.every(s => s !== null)) {
-          studyCompletedTracked = true;
-          trackAnalyticsEvent('psg-study-completed', 'All 8 Synthetic PSG Epochs Completed');
-        }
+        trackAnalyticsEvent(`psg-epoch-scored-${currentEpoch.stage}`, `Epoch (${currentEpoch.stage}) Scored`);
       }
 
-      // Update stage button styles
       document.querySelectorAll('.stage-btn').forEach(btn => {
         btn.classList.toggle('selected', btn.getAttribute('data-stage') === selectedStage);
       });
 
-      // Feedback card
+      epochCaseTitle.textContent = `Synthetic Epoch #${epochCounter} — Revealed: ${currentEpoch.caseLabel}`;
+
       feedbackCard.className = isCorrect ? "clinical-feedback-card visible" : "clinical-feedback-card visible incorrect";
       const banner = document.getElementById('feedbackBanner');
       const icon = document.getElementById('feedbackIcon');
@@ -2639,57 +2210,55 @@
       if (isCorrect) {
         banner.className = "feedback-banner correct";
         icon.textContent = "✔";
-        title.textContent = `Correct Diagnosis: Stage ${current.stage}`;
+        title.textContent = `Correct Diagnosis: Stage ${currentEpoch.stage}`;
       } else {
         banner.className = "feedback-banner incorrect";
         icon.textContent = "✕";
-        title.textContent = `Diagnostic Mismatch: Scored ${selectedStage} vs True ${current.stage}`;
+        title.textContent = `Diagnostic Mismatch: Scored ${selectedStage} vs True ${currentEpoch.stage}`;
       }
 
-      details.innerHTML = `<strong>Clinical Presentation:</strong> ${current.rationale}`;
-      rationale.textContent = current.aasmRule;
+      details.innerHTML = `<strong>Clinical Presentation:</strong> ${currentEpoch.rationale}`;
+      rationale.textContent = currentEpoch.aasmRule;
 
-      renderHypnogram();
       refreshTutorialTaskState();
     }
 
-    function switchEpoch(newIdx) {
-      if (newIdx < 0 || newIdx >= EPOCHS.length) return;
-      currentEpochIndex = newIdx;
-      epochDisplayTag.textContent = `EPOCH #${newIdx + 1} / ${EPOCHS.length}`;
-      epochCaseTitle.textContent = `Synthetic ${EPOCHS[newIdx].title}`;
+    function regenerateEpoch(forcedStage = null, fromUserClick = true) {
+      epochCounter += 1;
+      currentEpoch = buildSyntheticEpoch(forcedStage, currentEpoch.stage);
+      currentEpochScoredStage = null;
 
-      // Reset caliper
+      epochDisplayTag.textContent = `EPOCH #${epochCounter}`;
+      epochCaseTitle.textContent = `Synthetic 30-Second Epoch — Inspect channels & assign stage`;
+
       caliperStart = null;
       caliperEnd = null;
       lastCaliperMeasurement = { dt: 0, dV: 0 };
 
-      // Update button selection state
-      const existingScore = scoredStages[newIdx];
-      document.querySelectorAll('.stage-btn').forEach(btn => {
-        btn.classList.toggle('selected', btn.getAttribute('data-stage') === existingScore);
-      });
+      document.querySelectorAll('.stage-btn').forEach(btn => btn.classList.remove('selected'));
+      feedbackCard.className = "clinical-feedback-card";
 
-      if (existingScore) {
-        scoreEpoch(existingScore);
-      } else {
-        feedbackCard.className = "clinical-feedback-card";
+      if (fromUserClick) {
+        if (tutorialOpen && tutorialStepIndex === 3) {
+          regeneratedInTutorial = true;
+        }
+        trackAnalyticsEvent('regenerate-epoch', 'Synthetic Epoch Regenerated');
       }
 
       renderCurrentEpoch();
+      refreshTutorialTaskState();
     }
 
     /* =====================================================================
-       7. INTER-SCORER RELIABILITY (ISR) AUDIT SIMULATOR
+       6. INTER-SCORER RELIABILITY (ISR) AUDIT SIMULATOR
        ===================================================================== */
     function populateConfusionMatrixSim() {
-      // 5x5 Matrix: True Stages (W, N1, N2, N3, R) vs Scored Stages
       const matrix = [
-        [32, 2, 0, 0, 1],   // True Wake
-        [3, 24, 4, 0, 1],   // True N1
-        [0, 2, 85, 3, 1],   // True N2
-        [0, 0, 4, 38, 0],   // True N3
-        [1, 1, 1, 0, 42]    // True REM
+        [32, 2, 0, 0, 1],
+        [3, 24, 4, 0, 1],
+        [0, 2, 85, 3, 1],
+        [0, 0, 4, 38, 0],
+        [1, 1, 1, 0, 42]
       ];
 
       const stages = ['W', 'N1', 'N2', 'N3', 'REM'];
@@ -2725,10 +2294,9 @@
     }
 
     /* =====================================================================
-       8. EVENT LISTENERS & SHORTCUTS
+       7. EVENT LISTENERS & SHORTCUTS
        ===================================================================== */
     function attachEventListeners() {
-      // Keyboard shortcuts 1-5 for instant clinical staging (ignore input typing & modifier combos; allow Esc to close modals)
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           document.getElementById('guidelinesModal').classList.remove('open');
@@ -2745,38 +2313,21 @@
         else if (e.key === '3') scoreEpoch('N2');
         else if (e.key === '4') scoreEpoch('N3');
         else if (e.key === '5') scoreEpoch('R');
-        else if (e.key === 'ArrowRight') switchEpoch(currentEpochIndex + 1);
-        else if (e.key === 'ArrowLeft') switchEpoch(currentEpochIndex - 1);
+        else if (e.key.toLowerCase() === 'r') regenerateEpoch(null, true);
       });
 
-      // Stage Buttons
       document.querySelectorAll('.stage-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           scoreEpoch(btn.getAttribute('data-stage'));
         });
       });
 
-      // Epoch Navigation
-      prevEpochBtn.addEventListener('click', () => switchEpoch(currentEpochIndex - 1));
-      nextEpochBtn.addEventListener('click', () => switchEpoch(currentEpochIndex + 1));
+      regenerateEpochBtn.addEventListener('click', () => regenerateEpoch(null, true));
 
-      // Caliper Toggle
       toggleCaliperBtn.addEventListener('click', () => {
-        caliperActive = !caliperActive;
-        toggleCaliperBtn.classList.toggle('active', caliperActive);
-        toggleCaliperBtn.innerHTML = caliperActive 
-          ? `📐 Digital Caliper: ON` 
-          : `📐 Digital Caliper: OFF`;
-        psgCanvas.classList.toggle('caliper-mode', caliperActive);
-        caliperOverlay.classList.toggle('visible', caliperActive);
-        if (!caliperActive) {
-          caliperStart = null;
-          caliperEnd = null;
-          renderCurrentEpoch();
-        }
+        setCaliperEnabled(!caliperActive);
       });
 
-      // Clues Toggle
       toggleCluesBtn.addEventListener('click', () => {
         showClues = !showClues;
         toggleCluesBtn.classList.toggle('active', showClues);
@@ -2785,7 +2336,6 @@
         refreshTutorialTaskState();
       });
 
-      // Canvas Mouse Drag for Caliper
       psgCanvas.addEventListener('mousedown', (e) => {
         if (!caliperActive) return;
         const rect = psgCanvas.getBoundingClientRect();
@@ -2809,61 +2359,18 @@
             caliperTracked = true;
             trackAnalyticsEvent('caliper-measured', 'Digital Caliper Measurement Performed');
           }
-          if (currentEpochIndex === 3 && lastCaliperMeasurement.dt >= 0.50) {
-            caliperVerifiedSteps.step3 = true;
-          }
-          if (currentEpochIndex === 6 && lastCaliperMeasurement.dV > 75) {
-            caliperVerifiedSteps.step4 = true;
+          if (currentEpoch.stage === 'N2' && lastCaliperMeasurement.dt >= 0.50) {
+            caliperVerifiedInTutorial = true;
+          } else if (currentEpoch.stage === 'N3' && lastCaliperMeasurement.dV > 75) {
+            caliperVerifiedInTutorial = true;
           }
           refreshTutorialTaskState();
         }
       });
 
-      // Tab Switching
       document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(tabBtn => {
         tabBtn.addEventListener('click', () => {
-          document.querySelectorAll('.nav-tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
-          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-
-          tabBtn.classList.add('active');
-          const targetId = tabBtn.getAttribute('data-tab');
-          document.getElementById(targetId).classList.add('active');
-
-          if (targetId === 'tab-scoring') {
-            setupCanvasResolution();
-            renderCurrentEpoch();
-            renderHypnogram();
-          }
-        });
-      });
-
-      // 10-20 Scalp Node Selection
-      const electrodeMeta = {
-        'Fp1': { lobe: 'FRONTAL POLAR (LEFT)', desc: 'Detects vertical eye movement artifacts (Bell\'s phenomenon) and high-amplitude frontal delta activity.' },
-        'Fp2': { lobe: 'FRONTAL POLAR (RIGHT)', desc: 'Paired with Fp1 for monitoring anterior slow rhythms and orbital artifact discrimination.' },
-        'F3': { lobe: 'FRONTAL REGION (LEFT)', desc: 'Key channel for observing high-amplitude K-complexes and frontal slow wave sleep.' },
-        'F4': { lobe: 'FRONTAL REGION (RIGHT)', desc: 'AASM standard frontal exploration channel (F4-M1) for evaluating delta waves in Stage N3.' },
-        'C3': { lobe: 'CENTRAL REGION (LEFT)', desc: 'Central sensorimotor cortex. Primary channel for Vertex Sharp Waves and Sleep Spindles.' },
-        'C4': { lobe: 'CENTRAL REGION (RIGHT)', desc: 'AASM standard central lead (C4-M1). Gold standard for scoring sleep spindles (11–16 Hz) in Stage N2.' },
-        'O1': { lobe: 'OCCIPITAL REGION (LEFT)', desc: 'Visual cortex. Records Posterior Dominant Alpha Rhythm (8–13 Hz) during relaxed wakefulness with eyes closed.' },
-        'O2': { lobe: 'OCCIPITAL REGION (RIGHT)', desc: 'AASM standard occipital channel (O2-M1) for Stage Wake diagnosis.' },
-        'M1': { lobe: 'LEFT MASTOID REFERENCE', desc: 'Electrically neutral bone behind left ear. Serves as reference for right-sided electrodes.' },
-        'M2': { lobe: 'RIGHT MASTOID REFERENCE', desc: 'Reference electrode for contralateral left-sided explorations (e.g., C3-M2).' }
-      };
-
-      document.querySelectorAll('.scalp-node').forEach(node => {
-        node.addEventListener('click', () => {
-          document.querySelectorAll('.scalp-node').forEach(n => n.classList.remove('active'));
-          node.classList.add('active');
-
-          const elName = node.getAttribute('data-electrode');
-          const meta = electrodeMeta[elName] || { lobe: 'CORTICAL LEAD', desc: 'Standard 10-20 electrophysiological exploration site.' };
-
-          document.getElementById('electrodeTitle').textContent = `Electrode Site: ${elName}`;
-          document.getElementById('electrodeLobeBadge').textContent = meta.lobe;
-          document.getElementById('electrodeDesc').textContent = meta.desc;
-          scalpClickedInTutorial = true;
-          refreshTutorialTaskState();
+          activateAppTab(tabBtn.getAttribute('data-tab'));
         });
       });
 
@@ -2891,7 +2398,6 @@
         if (e.target === methodologyModal) methodologyModal.classList.remove('open');
       });
 
-      // Simulated ISR Audit
       document.getElementById('runISRAuditBtn').addEventListener('click', () => {
         populateConfusionMatrixSim();
         trackAnalyticsEvent('isr-audit-run', 'Simulated Lab ISR Audit Executed');
@@ -2905,116 +2411,87 @@
     }
 
     /* =====================================================================
-       8B. INTERACTIVE STUDY TUTORIAL & ISR WALKTHROUGH ENGINE
+       8. INTERACTIVE STUDY TUTORIAL & ISR WALKTHROUGH ENGINE
        ===================================================================== */
     let tutorialStepIndex = 0;
     let highestUnlockedStepIndex = 0;
     let tutorialOpen = false;
     let lastCaliperMeasurement = { dt: 0, dV: 0 };
-    const caliperVerifiedSteps = { step3: false, step4: false };
+    let caliperVerifiedInTutorial = false;
+    let regeneratedInTutorial = false;
+    let step4ScoredAfterRegen = false;
     let isrAuditTriggeredInTutorial = false;
-    let scalpClickedInTutorial = false;
 
     const TUTORIAL_STEPS = [
       {
-        title: "Step 1: Telemetry & 7-Channel Scan Order",
-        targetSelector: ".telemetry-bar",
-        secondarySelector: ".oscilloscope-panel",
+        title: "Step 1: 7-Channel Scan Order (EEG, L-EOG, R-EOG, EMG)",
+        targetSelector: ".oscilloscope-panel",
         actionSelectors: ["#toggleCluesBtn"],
         tab: "tab-scoring",
-        epochIdx: 0,
+        forcedStage: "W",
         caliper: false,
-        taskLabel: "Try it: Click 'Show Waveform Markers' above Epoch #1",
+        taskLabel: "Try it: Click 'Show Waveform Markers' to highlight features",
         isComplete: () => showClues,
-        how: "Inspect the top telemetry strip (30.0s window, 10 mm/s paper speed, 60 Hz Notch, EEG 0.3–35 Hz / EMG 10–100 Hz filters), then scan the 7 traces top-to-bottom: Frontal (F4-M1), Central (C4-M1), Occipital (O2-M1), Eyes (E1-M2, E2-M2), Chin EMG, and ECG Lead II.",
-        defs: "<strong>Epoch:</strong> Standardized 30-second sleep scoring page.<br><strong>Notch 60 Hz:</strong> Strips wall-outlet power hum.<br><strong>EOG (E1/E2):</strong> Opposite-mastoid eye leads producing mirror deflections for true eye movements.<br><strong>Chin EMG:</strong> Submental muscle tone indicator.",
-        doctor: "In a hospital PSG, the sleep physician checks impedance (&lt; 5 kΩ) and filters first, then reviews backup contralateral leads (F3-M2, C3-M2, O1-M2) plus respiratory/SpO2 channels.",
-        isr: "Always scan in fixed clinical order: <strong>Chin EMG &rarr; EOG &rarr; O2/C4/F4 EEG</strong>. Misreading one channel without checking the others is a primary cause of ISR discordance."
+        how: "Scan the 7 PSG channels top-to-bottom: Frontal (F4-M1), Central (C4-M1), Occipital (O2-M1), Left &amp; Right Eyes (<strong>L-EOG [E1-M2]</strong>, <strong>R-EOG [E2-M2]</strong>), Chin EMG, and ECG Lead II. Click <strong>Show Waveform Markers</strong> to inspect this Wake epoch.",
+        defs: "<strong>Epoch:</strong> Standardized 30-second sleep scoring page.<br><strong>L-EOG / R-EOG:</strong> Left &amp; Right eye leads referenced to M2 so real eye blinks deflect in opposite directions.<br><strong>Chin EMG:</strong> Submental muscle tone indicator.",
+        doctor: "In a hospital PSG, the sleep physician checks Chin EMG tone, L-EOG/R-EOG eye movements, and occipital/central/frontal EEG together before reviewing respiratory or SpO2 leads.",
+        isr: "Always scan in fixed clinical order: <strong>Chin EMG &rarr; L-EOG &amp; R-EOG &rarr; O2/C4/F4 EEG</strong>. Judging one lead without checking the others is a leading cause of ISR discordance."
       },
       {
-        title: "Step 2: Wake vs. N1 Boundary (Epoch #2)",
+        title: "Step 2: Score Wake vs. N1 Transition",
         targetSelector: ".oscilloscope-panel",
         actionSelectors: [".scoring-cockpit", ".stage-btn[data-stage='N1']"],
         tab: "tab-scoring",
-        epochIdx: 1,
+        forcedStage: "N1",
         caliper: false,
-        taskLabel: "Try it: Score Epoch #2 as [2] Stage N1 below",
-        isComplete: () => scoredStages[1] === "N1",
-        how: "Compare Epoch #1 (steady 10 Hz Alpha in O2-M1) with Epoch #2: occipital alpha drops out into 4–7 Hz theta, slow rolling eye movements appear on E1/E2, and a Vertex Sharp Wave spikes in C4-M1 at 14.2s. Click <strong>Stage N1</strong> (or press 2).",
-        defs: "<strong>Alpha Rhythm (8–13 Hz):</strong> Eyes-closed Wake rhythm in O2-M1.<br><strong>LAMF (4–7 Hz):</strong> Low-Amplitude Mixed-Frequency theta replacing alpha in N1.<br><strong>SEMs:</strong> Slow Rolling Eye Movements (&lt; 0.5 Hz).<br><strong>Vertex Wave:</strong> Sharp central spike (&lt; 200 ms).",
-        doctor: "Doctors carefully audit the first Wake-to-N1 epoch to establish exact Sleep Onset Latency and exclude medication or drowsiness artifacts.",
-        isr: "<strong>W &harr; N1 is the #1 ISR error in sleep labs.</strong> AASM rules require <strong>&gt; 50% (&gt; 15 s)</strong> alpha dropout for N1; guessing without timing the 15s midpoint drops lab concordance."
+        taskLabel: "Try it: Score this drowsy epoch as [2] Stage N1 below",
+        isComplete: () => currentEpochScoredStage === "N1",
+        how: "Notice occipital alpha has dropped out into 4–7 Hz theta, slow rolling eye movements appear in <strong>L-EOG &amp; R-EOG</strong>, and a sharp Vertex Wave spikes in C4-M1. Assign <strong>[2] Stage N1</strong> in the AASM Diagnostic Stage Assignment panel below.",
+        defs: "<strong>Alpha Rhythm (8–13 Hz):</strong> Eyes-closed Wake rhythm in O2-M1.<br><strong>LAMF (4–7 Hz):</strong> Low-Amplitude Mixed-Frequency theta replacing alpha in N1.<br><strong>SEMs:</strong> Slow Rolling Eye Movements (&lt; 0.5 Hz) on L-EOG / R-EOG.",
+        doctor: "Doctors carefully audit the Wake-to-N1 boundary to verify Sleep Onset Latency and rule out drowsy artifacts.",
+        isr: "<strong>W &harr; N1 is the #1 ISR error in sleep labs.</strong> AASM rules require <strong>&gt; 50% (&gt; 15 s)</strong> alpha attenuation for N1; guessing without checking O2-M1 coverage lowers concordance."
       },
       {
-        title: "Step 3: Digital Caliper ≥ 0.50 s Rule (Epoch #4)",
+        title: "Step 3: Digital Caliper ≥ 0.50 s Rule (Stage N2)",
         targetSelector: ".oscilloscope-panel",
         actionSelectors: [".canvas-viewport-wrapper", ".scoring-cockpit", ".stage-btn[data-stage='N2']"],
         tab: "tab-scoring",
-        epochIdx: 3,
+        forcedStage: "N2",
         caliper: true,
-        taskLabel: "Try it: Measure &ge; 0.50 s spindle on C4-M1 &amp; score [3] N2",
-        isComplete: () => (caliperVerifiedSteps.step3 || lastCaliperMeasurement.dt >= 0.50) && scoredStages[3] === "N2",
-        how: "Digital Caliper is now ON! Drag a box across the 14 Hz burst on <strong>C4-M1 (11.2s–11.9s)</strong> until the top-right readout turns green (<strong>&ge; 0.50 s</strong>), then assign <strong>[3] Stage N2</strong>.",
-        defs: "<strong>Sleep Spindle (11–16 Hz):</strong> Waxing-and-waning central burst lasting <strong>&ge; 0.50 s</strong>.<br><strong>K-Complex:</strong> Frontal sharp negative + slow positive wave lasting <strong>&ge; 0.50 s</strong> (see Epoch #3 at 17.5s).",
-        doctor: "Interpreting physicians expect technologists to measure borderline bursts with digital calipers before diagnosing Stage N2 sleep onset.",
-        isr: "<strong>Never eyeball borderline spindles.</strong> ISR benchmarks strictly reject bursts &lt; 0.50 s; caliper verification eliminates N1 &harr; N2 boundary drift."
+        taskLabel: "Try it: Drag caliper (&ge; 0.50 s) on C4-M1 spindle &amp; score [3] N2",
+        isComplete: () => (caliperVerifiedInTutorial || lastCaliperMeasurement.dt >= 0.50) && currentEpochScoredStage === "N2",
+        how: "Digital Caliper is ON! Drag across the <strong>Sleep Spindle on C4-M1</strong> (or K-Complex on F4-M1) until Duration turns green (<strong>&ge; 0.50 s</strong>), then score <strong>[3] Stage N2</strong> below.",
+        defs: "<strong>Sleep Spindle (11–16 Hz):</strong> Waxing-and-waning central burst lasting <strong>&ge; 0.50 s</strong>.<br><strong>K-Complex:</strong> Frontal sharp negative + slow positive wave lasting <strong>&ge; 0.50 s</strong>.",
+        doctor: "Interpreting physicians expect technologists to verify borderline bursts with digital calipers before signing off on Stage N2.",
+        isr: "<strong>Never eyeball borderline spindles.</strong> ISR gold standards strictly reject bursts &lt; 0.50 s; caliper verification eliminates N1 &harr; N2 boundary drift."
       },
       {
-        title: "Step 4: N3 Slow Wave 20% / > 75 μV Rule (Epoch #7)",
+        title: "Step 4: Practice Fresh Epochs With ↻ Regenerate",
         targetSelector: ".oscilloscope-panel",
-        actionSelectors: [".canvas-viewport-wrapper", ".scoring-cockpit", ".stage-btn[data-stage='N3']"],
+        actionSelectors: ["#regenerateEpochBtn", ".scoring-cockpit"],
         tab: "tab-scoring",
-        epochIdx: 6,
-        caliper: true,
-        taskLabel: "Try it: Measure &gt; 75 &mu;V delta waves on F4-M1 &amp; score [4] N3",
-        isComplete: () => (caliperVerifiedSteps.step4 || lastCaliperMeasurement.dV > 75) && scoredStages[6] === "N3",
-        how: "Drag the Digital Caliper vertically &amp; horizontally across the large slow waves on <strong>F4-M1 (5.0s–11.8s)</strong> to confirm peak-to-peak height <strong>&gt; 75 &mu;V</strong> and duration <strong>&ge; 6.0 s (22.6%)</strong>, then score <strong>[4] Stage N3</strong>.",
-        defs: "<strong>Slow Wave Activity (SWA):</strong> 0.5–2.0 Hz delta waves with peak-to-peak amplitude <strong>&gt; 75 &mu;V</strong> in frontal F4-M1.<br><strong>20% Rule:</strong> Must cover <strong>&ge; 6.0 s</strong> cumulative out of 30 s.",
-        doctor: "Physicians verify frontal voltage calibration because slow waves diminish naturally with age and can be mimicked by sweat or eye-blink artifacts.",
-        isr: "<strong>N2 &harr; N3 drift</strong> occurs when scorers guess wave height instead of confirming <strong>&gt; 75 &mu;V</strong> and summing <strong>&ge; 6.0 s</strong>."
-      },
-      {
-        title: "Step 5: Stage REM Triad & Live Hypnogram (Epoch #6)",
-        targetSelector: ".analytics-grid",
-        secondarySelector: ".oscilloscope-panel",
-        actionSelectors: [".scoring-cockpit", ".stage-btn[data-stage='R']"],
-        tab: "tab-scoring",
-        epochIdx: 5,
+        forcedStage: null,
         caliper: false,
-        taskLabel: "Try it: Score Epoch #6 as [5] Stage REM &amp; check Hypnogram",
-        isComplete: () => scoredStages[5] === "R",
-        how: "On Epoch #6, confirm flat <strong>Chin1-Chin2</strong> atonia + conjugate <strong>E1/E2 REM bursts</strong> (14–17.5s) + 3 Hz sawtooth waves. Score <strong>[5] Stage REM</strong>, then inspect your Live Hypnogram and TRT / TST / SE % below.",
-        defs: "<strong>Atonia:</strong> Lowest chin EMG tone of the recording.<br><strong>TRT:</strong> Total Recording Time (4.0 min).<br><strong>TST:</strong> Total Sleep Time (N1+N2+N3+REM).<br><strong>SE %:</strong> (TST / Scored Time) &times; 100.",
-        doctor: "Doctors read the whole-night hypnogram for 90–110 min sleep cycles, REM latency, and REM Sleep Behavior Disorder (loss of chin atonia).",
-        isr: "All 3 REM criteria must align; mis-scoring Wake or N1 systematically distorts <strong>TST</strong> and <strong>Sleep Efficiency %</strong> on clinical reports."
+        taskLabel: "Try it: Click '↻ Regenerate' &amp; score the new randomized epoch",
+        isComplete: () => regeneratedInTutorial && currentEpochScoredStage !== null,
+        how: "Click <strong>↻ Regenerate</strong> (or press <strong>R</strong>) to synthesize a brand-new randomized 30-second epoch (W, N1, N2, N3, or R) with fresh L-EOG, R-EOG, EEG, and EMG patterns, then score it below to reveal the diagnosis.",
+        defs: "<strong>Stage N3:</strong> &ge; 20% (&ge; 6.0 s) slow delta waves (&gt; 75 &mu;V).<br><strong>Stage R:</strong> LAMF/sawtooth EEG + Chin EMG atonia + conjugate rapid eye movements on L-EOG &amp; R-EOG.",
+        doctor: "Clinicians build pattern recognition across hundreds of varied patients rather than memorizing fixed slides.",
+        isr: "Practicing blinded randomized epochs builds real-world consistency before formal monthly AASM ISR proficiency testing."
       },
       {
-        title: "Step 6: Auditing ISR & Cohen's Kappa (Lab QA Tab)",
+        title: "Step 5: Auditing ISR & Cohen's Kappa (Lab QA Tab)",
         targetSelector: ".isr-audit-grid",
         actionSelectors: ["#runISRAuditBtn"],
         tab: "tab-qa",
-        epochIdx: null,
+        forcedStage: null,
         caliper: false,
         taskLabel: "Try it: Click 'Run Simulated Laboratory Audit'",
         isComplete: () => isrAuditTriggeredInTutorial,
-        how: "Examine the <strong>Cohen's Kappa (&kappa; = 0.884)</strong> card, scan the 5&times;5 <strong>Diagnostic Confusion Matrix</strong> (green diagonals = matches; pink off-diagonals = boundary errors), read the Remediation Finding, and click <strong>Run Simulated Laboratory Audit</strong>.",
-        defs: "<strong>Cohen's Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>)/(1 &minus; P<sub>e</sub>)):</strong> Agreement adjusted for chance (&gt; 0.80 = clinical compliance).<br><strong>Confusion Matrix:</strong> Maps True Gold Standard vs. Technician score.",
-        doctor: "The Sleep Center Medical Director conducts monthly/quarterly AASM ISR audits and prescribes targeted retraining wherever stage concordance drops.",
-        isr: "Accredited labs target <strong>&ge; 85% overall agreement</strong> (&kappa; &gt; 0.80) and must remediate specific drift (most often N1 vs. W and N2 vs. N3)."
-      },
-      {
-        title: "Step 7: 10-20 Electrode Anatomy & Phase Reversals",
-        targetSelector: ".scalp-view-container",
-        actionSelectors: [".scalp-svg-wrapper"],
-        tab: "tab-montage",
-        epochIdx: null,
-        caliper: false,
-        taskLabel: "Try it: Click any electrode (C4, F4, O2, M1) on the scalp map",
-        isComplete: () => scalpClickedInTutorial,
-        how: "Click any electrode dot on the 2D International 10-20 scalp map to review its cortical lobe and PSG role, then compare <strong>Referential (AASM)</strong> vs. <strong>Bipolar</strong> montages on the right.",
-        defs: "<strong>10-20 System:</strong> Electrode spacing at 10%/20% distances from Nasion to Inion (odd = left, even = right).<br><strong>Phase Reversal:</strong> Opposite channel deflections pointing toward a shared electrode (e.g. C3) localizing a spike.",
-        doctor: "Neurologists score sleep in Referential montage (high amplitude) and flip to Bipolar ('Double Banana') to distinguish nocturnal seizures from benign vertex waves.",
-        isr: "Accurate 10-20 lead placement prevents eye-blink bleed into frontal leads and avoids false arousal or N2 scoring from electrode pop artifacts."
+        how: "Inspect <strong>Cohen's Kappa (&kappa; = 0.884)</strong>, review the 5&times;5 <strong>Diagnostic Confusion Matrix</strong> (green diagonals = matches; pink off-diagonals = boundary errors), read the Quality Manager Remediation Finding, and click <strong>Run Simulated Laboratory Audit</strong>.",
+        defs: "<strong>Cohen's Kappa (&kappa; = (P<sub>o</sub> &minus; P<sub>e</sub>)/(1 &minus; P<sub>e</sub>)):</strong> Chance-adjusted inter-rater agreement (&gt; 0.80 = clinical compliance).<br><strong>Confusion Matrix:</strong> True Gold Standard vs. Technician scores.",
+        doctor: "The Medical Director runs monthly AASM ISR audits and assigns targeted retraining wherever stage concordance drops.",
+        isr: "Accredited labs target <strong>&ge; 85% overall agreement</strong> (&kappa; &gt; 0.80) and must remediate specific boundary errors (most commonly N1 vs. W and N2 vs. N3)."
       }
     ];
 
@@ -3037,7 +2514,6 @@
       if (tabId === 'tab-scoring') {
         setupCanvasResolution();
         renderCurrentEpoch();
-        renderHypnogram();
       }
     }
 
@@ -3092,8 +2568,8 @@
       const step = TUTORIAL_STEPS[tutorialStepIndex];
 
       activateAppTab(step.tab);
-      if (step.epochIdx !== null && step.epochIdx !== currentEpochIndex) {
-        switchEpoch(step.epochIdx);
+      if (step.forcedStage && currentEpoch.stage !== step.forcedStage) {
+        regenerateEpoch(step.forcedStage, false);
       }
       setCaliperEnabled(Boolean(step.caliper));
 
@@ -3141,7 +2617,6 @@
       renderTutorialStep(startIdx, skipScroll);
       setupCanvasResolution();
       renderCurrentEpoch();
-      renderHypnogram();
       trackAnalyticsEvent('tutorial-started', 'Interactive ISR Study Tutorial Opened');
     }
 
@@ -3152,7 +2627,6 @@
       clearTutorialSpotlights();
       setupCanvasResolution();
       renderCurrentEpoch();
-      renderHypnogram();
     }
 
     function setupTutorialHandlers() {
@@ -3179,7 +2653,6 @@
         document.body.classList.toggle('tutorial-dock-left', isLeft);
         setupCanvasResolution();
         renderCurrentEpoch();
-        renderHypnogram();
       });
       document.getElementById('prevTutorialBtn').addEventListener('click', () => {
         if (tutorialStepIndex > 0) renderTutorialStep(tutorialStepIndex - 1);
@@ -3189,7 +2662,7 @@
         if (tutorialStepIndex < TUTORIAL_STEPS.length - 1) {
           renderTutorialStep(tutorialStepIndex + 1);
         } else {
-          trackAnalyticsEvent('tutorial-completed', 'Completed All 7 Study Tutorial Steps');
+          trackAnalyticsEvent('tutorial-completed', 'Completed All 5 Study Tutorial Steps');
           closeTutorial();
         }
       });
@@ -3278,7 +2751,6 @@
         if (e.target === feedbackModal) closeFeedback();
       });
 
-      // Interactive 1-5 Star Rating
       document.querySelectorAll('#starRatingRow .star-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedFeedbackRating = Number(btn.getAttribute('data-rating')) || 5;
@@ -3296,7 +2768,6 @@
         const contact = document.getElementById('fbContact').value.trim();
         const message = document.getElementById('fbMessage').value.trim();
         const quoteConsent = document.getElementById('fbQuoteConsent').checked;
-        const scoredCount = scoredStages.filter(Boolean).length;
 
         if (!message) return;
 
@@ -3307,8 +2778,8 @@
           rating: `${selectedFeedbackRating}/5`,
           contact: contact || "Anonymous",
           quote_consent: quoteConsent ? "Yes" : "No",
-          active_epoch: `Epoch #${currentEpochIndex + 1} (${EPOCHS[currentEpochIndex].stage})`,
-          epochs_scored_count: scoredCount,
+          active_epoch: `Epoch #${epochCounter} (${currentEpoch.stage})`,
+          epochs_scored_count: totalScoredEpochs,
           message
         };
 
@@ -3358,7 +2829,7 @@
             `Role: ${role}`,
             `Category: ${category}`,
             `Rating: ${selectedFeedbackRating}/5`,
-            `Active Context: Epoch #${currentEpochIndex + 1} (${EPOCHS[currentEpochIndex].stage}), ${scoredCount}/8 epochs scored`,
+            `Active Context: Epoch #${epochCounter} (${currentEpoch.stage}), ${totalScoredEpochs} epochs scored`,
             `Consent to quote anonymously: ${quoteConsent ? 'Yes' : 'No'}`,
             contact ? `Contact: ${contact}` : null,
             ``,
