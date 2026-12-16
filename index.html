@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NeuroEpoch | Clinical AASM 30-Second Polysomnography & Quality Assurance Lab</title>
+  <title>Epochly | Clinical AASM 30-Second Polysomnography & Quality Assurance Lab</title>
   <meta name="description" content="Clinical electrophysiology 30-second epoch sleep staging simulator, digital caliper measurement tool, and laboratory quality assurance inter-scorer reliability platform aligned with UNC NDSS student learning outcomes.">
   <style>
     :root {
@@ -1486,7 +1486,7 @@
         </svg>
       </div>
       <div class="brand-title">
-        <h1>NeuroEpoch <span class="highlight">PSG Lab</span></h1>
+        <h1>Epochly <span class="highlight">PSG Lab</span></h1>
         <p>AASM 30s Polysomnography & Quality Assurance Workstation</p>
       </div>
     </div>
@@ -1555,7 +1555,7 @@
         <div class="welcome-kicker">
           AASM INTER-SCORER RELIABILITY (ISR) STUDY TOOL &middot; SYNTHETIC / ZERO PHI
         </div>
-        <h2>Welcome to NeuroEpoch PSG Lab</h2>
+        <h2>Welcome to Epochly PSG Lab</h2>
         <p class="welcome-hero-lead">
           An interactive clinical sleep-study simulator for students and sleep technologists preparing for the <strong>AASM Inter-Scorer Reliability (ISR)</strong> test—covering sleep stages (<code>W, N1, N2, N3, R</code>), arousals, PLMs, and respiratory events with digital calipers and step-by-step guidance.
         </p>
@@ -1890,7 +1890,7 @@
     <div class="modal-window">
       <div class="modal-header">
         <h3 style="font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; gap: 8px;">
-          🔬 About NeuroEpoch &amp; Clinical Methodology
+          🔬 About Epochly &amp; Clinical Methodology
         </h3>
         <button class="btn-icon" id="closeMethodologyBtn">✕ Close</button>
       </div>
@@ -1898,7 +1898,7 @@
 
         <div class="guideline-card" style="border-left: 4px solid var(--amber);">
           <h4 style="color: var(--amber);">Synthetic Educational Data &amp; HIPAA Compliance</h4>
-          <p>All polysomnography (PSG) tracings (F4-M1, C4-M1, O2-M1, L-EOG [E1-M2], R-EOG [E2-M2], Chin1-Chin2, ECG Lead II) and laboratory QA confusion matrices in NeuroEpoch are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
+          <p>All polysomnography (PSG) tracings (F4-M1, C4-M1, O2-M1, L-EOG [E1-M2], R-EOG [E2-M2], Chin1-Chin2, ECG Lead II) and laboratory QA confusion matrices in Epochly are <strong>algorithmically synthesized educational epochs</strong> mathematically modeled to American Academy of Sleep Medicine (AASM) waveform morphologies. <strong>No real patient data or Protected Health Information (PHI)</strong> is stored, processed, or transmitted—ensuring full HIPAA compliance for open clinical education.</p>
         </div>
 
         <div class="methodology-grid">
@@ -1942,7 +1942,7 @@
       </div>
       <div class="modal-body">
         <p style="font-size: 0.83rem; color: var(--text-muted);" id="feedbackIntroText">
-          Help shape NeuroEpoch for future sleep science learners and clinical educators. Takes 30 seconds — zero patient data or PHI.
+          Help shape Epochly for future sleep science learners and clinical educators. Takes 30 seconds — zero patient data or PHI.
         </p>
 
         <form class="feedback-form" id="feedbackForm">
@@ -3594,10 +3594,10 @@
       const intro = document.getElementById('feedbackIntroText');
       if (isAutoPrompt) {
         feedbackAutoShownThisSession = true;
-        intro.textContent = "You have been exploring NeuroEpoch for 2 minutes! Quick feedback on the synthetic waveforms, calipers, or AASM rules helps improve the tool for future learners.";
+        intro.textContent = "You have been exploring Epochly for 2 minutes! Quick feedback on the synthetic waveforms, calipers, or AASM rules helps improve the tool for future learners.";
         trackAnalyticsEvent('feedback-2min-autoprompt', '2-Minute Active Session Feedback Prompt Shown');
       } else {
-        intro.textContent = "Help shape NeuroEpoch for future sleep science learners and clinical educators. Takes 30 seconds — zero patient data or PHI.";
+        intro.textContent = "Help shape Epochly for future sleep science learners and clinical educators. Takes 30 seconds — zero patient data or PHI.";
       }
       modal.classList.add('open');
     }
@@ -3671,7 +3671,7 @@
         if (!role || !category || !selectedFeedbackRating) return;
 
         const payload = {
-          subject: `[NeuroEpoch Feedback] ${category} (${selectedFeedbackRating}/5) - ${role}`,
+          subject: `[Epochly Feedback] ${category} (${selectedFeedbackRating}/5) - ${role}`,
           role,
           category,
           rating: `${selectedFeedbackRating}/5`,

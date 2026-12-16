@@ -22,4 +22,4 @@ Describe what you observed, what you expected based on AASM criteria or clinical
 
 
 ### Reviewer Context (Optional)
-*(e.g., RPSGT / Sleep Technologist, NDSS / Pre-Med Student, Neurologist, Educator — helps improve NeuroEpoch for learners!)*
+*(e.g., RPSGT / Sleep Technologist, NDSS / Pre-Med Student, Neurologist, Educator — helps improve Epochly for learners!)*

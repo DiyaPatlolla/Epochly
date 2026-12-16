@@ -1,4 +1,4 @@
-# NeuroEpoch 🧠💤
+# Epochly 🧠💤
 ### *Interactive Clinical Polysomnography (PSG) 30-Second Epoch Scorer, Digital Caliper & Sleep Lab Inter-Scorer Reliability (QA) System*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
@@ -14,9 +14,9 @@
 
 ## Executive Summary
 
-**NeuroEpoch** is a browser-based, zero-dependency clinical electrophysiology simulator designed to train students and technologists in the art and science of **30-second epoch sleep staging**, **electrophysiological waveform measurement**, and **hospital laboratory quality assurance (QA)**.
+**Epochly** is a browser-based, zero-dependency clinical electrophysiology simulator designed to train students and technologists in the art and science of **30-second epoch sleep staging**, **electrophysiological waveform measurement**, and **hospital laboratory quality assurance (QA)**.
 
-Built with direct alignment to the **American Academy of Sleep Medicine (AASM) Scoring Manual** and the **UNC Chapel Hill Neurodiagnostics and Sleep Science (NDSS) Student Learning Outcomes**, NeuroEpoch bridges the gap between undergraduate pre-medical study and real-world clinical neurodiagnostics.
+Built with direct alignment to the **American Academy of Sleep Medicine (AASM) Scoring Manual** and the **UNC Chapel Hill Neurodiagnostics and Sleep Science (NDSS) Student Learning Outcomes**, Epochly bridges the gap between undergraduate pre-medical study and real-world clinical neurodiagnostics.
 
 ### Clinical Simulation & HIPAA Compliance
 > **Simulated Educational Data Notice:** All multi-channel PSG waveforms ($F_4\text{-}M_1$, $C_4\text{-}M_1$, $O_2\text{-}M_1$, $E_1\text{-}M_2$, $E_2\text{-}M_2$, $\text{Chin }1\text{-}\text{Chin }2$, $\text{ECG Lead II}$) and Inter-Scorer Reliability (ISR) confusion matrices are **algorithmically synthesized educational epochs** modeled on AASM v2.6/v3.0 scoring criteria. No real patient recordings or Protected Health Information (PHI) are stored or transmitted, maintaining full HIPAA compliance.
@@ -25,7 +25,7 @@ Built with direct alignment to the **American Academy of Sleep Medicine (AASM) S
 
 ## 🎯 Direct Alignment with UNC Chapel Hill NDSS Learning Outcomes
 
-| UNC NDSS Student Learning Outcome (SLO) | How NeuroEpoch Delivers & Demonstrates Mastery |
+| UNC NDSS Student Learning Outcome (SLO) | How Epochly Delivers & Demonstrates Mastery |
 | :--- | :--- |
 | **SLO 1: Competent entry-level technologist (cognitive, psychomotor, affective)** | Implements hands-on epoch scoring, millisecond/microvolt caliper measurement, and clinical decision criteria across Wake, N1, N2, N3, and REM. |
 | **SLO 2: Overlap of electrophysiology, laboratory science, management & education** | Blends biophysical signal visualization (filters, montages) with laboratory quality assurance metrics and didactic training. |
@@ -93,7 +93,7 @@ Evaluates technician concordance against the Board-Certified Medical Director Co
 
 ## 🏗️ Architectural Overview
 
-NeuroEpoch is intentionally architected as a **single-bundle, zero-backend static web application** so hospitals, students, and clinical reviewers can inspect, run, and audit it without Patient Health Information (PHI) leaving the browser:
+Epochly is intentionally architected as a **single-bundle, zero-backend static web application** so hospitals, students, and clinical reviewers can inspect, run, and audit it without Patient Health Information (PHI) leaving the browser:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -134,7 +134,7 @@ cd NeuroEpoch
 ```
 
 ### 2. Run Locally
-Because NeuroEpoch is completely client-side, you can open `index.html` directly in any web browser:
+Because Epochly is completely client-side, you can open `index.html` directly in any web browser:
 ```bash
 open index.html
 # or on Linux:

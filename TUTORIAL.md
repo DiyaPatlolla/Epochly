@@ -1,8 +1,8 @@
-# Quickstart & AASM ISR Exam Study Guide — NeuroEpoch
+# Quickstart & AASM ISR Exam Study Guide — Epochly
 
-Welcome to **NeuroEpoch**! This open-source clinical study simulator is built to prepare pre-med students, Neurodiagnostics and Sleep Science (NDSS) learners, and sleep technologists for the **American Academy of Sleep Medicine (AASM) Inter-Scorer Reliability (ISR)** exam across all **4 scored ISR categories**: **Sleep Stage (S)**, **Arousals (A)**, **Periodic Limb Movements / PLMs (L)**, and **Respiratory Events (R)**.
+Welcome to **Epochly**! This open-source clinical study simulator is built to prepare pre-med students, Neurodiagnostics and Sleep Science (NDSS) learners, and sleep technologists for the **American Academy of Sleep Medicine (AASM) Inter-Scorer Reliability (ISR)** exam across all **4 scored ISR categories**: **Sleep Stage (S)**, **Arousals (A)**, **Periodic Limb Movements / PLMs (L)**, and **Respiratory Events (R)**.
 
-*(Note: Every tracing in NeuroEpoch is algorithmically synthesized from AASM waveform morphology — zero real patient data or PHI.)*
+*(Note: Every tracing in Epochly is algorithmically synthesized from AASM waveform morphology — zero real patient data or PHI.)*
 
 ---
 
