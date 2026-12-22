@@ -5,10 +5,10 @@
 [![Clinical Standard](https://img.shields.io/badge/Standard-AASM%20v2.6%2Fv3.0-emerald.svg)](https://aasm.org)
 [![Electrophysiology](https://img.shields.io/badge/Electrophysiology-10--20%20System-indigo.svg)](https://acns.org)
 [![Target Major](https://img.shields.io/badge/UNC%20Chapel%20Hill-Neurodiagnostics%20%26%20Sleep%20Science-7BAFD4.svg)](https://www.med.unc.edu/ahs/)
-[![Status](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg)](https://diyapatlolla.github.io/NeuroEpoch/)
+[![Status](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg)](https://diyapatlolla.github.io/Epochly/)
 [![Data Privacy](https://img.shields.io/badge/Data-Synthetic%20Epochs%20(No%20PHI)-amber.svg)](#clinical-simulation--hipaa-compliance)
 
-**Live Simulator:** [https://diyapatlolla.github.io/NeuroEpoch/](https://diyapatlolla.github.io/NeuroEpoch/)
+**Live Simulator:** [https://diyapatlolla.github.io/Epochly/](https://diyapatlolla.github.io/Epochly/)
 
 ---
 
@@ -120,8 +120,8 @@ Epochly is intentionally architected as a **single-bundle, zero-backend static w
 
 Contributions from sleep technologists (RPSGT), neurodiagnostics students, educators, and clinicians are warmly welcome!
 
-* **Propose a New 30s Educational Epoch:** Use the **[Suggest an Epoch](https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=suggest-an-epoch.md)** issue template to submit new synthetic teaching scenarios (e.g., REM without atonia, alpha intrusion, K-complex/spindle borderline cases). *(All submissions must describe synthetic teaching criteria with zero real patient data or PHI.)*
-* **Report a Waveform Issue or Suggest a Feature:** Use the **[Report a Waveform / Suggest a Feature](https://github.com/DiyaPatlolla/NeuroEpoch/issues/new?template=waveform-feedback.md)** template directly from GitHub or via the in-app top-bar link.
+* **Propose a New 30s Educational Epoch:** Use the **[Suggest an Epoch](https://github.com/DiyaPatlolla/Epochly/issues/new?template=suggest-an-epoch.md)** issue template to submit new synthetic teaching scenarios (e.g., REM without atonia, alpha intrusion, K-complex/spindle borderline cases). *(All submissions must describe synthetic teaching criteria with zero real patient data or PHI.)*
+* **Report a Waveform Issue or Suggest a Feature:** Use the **[Report a Waveform / Suggest a Feature](https://github.com/DiyaPatlolla/Epochly/issues/new?template=waveform-feedback.md)** template directly from GitHub or via the in-app top-bar link.
 
 ---
 
@@ -129,8 +129,8 @@ Contributions from sleep technologists (RPSGT), neurodiagnostics students, educa
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/diyapatlolla/NeuroEpoch.git
-cd NeuroEpoch
+git clone https://github.com/diyapatlolla/Epochly.git
+cd Epochly
 ```
 
 ### 2. Run Locally
@@ -157,10 +157,10 @@ A turnkey automated deployment script is provided:
 The script will:
 1. Verify git repository state and create an initial commit.
 2. Authenticate with GitHub CLI (`gh`).
-3. Create the remote repository `diyapatlolla/NeuroEpoch`.
+3. Create the remote repository `diyapatlolla/Epochly`.
 4. Push the `main` branch.
 5. Automatically configure **GitHub Pages** so the app is immediately accessible worldwide at:
-   `https://diyapatlolla.github.io/NeuroEpoch/`
+   `https://diyapatlolla.github.io/Epochly/`
 
 ---
 
@@ -171,12 +171,11 @@ Created by **Diya Patlolla**, an aspiring pre-medical student at **UNC Chapel Hi
 Conceived and engineered during a study abroad semester in Scotland to explore the intersection of clinical electrophysiology, software engineering, and healthcare quality assurance.
 
 - **Contact:** [diyapatlolla@gmail.com](mailto:diyapatlolla@gmail.com)
-- **Live Site:** [https://diyapatlolla.github.io/NeuroEpoch/](https://diyapatlolla.github.io/NeuroEpoch/)
-- **GitHub:** [https://github.com/DiyaPatlolla/NeuroEpoch](https://github.com/DiyaPatlolla/NeuroEpoch)
+- **Live Site:** [https://diyapatlolla.github.io/Epochly/](https://diyapatlolla.github.io/Epochly/)
+- **GitHub:** [https://github.com/DiyaPatlolla/Epochly](https://github.com/DiyaPatlolla/Epochly)
 
 ---
 
 ## 📄 License
 
 This project is licensed under the terms of the [MIT License](LICENSE).
-# https-github.com-diyapatlolla-NeuroEpoch

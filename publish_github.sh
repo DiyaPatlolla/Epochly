@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# NeuroEpoch GitHub Publish Pipeline
-# Authenticates and publishes repository to https://github.com/diyapatlolla/NeuroEpoch
+# Epochly GitHub Publish Pipeline
+# Authenticates and publishes repository to https://github.com/diyapatlolla/Epochly
 # ==============================================================================
 
 set -e
@@ -12,7 +12,7 @@ cd "$DIR"
 export PATH="$HOME/.local/bin:$PATH"
 
 echo "============================================================"
-echo "    NeuroEpoch | GitHub Repository Publish Pipeline"
+echo "    Epochly | GitHub Repository Publish Pipeline"
 echo "============================================================"
 
 # Ensure git repo is initialized locally
@@ -20,12 +20,12 @@ if [ ! -d ".git" ]; then
   echo "[-] Initializing local git repository..."
   git init -b main
   git add .
-  git commit -m "Initial release of NeuroEpoch: Clinical AASM Sleep Staging & Quality Assurance Platform"
+  git commit -m "Initial release of Epochly: Clinical AASM Sleep Staging & Quality Assurance Platform"
 else
   echo "[-] Checking git status..."
   git add .
   if ! git diff-index --quiet HEAD --; then
-    git commit -m "Update NeuroEpoch platform features and clinical documentation"
+    git commit -m "Update Epochly platform features and clinical documentation"
   fi
 fi
 
@@ -39,7 +39,7 @@ if ! gh auth status >/dev/null 2>&1; then
 fi
 
 GH_USER=$(gh api user -q .login 2>/dev/null || echo "diyapatlolla")
-REPO_NAME="NeuroEpoch"
+REPO_NAME="Epochly"
 
 echo "[+] Authenticated as GitHub user: $GH_USER"
 
@@ -51,7 +51,7 @@ if gh repo view "$GH_USER/$REPO_NAME" >/dev/null 2>&1; then
 else
   echo "[+] Repository does not exist yet. Creating $GH_USER/$REPO_NAME and pushing..."
   gh repo create "$REPO_NAME" --public --source=. --remote=origin --push \
-    --description "NeuroEpoch | Interactive AASM 30-Second Polysomnography Sleep Staging, Digital Caliper & Inter-Scorer Reliability Quality Assurance Lab"
+    --description "Epochly | Interactive AASM 30-Second Polysomnography Sleep Staging, Digital Caliper & Inter-Scorer Reliability Quality Assurance Lab"
 fi
 
 echo ""
